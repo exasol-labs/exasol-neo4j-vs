@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "\": [\"a\"],istinct\": false,HAR(20)\"}}}}", "TYPE_OVERRIDES": "{\"N_ASSN_ASSET.NAME\": \"VARCHAR(40) UTF8\"}"}}, "requestedOables": ["N_ASSET"]}

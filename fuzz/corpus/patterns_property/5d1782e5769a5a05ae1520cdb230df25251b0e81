@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:AS]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(4000) UTF8"}}}
+}

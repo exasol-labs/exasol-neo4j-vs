@@ -1,0 +1,2 @@
+{
+     "PR2": {"match": "(s]->(b)", "nodes": ["a", "b"],"columns": {"HOPS": {"expr": "l0)"}U}

@@ -1,0 +1,4 @@
+{
+      "PS": {"match": "p777776777777777777777f/nnnA-HCR)AVR(10) UTF8:R]>(b-(ennR>:/m(b-(ennLLLLLLLLL]mLR>:/m(b-(enns->(b-(ennse(a)-V-[LLLAVR(18) UTF8:R]>(b-(enns->(b)-V-[LLLLLLLLLLLm(b-(enns->(b-(enn(b-(enns->(bL-(ennse(a)-V-[LLLLLLLLLLL]mLR>:/m(b-(enns->(b-(ennSe( = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"H0ON": {"expr": "b.name", "type": "VARCHAR(047) UTF8"}}}
+}

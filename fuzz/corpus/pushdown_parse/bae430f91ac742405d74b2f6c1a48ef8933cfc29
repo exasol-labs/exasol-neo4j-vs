@@ -1,0 +1,1 @@
+{"involvedTabl((src:Asset)-[:DEPENDS_ON*1..]->(dst:Asset))\", \"nodesS\": {\"expr\": \"length(p)\", \"type\": {\"type\": \"DECIMAL\", \"precision\": 9, \"scaleX": 0}}2000, \"charactenodes\": [\"src\", \"dst\"]}}"}},"type":"%ushdown"}

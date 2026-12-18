@@ -1,0 +1,1 @@
+{"type": "pushdown", "schemaMetadTables": [{"name": "N_A", "adapt/erNotes": "{\"kind\":\"node\",\"label\":\"]\"}", "columns": [{"name": "NODE_ID", "dataType": {"type": "VARCHAR", "size": 100}, "adapterNotes": "{\"kind\":\"id\",\"Var\":\"n\"}"}]}], "pushdownRequest": {"ty.pe": "select", "f'rom": {"type": "tabbe", "name": "N_A"}}}

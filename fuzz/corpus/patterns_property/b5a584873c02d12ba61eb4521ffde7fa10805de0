@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:Asrc)-[:R]->(mi", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOP\": {"expr": "length777777777677777(p)", "type": "DECIMA 	ÿÿ			

@@ -1,0 +1,3 @@
+{
+     "PR2": {"match": "(sr>(b)",     "columns": {"HOPS": {"expr"                      "gth(p)",  {"expr": 1) UTF8"}}}
+}

@@ -1,0 +1,3 @@
+{
+    "": {"match": "(a:A)", "where": "", "nodes": ["a"]},
+    "PR2A": {"match": "(a:A)", "where": "", "nodes": ["a"]},": {"match": "c-:

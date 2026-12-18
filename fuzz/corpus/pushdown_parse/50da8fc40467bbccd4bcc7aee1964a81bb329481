@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":"schemaMetadataInfo"[{"adapterNotes":{\"ki~d\": \"id"DECIMAL"},{"size":2000,"type":"VARCHAR"},{"type":"DOUBLE"}],"type":"select"},"schemaMetadataInfo":{"name":"NEO_CAP","properties":{"CONNECTION_NAME":"NEO4J_REA},"type":"pushdown"}

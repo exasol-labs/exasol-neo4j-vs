@@ -1,0 +1,3 @@
+{
+    "PAR2": {"match": ")-[:R]->(st)", "nodes": ["src", "dst"]},
+        "PS": {"match"		

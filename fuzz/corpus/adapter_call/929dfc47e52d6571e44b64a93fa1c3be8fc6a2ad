@@ -1,0 +1,1 @@
+{"type": "pushdown", "schemaMetadataInfo": {"name": "VS", "properties": {"`UCONNECTION_NAME": "C"}}, "involvedTables":[ {"name": "N_A", "adapterNotes": "{\"kind\":\"node\",\"label\":\"A\"}", "columns": [{"name": ""}]}], "pushdownRequest": {"type": "select", "from": {"type": "table", "name": "N_A"}}}

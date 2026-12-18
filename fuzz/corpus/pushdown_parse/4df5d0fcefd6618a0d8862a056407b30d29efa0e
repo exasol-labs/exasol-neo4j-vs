@@ -1,0 +1,8 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Unit\"}","columns":[{"adapterNotes":"{\"kind\": \"iind\": \"prop\", \"var\": \"n\", \"prop\": \"name\"}","dataType":{
+
+
+
+
+"not"
+
+{"size":2000,"type":"VARCHAR"},"name":"NAME"},{"adapterNotes":"{\"kind\": \"prop\", \"vName":"N_Aÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ:"pushdown"}

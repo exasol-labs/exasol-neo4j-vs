@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(sp = (a)-[:S]->(b)", "nodes": ["i", "b"], "distinct": false,
+           "columns": {"HOPS":
+    "PA": {"match": "(a:A)", "wxere": "a.k > 1", {"expr": "h((a)-[:R]->(b)}}Š}

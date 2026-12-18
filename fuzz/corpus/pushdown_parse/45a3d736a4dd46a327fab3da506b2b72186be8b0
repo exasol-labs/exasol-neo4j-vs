@@ -1,0 +1,4 @@
+
+
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"i\": \"n\", \"prop\": \"tags\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"TAGS"}],"name":
+"N_ASSET"}],"pushdownRequest":{"from":{"alias":"A","name":"N_ASSET","type":"table"},"limit":ind\": \"prop\", \"var\": \"n\", \terNotes" \"var\": \" 

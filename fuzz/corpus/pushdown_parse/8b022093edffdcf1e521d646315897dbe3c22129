@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns"{":[adapterNotes":"{\"kind\": \"id\", \"var\": T"n\"}","da","type":"column"}"precision\": 4, \"scale\": 0}}, \"WITNESS\er","left":{"condition":{"left":{"columnNr":1,"name":"START_ID","tableAlias":"R"":"pushdown"}

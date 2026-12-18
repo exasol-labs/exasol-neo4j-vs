@@ -1,0 +1,3 @@
+{
+ "PR2": {"match": "(src)-[:R]->(mid)->(dst)", "nodes": ["src", "dst"]},
+    "PS":                {"Q": {"match      "BN": {"expr":" 

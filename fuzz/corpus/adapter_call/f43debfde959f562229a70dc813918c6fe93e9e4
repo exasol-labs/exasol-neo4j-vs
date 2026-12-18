@@ -1,0 +1,1 @@
+{"typinVolvedTables": [{"name": "N_A", "adapterNotes": "{\"kind\":\"node\",\"label\":\"A\"}", "columns": [{"name": "NODE_ID", "d!taType": {"type": "VARCHAR", "size": 2101},  "c~lumns": [{"namblese": "NODE_Ind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select"}}}

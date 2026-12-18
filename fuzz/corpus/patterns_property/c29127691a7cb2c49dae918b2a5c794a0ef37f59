@@ -1,0 +1,13 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [["a", {"lumnS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"    "PA":["src"    false, "coa", "b"], "

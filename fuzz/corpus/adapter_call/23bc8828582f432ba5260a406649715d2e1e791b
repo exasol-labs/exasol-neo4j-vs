@@ -1,0 +1,1 @@
+{"type": "createVirtualSchema", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "pC", "PATTERNS": "{\"DE\": \"(, \"type\": \"VARCHAR(20)\"}}}}", "TYPE_OVERRIDES": "{\"N_ASSET.NHAJ(408\"}"}}}

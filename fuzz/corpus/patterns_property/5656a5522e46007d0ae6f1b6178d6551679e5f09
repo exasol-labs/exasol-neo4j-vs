@@ -1,0 +1,11 @@
+{
+    "PA": {"match": "(a:A)", "where": "0", "nodes": ["a"]},
+    "PR2": {      "columns": {"HOPS": {"expr": "length(p)", "type": 
+
+{"P"
+
+O"DECIMAL(0,0    : 
+
+
+
+o

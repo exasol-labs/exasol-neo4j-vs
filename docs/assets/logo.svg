@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="A graph of connected nodes becoming a table">
+  <title>Neo4j Virtual Schema for Exasol</title>
+  <!-- graph -->
+  <g stroke="#7a8794" stroke-width="3" stroke-linecap="round">
+    <line x1="40" y1="34" x2="98" y2="60"/>
+    <line x1="40" y1="34" x2="52" y2="92"/>
+    <line x1="52" y1="92" x2="98" y2="60"/>
+    <line x1="98" y1="60" x2="128" y2="26"/>
+  </g>
+  <circle cx="40" cy="34" r="13" fill="#018bff"/>
+  <circle cx="52" cy="92" r="11" fill="#018bff"/>
+  <circle cx="98" cy="60" r="16" fill="#0a6190"/>
+  <circle cx="128" cy="26" r="10" fill="#018bff"/>
+  <!-- arrow -->
+  <g stroke="#7a8794" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="160" y1="60" x2="208" y2="60"/>
+    <polyline points="196,48 208,60 196,72"/>
+  </g>
+  <!-- table -->
+  <rect x="232" y="22" width="108" height="76" rx="8" fill="none" stroke="#7a8794" stroke-width="3"/>
+  <path d="M232 30 a8 8 0 0 1 8 -8 h92 a8 8 0 0 1 8 8 v12 h-108 z" fill="#00a59a"/>
+  <g stroke="#7a8794" stroke-width="2">
+    <line x1="232" y1="61" x2="340" y2="61"/>
+    <line x1="232" y1="80" x2="340" y2="80"/>
+    <line x1="268" y1="42" x2="268" y2="98"/>
+    <line x1="304" y1="42" x2="304" y2="98"/>
+  </g>
+</svg>

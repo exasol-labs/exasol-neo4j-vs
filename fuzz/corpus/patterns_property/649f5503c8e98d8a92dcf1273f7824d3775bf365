@@ -1,0 +1,6 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[: 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match"			tion"				5555						8"}}}
+}

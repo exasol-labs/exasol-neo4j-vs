@@ -1,0 +1,17 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"sizeize":100,"type":"VARCHAR"},"name":"START_ID"},{"adapterNotes":"{\"kind\": \"id\", \"var\": \"e\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"END_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"r\", \"prop\": \"criticality\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"CRITICALITY"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"r\", \"prop\": \"dep_key\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"DEP_KEY"}],"name":"R_DEPENDS_ON"}],"pushdownRequest":{"from":{"condition":{"expressions":[fçÿÿÿ		{"ltype":"table"},"type
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+":"join"},"selectList":[{"columnNr":2,"name":"KEY","tableAlias":"A","tableName":"N_ASSET","type":"column"},{"columnNr":4,"name":"DEP_KEY","tableAlias":"R","tableName":"R_DEPENDS_ON","typles":[{"adapterNotes":"{\"kind\": \""

@@ -1,0 +1,1 @@
+{"type": "createVirtualSchema", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*2..]->(b)\", \"nodes\": [\"a\"], \"d`stinct\": falsAME\": \"VARCHAJ(40) UTF8\"}"}}}

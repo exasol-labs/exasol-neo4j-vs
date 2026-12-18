@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Pnit\"\\\\\\\\\\\\\\\\\\\": \"r\", \"prop\": \"w\"}","dataType":{"precision":19,"sca:"e,"literal_string"0l"type":ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ:Unit) (()-[r:FEEDS WH_UNIT","type":"column"},"right":t)\", \"nodes\": [\"src\", \"dst\"]}}"}},"type":"pushdown"}

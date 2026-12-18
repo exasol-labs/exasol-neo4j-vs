@@ -1,0 +1,15 @@
+{"invol-vedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"size":1999,"type":"VARCHAR"},"name":"IRI"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"key\"}","dataType":{"precisgion":38,"scale":0,"type":"DECIMAL"},"name":"KEY"},{"adapterNotes":"{
+
+
+
+
+
+
+
+
+
+
+
+
+
+'', x IN nodes(w)[1..] | t +"literal_null" '/Ì + x.":"{\"kind\": \"node\", \"label\": \"Asset\"}","colNmns":[{"adap x IN nodes(pt)e

@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"rel\", \"type\": \"DEPENDS_ON\"}","columns":[{"adapterNotes":"{\"kind\": \"relid\", \"var\": \"r\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"REL_ID"},{"adapterNotes":"{\"kind\": \"id\", \"var\": \"s\"}","dataType":{"sizARCHAR"},"name":"CRITICALITY"},{"adapterNog":"R.CRITer, d

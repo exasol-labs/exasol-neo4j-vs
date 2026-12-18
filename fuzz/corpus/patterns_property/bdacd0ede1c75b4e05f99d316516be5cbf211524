@@ -1,0 +1,7 @@
+{
+    "pA": {"match": "(a:A)", "where": ".ka > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-:[>(-R]m-d[i):R]->(dst)true", "nodes": ["src", "dst"]},
+    "PS": {"match": "p $=( a)-[Ʊ]->(b)", "nodes": ["a", "b"], "distinct": false,
+ "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(4,0)"},
+                       "BN": {"expr": "b", "type": "VARCHAR(1999) UTF8"}}}
+}

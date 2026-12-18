@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "id)-[:R]->(dst)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"exp\\\\\\r": "length(p)",           {"

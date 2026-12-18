@@ -1,0 +1,2 @@
+{
+    "PA": {"match": "(src)-[:R]->(mid)-[:R]->(d{(t)", "nodes": ["src",          t: }

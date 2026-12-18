@@ -1,0 +1,4 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matchch": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match": "(a:A)", "where": "a.k > 5", "nodes": ["Ka"]},
+    "PR2": {"match": "(:S]->(b)", "nodes": ["a", "b"], "distinct {"HOP[-:R]->(mid)-[:R]-~(dst)"õÿÿÿS": "DATE"}} {"expr": "}length(

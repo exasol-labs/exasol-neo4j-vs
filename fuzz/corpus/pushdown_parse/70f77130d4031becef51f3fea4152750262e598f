@@ -1,0 +1,43 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\": \"id\", \"var\": \"n\"}","dataType":{"size"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ns":[{"adapterNotes":"{\"kind\": \"id\": \"id\", \"var\": \"n\"}","dataType":{"size"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ \"n\", \"prop\": \"name\"}","dataType":{"size":2000var\": \"n\"}","dataType":{"siz,"type":"VARCHA@R"},"name":"NAME"},{"adapterNotes", \"dst\"], \"distinct\": fadeNAME":"asset

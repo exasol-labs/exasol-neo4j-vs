@@ -1,0 +1,20 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"size":1999,"type":"VARCHAR"},"name":"IRI"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"key\"}","dataType":{"precision":19,"scale":0,"type":"DECIMAL"},"name":"KEY"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"name
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'', x IN nodes(w)[1..] | t +"literal_null" '/' + x.iri)\", \"type\": {\"type\": \"VARCHAR\", \"size\": 2000, \"characterSet\": \"UTF8\"}}}, \"where\": \"all(i IN range{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Class\"}","columns":[{"adapterNotes":"{\ables"1[{"adapter,Notes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adap x IN nodes5555555;5"(name:"N"ODEp_Iat)pterNoD"},{"adasrc:Uni+)tes":"e{

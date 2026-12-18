@@ -1,0 +1,4 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"pro: \"n\", \"prop\": \"name\"}","UataType":{"size":2000,"type":"VARCHAR"},"name":
+
+
+"E"},{"adapteroste":N"{"kind": "id", "var": "n"}{\kind\": \"prop\", \"e":"DOUBLE"},"name":"SCORE"},{:"ASSET_ID"},{"adapterNotes":"{\"pterNotes":"{\"kind\": 

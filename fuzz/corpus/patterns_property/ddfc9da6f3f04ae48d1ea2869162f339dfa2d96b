@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where":  "(src)-[:R]->(mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {TF8"}}}
+}

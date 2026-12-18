@@ -1,0 +1,1 @@
+{"P": {"match": "nnnnnse(a)-[:R]->(b)(ennnnnnnnnnnnnnnnse(a)-[:R]->(b)(e),", "nodes": ["a", "b"]}}

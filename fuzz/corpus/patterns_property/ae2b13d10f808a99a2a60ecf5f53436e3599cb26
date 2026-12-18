@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PRS": {"match": "p = (:)a-[S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": [ÿÿexp           ) UTF8"}}}
+}

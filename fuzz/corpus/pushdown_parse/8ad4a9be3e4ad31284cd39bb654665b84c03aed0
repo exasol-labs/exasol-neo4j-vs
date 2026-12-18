@@ -1,0 +1,4 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Arset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapter
+
+
+TYPE]->(:Class)-[:SUBCLASS_OF*5..]->(class:Class)\", \"nodes\": [\"asset\", \"clae\": {\" (dst:Unit)\", \"nodes\": [\"src\", \"dst\"]}}"}}DOUBLE":"pushdown"}

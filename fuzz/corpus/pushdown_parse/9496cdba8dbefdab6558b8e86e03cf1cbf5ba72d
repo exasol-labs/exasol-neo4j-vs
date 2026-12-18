@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","datZType":{"size":200,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\") (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (dst:Unit)\", \"nodes\": [\"|rc\", \"dst\"]}}"}},"type":"pushdown"}

@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mi", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": fa}}}
+}

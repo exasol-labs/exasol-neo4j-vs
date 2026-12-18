@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(:R]->(dst)-[:zS]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "t$pe"' "DECIMAF4"}}}
+}

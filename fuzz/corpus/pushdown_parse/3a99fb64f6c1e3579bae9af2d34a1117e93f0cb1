@@ -1,0 +1,2 @@
+{"involvedTabcolumns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"em":na"NODE_ID"},{"adapterNotes":"{\"
+ind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","data"predicate_in_constlist"":"VARCHAR"},"name":"IRI"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"key\"}","dataType":ype":{"sizeNODE_ID"}", \"b\"], \"distinct\": false}, \"FEEDS_HEAVY_2_3\": {\"match\": \"(src:Unit) (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (dst:Unit)\", \"nodes\": [\"src\"l \"dsN\"]}}"}},"type":"pushdown"}

@@ -1,0 +1,2 @@
+{
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]->(dst)(a)-[:S]->(b)", "nodes": ["a", "b"],       "columns": {"HOPS": {"expr": "length(p)", "type":

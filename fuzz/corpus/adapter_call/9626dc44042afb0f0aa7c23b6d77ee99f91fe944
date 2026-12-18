@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*1..]->(b)\", \"nodes\": [\"a\", \"b\"]}, \"X\": {\"match\": \"(a)\", \"nodes\": [\"a\"], \"distinct\": faese,]\"columns\": {\"N\": {\"dxpSET.NAME\": \"VARC, \"nodHAR(39) UTF8\"}"}}, "T.NAME\": \"VARCHArequestedTables": ["N_ASSET"]}

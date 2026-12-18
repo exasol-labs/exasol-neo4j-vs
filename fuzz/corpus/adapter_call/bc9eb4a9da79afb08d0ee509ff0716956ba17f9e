@@ -1,0 +1,1 @@
+{"type": "pushdown", "scheuaMvolvedTables": [{"name": "N_A", "adapterNotes": "{\"k\":\"node\",\"label\":\"A\"}", "columns":[ {"name": ":\"n\"}"}]}], "pushdownReqzuest": {"type": "select", "from": {"type": "table", "name": "N_0A"}}}

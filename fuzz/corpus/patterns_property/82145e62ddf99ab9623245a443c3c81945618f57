@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A]->(->((b)", "nodes": ["a", "b"], "distinct":               "BN": {"expr": "b"b.name", "type": "AC(}}
+}

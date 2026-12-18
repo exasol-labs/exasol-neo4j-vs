@@ -1,0 +1,2 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match": "(a:A)", "whnodes": ["a", "b"]}}-[:R]-~(dst)", "nS": "DATE"}} {"expr": "}length(

@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-DATE->(mid)-[:R]->]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type"   "PR2": {"match": "(src)-[:R]-"nodes           {
+    "PA": {": "(a::S]-

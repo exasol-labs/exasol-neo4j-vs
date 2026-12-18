@@ -1,0 +1,1 @@
+{"type": "setProperties", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*1..]- false, \"columns\": {\"N\": {\"expr\": \"HAR(40) UTF8\"}"}}, "properties": {"JOIN_PUSHD[[[[NNECTIONN_MEA": "C", "PATTER[[[[[[[[OWN": "OFF", "SCAN_UDF": null}}

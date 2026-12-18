@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[[{"adapterNotes":"{\"kindrop\": \"keyey\"}","dataType":{"precop\", \[:DEPENDS_ON]-(b)\", \"nodes\": [\"a\", \"b\"], \"dsitinct\": false}, \"FEEDS_HEAVY_1_atch\": \"(src:Unit) (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (dst:Unix)\", \"nodes\": [\"src\", \"dt\"]}}"}},"type":"pushdown"}

@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\",  \"prop\": \"key\"}","dataType":{"pscending":true,"nullsLast":true,"type":"order_by_element"}],"selectList":["{cloumnNr":4,"name":"KEY","t:"{"columnNr":3,"name{\"kin":"NAME"

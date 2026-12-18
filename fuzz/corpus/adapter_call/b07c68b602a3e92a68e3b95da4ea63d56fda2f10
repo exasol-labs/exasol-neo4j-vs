@@ -1,0 +1,1 @@
+{"type": "createVirtSchema", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATDERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*1..]H2}", "": "createVirt|al"40) UTF8\"}"}}}

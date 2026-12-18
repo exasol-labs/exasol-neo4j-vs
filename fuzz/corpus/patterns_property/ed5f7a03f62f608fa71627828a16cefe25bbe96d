@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A]->8mid)-[:R]->((b)",    "columns": {"HOPS": {"expr": "length(p)", "type": "DECHMAL", "type":}}}
+}

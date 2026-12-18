@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": et\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":200,"type":"VARCHA{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"score\"}","dataType":{"t*ype":"DVARCHAR"},"name":"NODE_ID"},\{"adapterNotes":"{\"kind\": \"prop"r\"}",\", \"va"

@@ -1,0 +1,82 @@
+[package]
+name = "neo4j-vs-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+neo4j-vs-core = { path = "../crates/neo4j-vs-core" }
+neo4j-vs-bolt = { path = "../crates/neo4j-vs-bolt" }
+neo4j-vs-testkit = { path = "../crates/neo4j-vs-testkit" }
+serde_json = "1"
+regex = { version = "1", default-features = false, features = ["std", "unicode"] }
+
+# Separate workspace: built with the pinned nightly only (Makefile: NIGHTLY).
+[workspace]
+
+[[bin]]
+name = "identifier_escape"
+path = "fuzz_targets/identifier_escape.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "connection_options"
+path = "fuzz_targets/connection_options.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pushdown_parse"
+path = "fuzz_targets/pushdown_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "compile"
+path = "fuzz_targets/compile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "compile_vs_reference"
+path = "fuzz_targets/compile_vs_reference.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "patterns_property"
+path = "fuzz_targets/patterns_property.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "like_to_regex"
+path = "fuzz_targets/like_to_regex.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bolt_to_exasol"
+path = "fuzz_targets/bolt_to_exasol.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "adapter_call"
+path = "fuzz_targets/adapter_call.rs"
+test = false
+doc = false
+bench = false

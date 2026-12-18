@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A]->(mid)-[:R]->((b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type"      ð             }}
+}

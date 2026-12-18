@@ -1,0 +1,123 @@
+# Neo4j virtual schema: every gate of plan §5, runnable locally exactly as CI runs it.
+#   make quality        all PR gates that need no database (fmt … fuzz-replay)
+#   make coverage       instrumented tests + ratchet;  make coverage-update raises the floors
+#   make build-so verify-so ARCH=x86_64|aarch64   release library in the toolchain image + checks
+#   make neo4j-it NEO4J_TEST_URI=bolt://127.0.0.1:7687 NEO4J_TEST_PASSWORD=…   driver integration
+#   make e2e ARCH=…     install the built library into Exasol (starter kit) and smoke-test it
+#   make e2e-graph e2e-diff e2e-catalogue e2e-perf e2e-bug001   the P5 suites against the e2e graphs
+SHELL := bash
+.SHELLFLAGS := -euo pipefail -c
+# Coverage exclusions and fuzzing need nightly; release builds use rust-toolchain.toml (= the SLC's rustc).
+NIGHTLY ?= nightly-2026-12-17
+ARCH ?= $(shell uname -m | sed 's/arm64/aarch64/')
+FUZZ_TARGETS := identifier_escape connection_options pushdown_parse compile compile_vs_reference \
+                patterns_property like_to_regex bolt_to_exasol adapter_call
+FUZZ_SECONDS ?= 1800
+BASE ?= origin/main
+PYTHON ?= python3
+
+.PHONY: quality fmt clippy docs test deny machete layering exclusions coverage coverage-update baseline-check \
+        fuzz-replay fuzz build-so verify-so release neo4j-it e2e e2e-adapter e2e-graph e2e-diff e2e-diff-random \
+        e2e-catalogue e2e-perf e2e-perf-full e2e-bug001 e2e-max-rows e2e-suites
+
+quality: fmt clippy docs test deny machete layering exclusions coverage fuzz-replay
+
+fmt:
+	cargo fmt --all --check
+
+clippy:
+	cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+
+docs:
+	RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps --document-private-items
+
+# Unit, golden and property tests. Golden snapshots never update silently: CI=true makes insta fail on change.
+test:
+	CI=true cargo test --locked --workspace
+
+deny:
+	cargo deny --locked check
+
+machete:
+	cargo machete crates
+
+layering:
+	scripts/check_layering.sh
+
+exclusions:
+	scripts/check_coverage_exclusions.sh
+
+# Property and live tests are compiled out under instrumentation (cfg(coverage)), so they cannot inflate numbers.
+coverage:
+	cargo +$(NIGHTLY) llvm-cov --locked --workspace --lcov --output-path lcov.info
+	cargo +$(NIGHTLY) llvm-cov report --json --output-path coverage.json
+	$(PYTHON) scripts/coverage_ratchet.py coverage.json lcov.info
+
+coverage-update: coverage
+	UPDATE=1 $(PYTHON) scripts/coverage_ratchet.py coverage.json lcov.info
+
+# A PR may only raise floors: compares with the baseline on $(BASE).
+baseline-check:
+	mkdir -p target
+	git show $(BASE):coverage-baseline.toml > target/base-coverage-baseline.toml
+	$(PYTHON) scripts/baseline_only_rises.py target/base-coverage-baseline.toml coverage-baseline.toml
+
+fuzz-replay:
+	cd fuzz && for t in $(FUZZ_TARGETS); do cargo +$(NIGHTLY) fuzz run $$t corpus/$$t -- -runs=0 -timeout=10 || exit 1; done
+
+# Nightly: $(FUZZ_SECONDS) s per target; new findings land in fuzz/artifacts/ and must become regression seeds.
+fuzz:
+	cd fuzz && for t in $(FUZZ_TARGETS); do \
+	  opt=""; if [[ -f dictionaries/$$t.dict ]]; then opt="-dict=dictionaries/$$t.dict"; fi; \
+	  cargo +$(NIGHTLY) fuzz run $$t corpus/$$t -- -max_total_time=$(FUZZ_SECONDS) -timeout=10 $$opt || exit 1; done
+
+build-so:
+	scripts/build_so.sh $(ARCH)
+
+verify-so:
+	scripts/verify_so.sh $(ARCH)
+
+# A local release (docs/releasing.md): both architectures built and verified, then packaged with SHA256SUMS.
+release:
+	for a in x86_64 aarch64; do scripts/build_so.sh $$a && scripts/verify_so.sh $$a || exit 1; done
+	scripts/package_release.sh
+
+neo4j-it:
+	@if [[ -z "$${NEO4J_TEST_URI:-}" ]]; then echo "set NEO4J_TEST_URI (and NEO4J_TEST_PASSWORD)" >&2; exit 2; fi
+	cargo test --locked -p neo4j-vs-bolt --test neo4j_live
+	cargo test --locked -p neo4j-vs-udf --test neo4j_live
+
+e2e:
+	$(PYTHON) tests/e2e/smoke.py $(ARCH)
+
+# Needs the fixture graph and the prototype's virtual schema NEO_RS (tests/e2e/adapter_e2e.py); run after e2e.
+e2e-adapter:
+	$(PYTHON) tests/e2e/adapter_e2e.py
+
+# P5 suites. The graphs: a Neo4j container loaded by tests/e2e/load_graph.sh, reached by Exasol through the
+# CONNECTION NEO4J_E2E_CONNECTION (default NEO4J_READER) or, with NEO4J_E2E_ADDRESS set, one the suites create.
+NEO4J_E2E_CONTAINER ?= neo4j-e2e
+NEO4J_E2E_PORT ?= 7687
+DIFF_QUERIES ?= 2000
+DIFF_SEED ?= $(shell date +%Y%m%d)
+PERF_TREND ?= perf-trend.jsonl
+e2e-graph:
+	NEO4J_PASSWORD="$${NEO4J_E2E_PASSWORD:?set NEO4J_E2E_PASSWORD}" tests/e2e/neo4j_up.sh $(NEO4J_E2E_CONTAINER) $(NEO4J_E2E_PORT)
+e2e-diff:
+	$(PYTHON) -I tests/e2e/differential.py seeded
+e2e-diff-random:
+	$(PYTHON) -I tests/e2e/differential.py random $(DIFF_QUERIES) $(DIFF_SEED) --out=differential-$(DIFF_SEED).json
+e2e-catalogue:
+	$(PYTHON) -I tests/e2e/catalogue.py
+e2e-perf:
+	$(PYTHON) -I tests/e2e/perf.py smoke
+e2e-perf-full:
+	$(PYTHON) -I tests/e2e/perf.py full --trend=$(PERF_TREND)
+e2e-bug001:
+	$(PYTHON) -I tests/e2e/bug001_probe.py
+# Every PR (after e2e): the gates of P5's exit criterion that finish in minutes.
+# Needs NEO4J_E2E_ADDRESS and NEO4J_E2E_PASSWORD: it creates its own CONNECTION with max_rows=3.
+e2e-max-rows:
+	$(PYTHON) tests/e2e/max_rows.py
+
+e2e-suites: e2e-diff e2e-catalogue e2e-perf e2e-bug001

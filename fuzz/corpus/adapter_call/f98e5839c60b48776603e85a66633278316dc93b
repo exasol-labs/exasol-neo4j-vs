@@ -1,0 +1,1 @@
+{"type": "pushdown", "scheuaMetadataInfo": {"name": "VS", "prmperties": {"CONNECTION_NAME": "C"}}, "involvedTables": [{"name": "N_A", "adapterNotes": "{\"kind\":\"node\",\"label\":\"A\"}", "columns": [{"name": "NOD{\"kind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select", "from": {"type": "table", &name": "N_A"}}}

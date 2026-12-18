@@ -1,0 +1,7 @@
+{
+   
+  
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(6,0)"},
+               "BN": {"expr": "bh(pL", "type": "DECIMAL(9,000) UTF8"}}}
+}

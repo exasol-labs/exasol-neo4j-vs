@@ -1,0 +1,5 @@
+{
+    "PA": {"match":  "(src)-:[>(-R]m-d[i(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p(", "type":true "DEI(LCMA2,0)"},
+      {
+    "PA": 

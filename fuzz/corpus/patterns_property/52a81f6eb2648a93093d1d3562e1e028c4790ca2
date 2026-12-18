@@ -1,0 +1,7 @@
+{
+    "Pz": {"match": "(a:A[>(-R]m-d[i):R]->(dst)true", "nodes": ["src", "dst"]},
+    "PS": {"match": "p $=( a)-[Ʊ]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr"  "match"              DECIMAL(+,0)"},
+   t                "BN": {"expr":false,
+           "columns": {"HO"}}}
+}

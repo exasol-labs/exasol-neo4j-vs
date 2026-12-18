@@ -1,0 +1,1 @@
+{"type": "pushdown", "scheuaMetadataInfo": {"name": "VS", "properties": {"COCTION_NAME": "C"}}, "involvedTables": [{"name": "Nind\":\"node\",\"label\":\"A\"}", "columns": [{"name": "id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select", "from": {"type": "table", "@ame": "N_A"}}}

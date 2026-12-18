@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A)", "where": "a(mid)-[:R]->(dsa)-[:S]->(b)", "nodes": ["a", "b"],     "columns": {"HOPS": {"expr": "length(p)", "type"∆›ºÂDEIMAL(9,0)"},
+":stinc}

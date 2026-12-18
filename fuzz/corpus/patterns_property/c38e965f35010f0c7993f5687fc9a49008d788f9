@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match"			5						8"}}}
+}

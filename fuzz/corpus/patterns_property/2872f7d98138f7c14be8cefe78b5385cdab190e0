@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a[:S]->(b)", "nodes": ["a", "b"], "distinct"  		":	ty         
+}

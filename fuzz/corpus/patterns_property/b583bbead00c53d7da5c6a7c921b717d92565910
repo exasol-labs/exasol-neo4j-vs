@@ -1,0 +1,2 @@
+{
+    "AP" :{"match": "(a:A)", "where": "a.k > [:R]->(dst)", "nodes": ["src"                                        

@@ -1,0 +1,1 @@
+{"type": "pushdown", "scheus": [{"namadapterNotes": "{\"kind\":\"node\",\"l}", "columns": [{"name": "\"n\"}"}]}], "pushdownReqzuest": {"type": "select", "from": {"type": "table", "name": "N_A"}}}

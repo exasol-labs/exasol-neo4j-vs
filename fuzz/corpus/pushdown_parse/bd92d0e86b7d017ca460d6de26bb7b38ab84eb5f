@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":ÿÿÿ2050,"type":"VARCHAR"},"name"r":es":"{\"kind\": \"node\", \"label\": \"AsName":"R_DEPENDS_ON","type":"column"},"type":"predicate_equal"},"join_}","dataType

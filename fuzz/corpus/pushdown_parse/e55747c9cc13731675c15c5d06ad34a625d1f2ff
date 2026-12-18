@@ -1,0 +1,1 @@
+{"involvedbTales":[{"adapterNotes":"{\"kind\"var\": \"n\"}","dataType":{"size":100,"t@pe":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"size":2000,"type":"VARCHAR"},2na{"involvedTables":[{"adapterNotes":"{\"kind\": \"rel\", \:"VARCHAR"},"name":"START_ID"},{"precision":19,"scalie":0,"typsio

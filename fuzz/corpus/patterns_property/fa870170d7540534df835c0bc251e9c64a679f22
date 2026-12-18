@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a (-:a)[S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": "VARCHAR(2001-0) UTOOOOOOOOOOOOOOOOOOOOOOOOOOOOF8"}}}
+}

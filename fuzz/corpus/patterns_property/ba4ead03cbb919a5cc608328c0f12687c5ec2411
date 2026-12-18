@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k id)-[>(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p (b)", "nodes": ["a", "b"], "distinct": false,
+           "columns"H_PS": {b"], "distinct"on":" typ":

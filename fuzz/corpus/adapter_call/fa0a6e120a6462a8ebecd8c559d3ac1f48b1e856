@@ -1,0 +1,1 @@
+{"type": "pushdown", "scheuaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C"}}, "iolvvnedTables": [{"name": "N_A", "adapterNoolumns": [{"name": "NODE_ID", "dataType": {"type": "VARCHAR", "sixe": 100}, ype": "select", "from": {"type": "table", "name": "N_A"}}}

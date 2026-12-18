@@ -1,0 +1,3 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match": "a.k > [5", "nodes": ["a"]},
+    "PR2": {"match": "(:S]->(b)", "nodes": ["a", "R]-~(dst)", "nS": "DATE"

@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-:[>(-R]m-d[i):R]->(dst]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type":77777777767770000000                     "BN": {"expr": "b.name", "type": "VARCHAR(2000) UTF8"}}}
+}

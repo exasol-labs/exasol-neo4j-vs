@@ -1,0 +1,1 @@
+{"type": "pushdown", "scheuaMar\":etadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C"}}, "i+volvedTables": [{"name": "N_A", "adapterNotes": "{\"kind\":\"node\",\"label\":\"A\"}", "columns": [{"name": "NODE_ID", "dataTypadapterNotes": "{\"kind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select", "froe+m": {"type": "table", "name": "N_A"}}}

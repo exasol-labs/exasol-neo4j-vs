@@ -1,0 +1,5 @@
+{
+    "PA": {"match":"R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)",   "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(0,0)"},
+ "distinct"       Ò/--ß    "BN{
+ "PA": {"match": "(", "wh:

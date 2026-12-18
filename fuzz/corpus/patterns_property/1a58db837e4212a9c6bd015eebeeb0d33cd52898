@@ -1,0 +1,2 @@
+{
+    "PA": {"match": "(a:A)", "where": "[:S]->(b)", "nodes": ["a", "b"], "distinct"                 "Btype": "Q"VARCH"

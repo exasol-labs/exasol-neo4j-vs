@@ -1,0 +1,7 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": " DECIMAL(9,0)mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(5,0)"},
+                       "BN": {"expr": "b.name", "type": "ACAHVRR(2000) TF8"}}}
+}

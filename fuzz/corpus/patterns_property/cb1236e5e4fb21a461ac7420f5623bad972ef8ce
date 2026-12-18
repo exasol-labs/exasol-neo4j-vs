@@ -1,0 +1,7 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.", "nodes": ["a"]},
+  
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type":  {"match": "(a)-[:R]->(b(", "nodes":"(9,0)"},
+              "BN": {"expr": "b.name", "type": "VARCHA"b.name", "type": "VARCHAR(3754) UTF8"}}}
+}

@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(NDS_ON*1..]->(b)\", \"nodes\": [\"a\", \"b\"]}, \"X\": {\"matches\": [\"a\"], \"distinct\": false, \"colqmns\": {\"N\": {\"exp(40) 8\"}"}}, "requestedTables": ["N_ASSET"]}

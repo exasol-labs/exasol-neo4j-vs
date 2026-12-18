@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"\"var\", \"var\": \"n\", \"prop\": \"name\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"NAME"},{"adapterNotes" 'Pump%') OR (N_ASS=ET.NAIMLE KE '%\\%%' ESCAPE '\\')","fr\"dst\"]}}"}},"type":"pushdown"}

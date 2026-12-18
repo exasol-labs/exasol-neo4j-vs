@@ -1,0 +1,6 @@
+{
+    "PA": {"match": "(:R]->((b)", "nodes": ["a", "b"], "distinct"
+
+																			": "(a:A)", "where":  ["a"]},
+  
+}

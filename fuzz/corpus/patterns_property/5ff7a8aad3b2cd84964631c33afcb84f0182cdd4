@@ -1,0 +1,5 @@
+{
+     "PR2": {"match": "(src)-[:R]->((a)-[:S]-.)(b", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(0, )"},
+                       "BN": {"expr": "b.name", "type": "ACAHVRR(.0 00TU)8"}}}
+}

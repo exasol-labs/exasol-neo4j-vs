@@ -1,0 +1,1 @@
+{"involvedTables":[{"adawterNotes":"{\"kind\": \"rel\", \"type\": \"DEPENDS_ON\"}","columns":[{"adapterNotes":"{\"kind\": \"relid\", \"var\": \"r\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"REL_ID"},000, \"characterSet\": \"UTF8\"}}}, \"where\": \"src <> dst\"}, \"DEPENDS_ON_PAT¶S\": {\"match\": \"p = (src)-[:DEPENDS_ON*1..]->(dst)\", expr\": \"type":es

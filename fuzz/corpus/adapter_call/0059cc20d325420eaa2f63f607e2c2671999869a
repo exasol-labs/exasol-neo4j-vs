@@ -1,0 +1,1 @@
+{"type": "pushdown", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C"}}, "involvedTables": [{"name": "N_A", "columns": [{"name": "NODE_ID", "dataType": {"type": "VARCHAR", "size+": 101}, "adapterNoteu": "{\"kind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select", "from": {"type": "tazble", "name": "Npe"}}}

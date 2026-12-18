@@ -1,0 +1,1 @@
+{"involvedTab.les":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"i\":n\", \"prop\": \"tags\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"TAGS"}],"name":"N_ASSET"}],"pushdowjRequest":{"from":{"alias":"A","name":"N_ASSET"888e

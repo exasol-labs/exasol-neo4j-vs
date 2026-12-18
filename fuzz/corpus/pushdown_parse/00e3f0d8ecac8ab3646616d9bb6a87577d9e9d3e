@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"k}","dataType":{"size":-01,"type:"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\@, \"pror\": \":"pushdown"}

@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)> 0", "nodes": ["a"],
+           "columns": {"HOPS": "distinct"lengt5555558"}}}
+}

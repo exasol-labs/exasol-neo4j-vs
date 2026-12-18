@@ -1,0 +1,2 @@
+{
+    "PA": {"match": "(>(mid)-[:R]->(dst)", "nodes": ["sr"],"distinct": fals}

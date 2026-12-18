@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEP_S(DNON+1..]->(b)\", \"nodes\": [\"a\", \"b\"]}, \"X\": {\"match\": \"\": {\"expr\": \"a.na\"V(RCHAR==============================(40) UTF8\"}"}}, "requestedTables": ["N_ASSET"]}

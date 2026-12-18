@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A]->(mi[)-[:R]->((b)", "nodes": ["a", "b"], "distinct": false,
+      "columns": {"HOPS": {"expr": "le1gthp)", "type"                                {xpr"}}}ÿd{"Match": "(a::S]->(b)", ""co
+0

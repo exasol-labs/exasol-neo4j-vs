@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": " src)-[:R]->(mid)-[:R]->((b)", "nodes": ["a", "faleb"], "distinct"0) UTF8"}}}
+}

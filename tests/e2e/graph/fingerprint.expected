@@ -1,0 +1,103 @@
+kind, id, k, v
+"node", "CriticalAsset", "(labels)", ["Class"]
+"node", "CriticalAsset", "iri", "CriticalAsset"
+"node", "CriticalPump", "(labels)", ["Class"]
+"node", "CriticalPump", "iri", "CriticalPump"
+"node", "Equipment", "(labels)", ["Class"]
+"node", "Equipment", "iri", "Equipment"
+"node", "Fan", "(labels)", ["Class"]
+"node", "Fan", "iri", "Fan"
+"node", "Fan_%42", "(labels)", ["Asset"]
+"node", "Fan_%42", "key", 42
+"node", "Fan_%42", "name", "Fan_%42"
+"node", "Pump", "(labels)", ["Class"]
+"node", "Pump", "iri", "Pump"
+"node", "Pump 40", "(labels)", ["Asset"]
+"node", "Pump 40", "key", 40
+"node", "Pump 40", "name", "Pump 40"
+"node", "Pump 40", "score", 1.5
+"node", "S1", "(labels)", ["Supplier"]
+"node", "S1", "name", "S1"
+"node", "Thing", "(labels)", ["Class"]
+"node", "Thing", "iri", "Thing"
+"node", "Valve", "(labels)", ["Class"]
+"node", "Valve", "iri", "Valve"
+"node", "pump 41", "(labels)", ["Asset"]
+"node", "pump 41", "key", 41
+"node", "pump 41", "name", "pump 41"
+"node", "unlabeled", "(labels)", []
+"node", "unlabeled", "name", "unlabeled"
+"node", "urn:asset:11", "(labels)", ["Asset"]
+"node", "urn:asset:11", "iri", "urn:asset:11"
+"node", "urn:asset:11", "key", 11
+"node", "urn:asset:11", "name", ""
+"node", "urn:asset:7", "(labels)", ["Asset", "Critical"]
+"node", "urn:asset:7", "iri", "urn:asset:7"
+"node", "urn:asset:7", "key", 7
+"node", "urn:asset:7", "name", "Pump 7"
+"node", "urn:asset:7", "score", 1.5
+"node", "urn:asset:7", "serial", 9007199254740993
+"node", "urn:asset:7", "tags", ["a", "a"]
+"node", "urn:asset:9", "(labels)", ["Asset"]
+"node", "urn:asset:9", "iri", "urn:asset:9"
+"node", "urn:asset:9", "key", 9
+"node", "urn:asset:9", "name", "Valve 9"
+"node", "urn:asset:9", "score", NaN
+"node", "urn:asset:9", "tags", []
+"node", "urn:asset:component-17", "(labels)", ["Asset"]
+"node", "urn:asset:component-17", "iri", "urn:asset:component-17"
+"node", "urn:asset:component-17", "key", 17
+"node", "urn:asset:component-17", "name", "Component 17"
+"node", "urn:asset:component-17", "score", -2.0
+kind, id, k, v
+"rel", "DEPENDS_ON Fan_%42 -> pump 41 d9", "(rel)", 1
+"rel", "DEPENDS_ON Fan_%42 -> pump 41 d9", "criticality", "HIGH"
+"rel", "DEPENDS_ON Fan_%42 -> pump 41 d9", "dep_key", "d9"
+"rel", "DEPENDS_ON Pump 40 -> urn:asset:7 d7", "(rel)", 1
+"rel", "DEPENDS_ON Pump 40 -> urn:asset:7 d7", "criticality", "HIGH"
+"rel", "DEPENDS_ON Pump 40 -> urn:asset:7 d7", "dep_key", "d7"
+"rel", "DEPENDS_ON pump 41 -> Pump 40 d8", "(rel)", 1
+"rel", "DEPENDS_ON pump 41 -> Pump 40 d8", "criticality", "LOW"
+"rel", "DEPENDS_ON pump 41 -> Pump 40 d8", "dep_key", "d8"
+"rel", "DEPENDS_ON unlabeled -> urn:asset:7 d6", "(rel)", 1
+"rel", "DEPENDS_ON unlabeled -> urn:asset:7 d6", "dep_key", "d6"
+"rel", "DEPENDS_ON urn:asset:7 -> urn:asset:component-17 d1", "(rel)", 1
+"rel", "DEPENDS_ON urn:asset:7 -> urn:asset:component-17 d1", "criticality", "HIGH"
+"rel", "DEPENDS_ON urn:asset:7 -> urn:asset:component-17 d1", "dep_key", "d1"
+"rel", "DEPENDS_ON urn:asset:7 -> urn:asset:component-17 d2", "(rel)", 1
+"rel", "DEPENDS_ON urn:asset:7 -> urn:asset:component-17 d2", "criticality", "LOW"
+"rel", "DEPENDS_ON urn:asset:7 -> urn:asset:component-17 d2", "dep_key", "d2"
+"rel", "DEPENDS_ON urn:asset:9 -> S1 d5", "(rel)", 1
+"rel", "DEPENDS_ON urn:asset:9 -> S1 d5", "criticality", ""
+"rel", "DEPENDS_ON urn:asset:9 -> S1 d5", "dep_key", "d5"
+"rel", "DEPENDS_ON urn:asset:9 -> urn:asset:component-17 d3", "(rel)", 1
+"rel", "DEPENDS_ON urn:asset:9 -> urn:asset:component-17 d3", "criticality", "HIGH"
+"rel", "DEPENDS_ON urn:asset:9 -> urn:asset:component-17 d3", "dep_key", "d3"
+"rel", "DEPENDS_ON urn:asset:component-17 -> urn:asset:component-17 d4", "(rel)", 1
+"rel", "DEPENDS_ON urn:asset:component-17 -> urn:asset:component-17 d4", "criticality", "LOW"
+"rel", "DEPENDS_ON urn:asset:component-17 -> urn:asset:component-17 d4", "dep_key", "d4"
+"rel", "HAS_TYPE Pump 40 -> Fan a4", "(rel)", 1
+"rel", "HAS_TYPE Pump 40 -> Fan a4", "assertion", "a4"
+"rel", "HAS_TYPE urn:asset:11 -> Equipment a3", "(rel)", 1
+"rel", "HAS_TYPE urn:asset:11 -> Equipment a3", "assertion", "a3"
+"rel", "HAS_TYPE urn:asset:7 -> CriticalPump a1", "(rel)", 1
+"rel", "HAS_TYPE urn:asset:7 -> CriticalPump a1", "assertion", "a1"
+"rel", "HAS_TYPE urn:asset:9 -> Valve a2", "(rel)", 1
+"rel", "HAS_TYPE urn:asset:9 -> Valve a2", "assertion", "a2"
+"rel", "SUBCLASS_OF CriticalAsset -> Equipment ", "(rel)", 1
+"rel", "SUBCLASS_OF CriticalPump -> CriticalAsset ", "(rel)", 1
+"rel", "SUBCLASS_OF CriticalPump -> Pump ", "(rel)", 1
+"rel", "SUBCLASS_OF Equipment -> Thing ", "(rel)", 1
+"rel", "SUBCLASS_OF Pump -> CriticalAsset ", "(rel)", 1
+"rel", "SUBCLASS_OF Pump -> Equipment ", "(rel)", 1
+"rel", "SUBCLASS_OF Thing -> Equipment ", "(rel)", 1
+kind, n, s, p, l
+"units", 200000, 19999900000, 50, 2088890
+kind, n, w, h
+"feeds", 600000, 1200000, 296127048426
+kind, n, s, v, l
+"bulk", 500000, 125000250000, 4.166675E10, 3388895
+name, labelsOrTypes, properties
+"asset_iri", ["Asset"], ["iri"]
+"class_iri", ["Class"], ["iri"]
+"unit_uid", ["Unit"], ["uid"]

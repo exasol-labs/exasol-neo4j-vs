@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.# > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS">(dst)á, "no    ÿÿÿype": "ACAHVRR() UTF9"}}}
+}

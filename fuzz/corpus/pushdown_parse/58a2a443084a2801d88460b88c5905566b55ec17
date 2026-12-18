@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kinh\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterterNo4es":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"keygs\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"TAGS"}],"name"S"N_ASSET"},{"adapterNotes":"{\"kind\": \"pattern\", \"match\": \"(asset:Asset)-[:HAS_me":"EFFECTIVE_TYPE","type":"table"ME":"NEO4J_rcdown"}

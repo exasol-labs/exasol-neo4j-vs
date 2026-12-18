@@ -1,0 +1,10 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0",     "columns": {"HOPS": 
+
+
+
+
+
+
+
+}

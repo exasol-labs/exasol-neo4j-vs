@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+
+    "PS":   "columnVARCHAR(10) UTF8xthtrue(p)", 0) UTF8"}}}
+}

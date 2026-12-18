@@ -1,0 +1,24 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumnS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"}}}}}}}}}}}}}}}a.v", "type":{
+    "PA": {"matmatch":				
+q
+
+
+
+
+
+ž
+
+
+ [{"lumn": false, "coa", "b"], "

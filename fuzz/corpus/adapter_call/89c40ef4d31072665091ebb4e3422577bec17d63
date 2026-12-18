@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": y\"match\": \"(a)-[:DEPENDS\": [\"a\"], \"disF8\"}"}}, "requestedTables": ["N_ASSET"]}

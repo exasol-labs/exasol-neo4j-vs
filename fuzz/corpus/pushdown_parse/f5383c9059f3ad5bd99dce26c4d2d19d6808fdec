@@ -1,0 +1,10 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Unit\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARl"},"filter_expr_string_for_debug":"A.UID=12345","from":{"condition":{"expressions":[{"left":{"columnNr":1,"name":"START_ID","tableAlias":"R3","tableName":"R_FEEDS","type":"column"},"right":{"columnNr":2,"name":"END_ID","tableAlias":"R2","tableName":"R_FEEDS","type":"column"},"type":"predicate_equal"},{"left":{"columnNr":2,"name":"END_ID","tableAlias":"R3","tableName":"R_FEEDS","type":"column"},"right":{"columnNr":0,"name":"NODE_ID","tableAlias":"A","tableName":"N_UNIT","type":"column"},"type":"predicate_equal"}],"type":"predicate_and"},"join_type":"inner","left":{"condition":{"left":{"columnNr":1,"name":"START_ID","tableAlias":"R2","tableName":"R_FEEDS","type":"column"},"right":{"columnNr":2,"name":"END_ID","tableAlias":"R1","tableName":"R_FEEDS","type":"column"},"type":"predicate_equal"},"join_type":"inner","left":{"condition":{"left":{"columnNr":1,"name":"START_ID","tableAlias":"R1","tableName":"R_FEEDS","type":"column"},"right":{"columnNr":0,"name":"NODE_ID","tableAlias":"A","tableName":"N_UNIT","type":"column"},"type":"predicate_equal"},"join_type":"inner","left":{"alias":"A","name":"N_UNIT","type":"table"},"right":{"alias":"R1","name":"R_FEEDS","type":"table"},"type":"join"},"right":{"alias":"R2","name":"R_FEEDS","type":"table"},"type":"join"},"right":{"alias":"R3","name":"R_FEEDS","type":"table"},"type":"join"},"selectList":[{"name":"COUNT","type":"function_aggregate"}],"selectListDataTypes":[{"precision":18,"scale":0,"type":"DECIMAL"}],"type":ÿÿÿ"select"},"schemaMetad{"involve\"
+
+
+
+
+
+
+
+
+~ÿÿ::0,"type":"DECIMAL"},{"tydst\"}, \&DEPENDS_ON_PATHS\": {\"matcataInfo":{"name":hwn"NEO_CAP","properties":{"C\"precision\": 9, \"scale\"": 0}}},

@@ -1,0 +1,294 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"ma": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch":{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumntmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch":{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":			["a"], "distinct": false, "columns": {"V": {"exppe":{
+    "PA": {"ma": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch":{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumntmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch":{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":				
+
+
+
+{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumntmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch":{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"type":{
+    "PA":   "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn"
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"tch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {	
+
+
+
+
+
+
+
+
+
+{
+    "PA": {
+ [{"lumns": {" {at"match":"( a:A)", "where": "a.k->(b)", "nodes": ["a", "b"], "

@@ -1,0 +1,2 @@
+{
+    "PA": {"match": ")", "where": "a.k", "nodes": ["a", "b"], "distinct":      "column"""}

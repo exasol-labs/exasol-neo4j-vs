@@ -1,0 +1,19 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR1": {"match": " src)->((b)",      "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(50)"},
+            "P": 
+
+
+
+
+
+
+
+
+
+
+
+
+"expr": "b.name", "": {"match": "(a:A)", "where":  ["a"]},
+  
+}

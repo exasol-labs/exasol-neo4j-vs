@@ -1,0 +1,3 @@
+{"involvedTables":[{"adapt":"{","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"asset\"}","dataType":{"siz%":
+
+","type":"VARCHAR"},"name":"ASSET_ID"},{"adapterNotRCHAR"},"name":"WITNESS"}],"F*1..]"pushdown"}

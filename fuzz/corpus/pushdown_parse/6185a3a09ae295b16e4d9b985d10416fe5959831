@@ -1,0 +1,6 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"COUNTlabel\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"prop\": \"iri\"}","dataType":{"size":1000,"type":"VARCHAR"},"name":"IRI"},{"adaptedapterNotes":"{\"kind\": \"propS\", \"var\": \"n\", \"prop\": \"Serial\"}","dataType":{"precision":38,"scale":0,"type":"DECIMAL"},"name":"SERIAL"},{"adapterNotes":"{{\"kind\e":{"size":100n\",VARCHAR"VARCHAR"},"na, \"
+
+
+
+m
+p"

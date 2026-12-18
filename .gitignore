@@ -1,0 +1,51 @@
+# Rust build output (host, the Linux toolchain image, the fuzz workspace)
+/target/
+/target-linux/
+/fuzz/target/
+
+# Fuzzing: crash artifacts and coverage stay local; fuzz/corpus is tracked (make fuzz-replay)
+/fuzz/artifacts/
+/fuzz/coverage/
+
+# Release output (make release); publish the tarball, do not commit it
+/dist/
+
+# Coverage reports (make coverage); coverage-baseline.toml is the tracked ratchet
+lcov.info
+coverage.json
+*.profraw
+*.profdata
+
+# Differential run reports (make e2e-differential)
+/differential-*.json
+
+# Snapshot files insta writes for review
+*.snap.new
+*.pending-snap
+
+# Earlier experiments (driver evaluation, Python reference prototype): kept locally, not published
+/gate0/
+/prototype/
+
+# Design notes, plans and investigations stay local
+/plans/
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store

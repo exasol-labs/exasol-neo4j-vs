@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\b}","olumns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},ooooooooooooooooooooooooooooooooooooooooooooooo"name":"NODE_ID"},{"adapterNotes":"{\","type":"column"}],"selectListDataTypes":[{"precision":19,"scalepe":"pushdown"}

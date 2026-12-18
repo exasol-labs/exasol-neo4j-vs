@@ -1,0 +1,5 @@
+{
+    "Pz": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-:[>(-R]m-d[i):R]->(dst)true", "nodes": ["b"], "distinct": false,
+           "columns": {"HOPS": {"expr"  {
+ 

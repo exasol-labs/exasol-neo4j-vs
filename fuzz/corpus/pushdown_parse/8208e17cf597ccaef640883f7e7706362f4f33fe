@@ -1,0 +1,16 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"IRI"},{"adapterNCOUNTotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"key\"}","dataType":{"precision":19,"scale":0,"type":"DECIMAL"},"name":"KEY"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"name\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"NAME"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"score\"}","dataType":{"type":"DOnodes\": [\"src\", \"dst\"]}, \"DEPENDS_ON_SH[\"src\", \"dst\"]}, \"DEPENDS_ON_SHORTEST\": {\"match\": \"p = shortestPath((src:Asset)-[:DEPENDS_ON*1..]->(dst:Asset))\", \"nodes\": [\"src\", \"dst\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(p)\", \"type\": {\"type\": \"DECIMAL\", \"precision
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\": 9, \"scale\": 0}}, \"PA": \"UTFr\": \"reduce(t = '', x IN nodes(p) | t + '/' + coale\": {\"type\": \"VARCHAR\", \"size\": 2000, \"characterSet\": \"UTF8\"}}}}, \"DEPENDS_ON_UNDIRECTED\": {\"match\": \"(a)-[:DEPENDS_ON]"distinct\": false}, \"FEEDS_HEAVY_1_3\": {\"match\": \"(src:Unit) (()-[r:FEEDSллллллллллллллллллллллллллллллллллллллллллллллллллллллллллллллллллл WHERE r.w >= 2]->()){1,3} (dst:Unit)\", \"nodes\": [\"src\", \"dst\"]}}"}},"type":"pushdown"}

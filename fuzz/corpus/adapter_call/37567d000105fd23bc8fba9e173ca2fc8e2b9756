@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*1..]->(b)\", \"nodes\": [\"a\", \"b\"]}, \"X\": {\"match\": \"(a)\", \"nodes\": [\"a\"], \"distinct\": f!lse, \"columns\": {\"N\":\", \"nodes\": [\"a\"]ns\": {\"N\":\", \"nodes\": [\"a\"], TF8\"}"}}, "requestedTables": ["N_ASSET"]}

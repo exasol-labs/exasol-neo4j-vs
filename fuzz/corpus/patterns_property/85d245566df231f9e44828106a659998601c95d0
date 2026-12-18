@@ -1,0 +1,6 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.kR]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": "DECIMAL(5,0)"},
+    "precision"                  "expr" {"expr": "b.name",F8"}}}
+}

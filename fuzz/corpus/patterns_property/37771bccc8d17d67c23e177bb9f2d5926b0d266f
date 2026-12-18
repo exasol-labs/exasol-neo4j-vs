@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},  "PS": {"match": "p $=( a)-[Ʊ]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p9", "type": "DECnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnneann`s(-)nuenn)na(nnnnnnnn>nnnnnnnnse(a8"}}}
+}

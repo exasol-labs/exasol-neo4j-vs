@@ -1,0 +1,2 @@
+{ "PA": {"match": "scale", "where": "a.k > 0", "nodes": ["a"],
+       "columns": {"HOPS": {"expr": "leh(p)", "type": "DECIM\\\\\\: "(a)\\   

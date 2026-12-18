@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:3]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns":   "BN": }}
+}

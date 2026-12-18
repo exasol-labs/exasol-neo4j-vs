@@ -1,0 +1,2 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > {(b)", "nodes": ["a", "b"],"nodes""}}}

@@ -1,0 +1,3 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"ASS_OF*1..]->(cls(w)[i + 1..])\", \"distinct\": false}","columns":[{"adapterNopterNotes":"{\"kind\": \"id\", \"tar\": \"class\"}","dataType":{"size":100,"type":"VARCHAR"},"name"
+
+{"involvedTables":[{"adapteN_ASSET","type":"table"},"type":"join"},"selectList":[{"ctlumnNr":1,"name":"HOPS","tabl:Unit) (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (d"literal_null"nodes\", \"dst\"]}}"}},"type":"pushdown"}

@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns":{ "HOPS": {"expr": "length(p)", "type": "DECIMAL(0,0)"},
+ "distinctJ"   "AHVRR(1000) UTF8"}}}
+}

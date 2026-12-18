@@ -1,0 +1,1 @@
+{"type": "createVirtualSchema", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"matchNDS_ON*1..]->(b)\", \"nodes\": [\"a\", \"b\"]}}", "TYPE_OVERRIƺS": "{\"N_ASSET.NAME\": \"VARCHAJ(40) UTF8\"}"}}}

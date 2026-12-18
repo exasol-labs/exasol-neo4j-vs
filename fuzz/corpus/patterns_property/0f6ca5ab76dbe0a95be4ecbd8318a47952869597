@@ -1,0 +1,31 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+     "nodes": ["a"]},
+  
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HON": {"expr": "b.name", "type":{
+    "PA": {"match": "(a:A)", "where": "a.kR]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distin"columns"ct": fa{": "a.v", "type":{
+    "PA": {c"hm:a"t				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {				[			

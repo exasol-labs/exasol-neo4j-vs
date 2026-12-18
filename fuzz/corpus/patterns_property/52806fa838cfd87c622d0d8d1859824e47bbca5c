@@ -1,0 +1,4 @@
+{
+    "": {"match": "(a:A)", "where": "a&k > 0", "nodes": ["a"]},
+    ""PR2": {"match": "(src)-:[>(-R]mid)-[:R]-> UTF8"}}}
+}

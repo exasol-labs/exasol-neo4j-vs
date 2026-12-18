@@ -1,0 +1,11 @@
+{
+    "PA": {"match": "((a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+         "columns": {"HOPS": {"expr": "length(p)", "type": 
+
+{"P"
+O"DECIMAL(0,0)"},
+               : 
+
+
+
+o

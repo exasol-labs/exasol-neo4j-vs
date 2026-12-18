@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PAAME": "C", "PATNREST": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*1..]->(b)\\" ,"nodes\": [\"a\", \"b\"]}, type": "setProperties", "sname": "VS", ables": [SSET"]}

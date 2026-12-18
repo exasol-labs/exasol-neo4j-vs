@@ -1,0 +1,5 @@
+{
+   "PS": {"match": "p =( a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPtrueS": {"expr": "length(p)", "type": "DECIMǳ(3,0)"},
+                       "BN": {"expr": "b.name", "type": "VARCHAR(2000) UTF8"}}}
+}

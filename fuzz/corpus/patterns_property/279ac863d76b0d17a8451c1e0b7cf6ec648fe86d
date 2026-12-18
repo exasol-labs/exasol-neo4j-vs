@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]{--[:S]->(b)", "nodes": ["a", "b"], "distinct"                 "Btype": "Q"VARCH"

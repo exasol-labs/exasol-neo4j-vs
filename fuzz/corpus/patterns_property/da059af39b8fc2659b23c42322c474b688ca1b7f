@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A)", "where"            : "a.k > 0", "nodes": ["a"]},
+    "PR3": {"match"

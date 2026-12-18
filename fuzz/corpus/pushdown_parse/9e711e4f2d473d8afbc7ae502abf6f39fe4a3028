@@ -1,0 +1,1 @@
+{"involvedTables":‡[{"adapterNotes":"{\"kind\": \"pattern\", \"match\": \"p = shortestPath((src:Asset*-[:DEPENDS_ON*1..]->(dst:Asset))\", \"where\": \"skkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkrc <> dst\", \"distinct\": false}","columns":[{"adapterNo"src\", \"dst\"]}}"}},"type":"pushdown"}

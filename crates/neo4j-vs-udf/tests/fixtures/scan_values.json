@@ -1,0 +1,1749 @@
+[
+ {
+  "cypher": "RETURN 'abc' AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "abc"
+  ],
+  "proto_rust": [
+   "abc"
+  ],
+  "rust": [
+   "abc"
+  ]
+ },
+ {
+  "cypher": "RETURN '' AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN 'é😀\\t\"q\"' AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "é😀\t\"q\""
+  ],
+  "proto_rust": [
+   "é😀\t\"q\""
+  ],
+  "rust": [
+   "é😀\t\"q\""
+  ]
+ },
+ {
+  "cypher": "RETURN 1 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1"
+  ],
+  "proto_rust": [
+   "1"
+  ],
+  "rust": [
+   "1"
+  ]
+ },
+ {
+  "cypher": "RETURN -7 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "-7"
+  ],
+  "proto_rust": [
+   "249"
+  ],
+  "rust": [
+   "-7"
+  ]
+ },
+ {
+  "cypher": "RETURN 9007199254740993 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "9007199254740993"
+  ],
+  "proto_rust": [
+   "9007199254740993"
+  ],
+  "rust": [
+   "9007199254740993"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.5 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.5"
+  ],
+  "proto_rust": [
+   "1.5"
+  ],
+  "rust": [
+   "1.5"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.0"
+  ],
+  "proto_rust": [
+   "1.0"
+  ],
+  "rust": [
+   "1.0"
+  ]
+ },
+ {
+  "cypher": "RETURN -0.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "-0.0"
+  ],
+  "proto_rust": [
+   "-0.0"
+  ],
+  "rust": [
+   "-0.0"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.1 + 0.2 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "0.30000000000000004"
+  ],
+  "proto_rust": [
+   "0.30000000000000004"
+  ],
+  "rust": [
+   "0.30000000000000004"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e7 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.0E7"
+  ],
+  "proto_rust": [
+   "10000000.0"
+  ],
+  "rust": [
+   "1.0E7"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.5e7 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.5E7"
+  ],
+  "proto_rust": [
+   "15000000.0"
+  ],
+  "rust": [
+   "1.5E7"
+  ]
+ },
+ {
+  "cypher": "RETURN 9999999.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "9999999.0"
+  ],
+  "proto_rust": [
+   "9999999.0"
+  ],
+  "rust": [
+   "9999999.0"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e-3 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "0.001"
+  ],
+  "proto_rust": [
+   "0.001"
+  ],
+  "rust": [
+   "0.001"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e-4 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.0E-4"
+  ],
+  "proto_rust": [
+   "0.0001"
+  ],
+  "rust": [
+   "1.0E-4"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.23e-5 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.23E-5"
+  ],
+  "proto_rust": [
+   "1.23e-5"
+  ],
+  "rust": [
+   "1.23E-5"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e21 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.0E21"
+  ],
+  "proto_rust": [
+   "1e21"
+  ],
+  "rust": [
+   "1.0E21"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e300 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.0E300"
+  ],
+  "proto_rust": [
+   "1e300"
+  ],
+  "rust": [
+   "1.0E300"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.0/0.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "NaN"
+  ],
+  "proto_rust": [
+   "NaN"
+  ],
+  "rust": [
+   "NaN"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.0/0.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "Infinity"
+  ],
+  "proto_rust": [
+   "inf"
+  ],
+  "rust": [
+   "Infinity"
+  ]
+ },
+ {
+  "cypher": "RETURN -1.0/0.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "-Infinity"
+  ],
+  "proto_rust": [
+   "-inf"
+  ],
+  "rust": [
+   "-Infinity"
+  ]
+ },
+ {
+  "cypher": "RETURN true AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "TRUE"
+  ],
+  "proto_rust": [
+   "true"
+  ],
+  "rust": [
+   "TRUE"
+  ]
+ },
+ {
+  "cypher": "RETURN false AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "FALSE"
+  ],
+  "proto_rust": [
+   "false"
+  ],
+  "rust": [
+   "FALSE"
+  ]
+ },
+ {
+  "cypher": "RETURN [1, 2] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[1, 2]"
+  ],
+  "proto_rust": [
+   "[1, 2]"
+  ],
+  "rust": [
+   "[1, 2]"
+  ]
+ },
+ {
+  "cypher": "RETURN ['a', 'b'] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[\"a\", \"b\"]"
+  ],
+  "proto_rust": [
+   "[\"a\", \"b\"]"
+  ],
+  "rust": [
+   "[\"a\", \"b\"]"
+  ]
+ },
+ {
+  "cypher": "RETURN [1, 'a', null, 1.5, true] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[1, \"a\", NULL, 1.5, TRUE]"
+  ],
+  "proto_rust": [
+   "[1, \"a\", NULL, 1.5, true]"
+  ],
+  "rust": [
+   "[1, \"a\", NULL, 1.5, TRUE]"
+  ]
+ },
+ {
+  "cypher": "RETURN [] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[]"
+  ],
+  "proto_rust": [
+   "[]"
+  ],
+  "rust": [
+   "[]"
+  ]
+ },
+ {
+  "cypher": "RETURN [[1], ['x']] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[[1], [\"x\"]]"
+  ],
+  "proto_rust": [
+   "[[1], [\"x\"]]"
+  ],
+  "rust": [
+   "[[1], [\"x\"]]"
+  ]
+ },
+ {
+  "cypher": "RETURN ['say \"hi\"'] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[\"say \\\"hi\\\"\"]"
+  ],
+  "proto_rust": [
+   "[\"say \"hi\"\"]"
+  ],
+  "rust": [
+   "[\"say \\\"hi\\\"\"]"
+  ]
+ },
+ {
+  "cypher": "RETURN {a: 1, b: 'x'} AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "{a: 1, b: \"x\"}"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "{a: 1, b: \"x\"}"
+  ]
+ },
+ {
+  "cypher": "RETURN date('2024-01-02') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:05') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04:05"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04:05"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:05.120') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04:05.120"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04:05.120"
+  ]
+ },
+ {
+  "cypher": "RETURN localtime('03:04:05') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "03:04:05"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "03:04:05"
+  ]
+ },
+ {
+  "cypher": "RETURN datetime('2024-01-02T03:04:05Z') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04:05Z"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04:05Z"
+  ]
+ },
+ {
+  "cypher": "RETURN duration('P1DT2H') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "P0M1DT7200S"
+  ],
+  "proto_rust": [
+   "[93600, 0]"
+  ],
+  "rust": [
+   "P0M1DT7200S"
+  ]
+ },
+ {
+  "cypher": "RETURN point({x: 1.0, y: 2.0}) AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "Point{srid=7203, x=1.0, y=2.0}"
+  ],
+  "proto_rust": "ERROR",
+  "rust": [
+   "Point{srid=7203, x=1.0, y=2.0}"
+  ]
+ },
+ {
+  "cypher": "RETURN 'abcdef' AS c0",
+  "type": "VARCHAR(3)",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN null AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN 1 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   "1"
+  ],
+  "proto_rust": [
+   "1"
+  ],
+  "rust": [
+   "1"
+  ],
+  "exasol_cast": [
+   "1"
+  ]
+ },
+ {
+  "cypher": "RETURN -1 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   "-1"
+  ],
+  "proto_rust": [
+   "255"
+  ],
+  "rust": [
+   "-1"
+  ],
+  "exasol_cast": [
+   "-1"
+  ]
+ },
+ {
+  "cypher": "RETURN 9007199254740993 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   "9007199254740993"
+  ],
+  "proto_rust": [
+   "9007199254740993"
+  ],
+  "rust": [
+   "9007199254740993"
+  ]
+ },
+ {
+  "cypher": "RETURN 9223372036854775807 AS c0",
+  "type": "DECIMAL(36,0)",
+  "java": [
+   "9223372036854775807"
+  ],
+  "proto_rust": [
+   "9223372036854775807"
+  ],
+  "rust": [
+   "9223372036854775807"
+  ]
+ },
+ {
+  "cypher": "RETURN 123456789012345678 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   "123456789012345678"
+  ],
+  "proto_rust": [
+   "123456789012345678"
+  ],
+  "rust": [
+   "123456789012345678"
+  ]
+ },
+ {
+  "cypher": "RETURN 1234567890123456789 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN 7 AS c0",
+  "type": "DECIMAL(18,2)",
+  "java": [
+   "7"
+  ],
+  "proto_rust": [
+   "7"
+  ],
+  "rust": [
+   "7"
+  ],
+  "exasol_cast": [
+   "7"
+  ]
+ },
+ {
+  "cypher": "RETURN 7 AS c0",
+  "type": "DECIMAL(9,0)",
+  "java": [
+   "7"
+  ],
+  "proto_rust": [
+   "7"
+  ],
+  "rust": [
+   "7"
+  ],
+  "exasol_cast": [
+   "7"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.0 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   "1"
+  ],
+  "proto_rust": [
+   "1"
+  ],
+  "rust": [
+   "1"
+  ],
+  "exasol_cast": [
+   "1"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.4 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": [
+   "1"
+  ],
+  "rust": [
+   "1"
+  ],
+  "exasol_cast": [
+   "1"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.5 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": [
+   "2"
+  ],
+  "rust": [
+   "2"
+  ],
+  "exasol_cast": [
+   "2"
+  ]
+ },
+ {
+  "cypher": "RETURN 2.5 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": [
+   "3"
+  ],
+  "rust": [
+   "3"
+  ],
+  "exasol_cast": [
+   "3"
+  ]
+ },
+ {
+  "cypher": "RETURN -1.5 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": [
+   "-2"
+  ],
+  "rust": [
+   "-2"
+  ],
+  "exasol_cast": [
+   "-2"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.005 AS c0",
+  "type": "DECIMAL(18,2)",
+  "java": [
+   "1.01"
+  ],
+  "proto_rust": [
+   "1"
+  ],
+  "rust": [
+   "1.01"
+  ],
+  "exasol_cast": [
+   "1"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.25 AS c0",
+  "type": "DECIMAL(18,2)",
+  "java": [
+   "1.25"
+  ],
+  "proto_rust": [
+   "1.25"
+  ],
+  "rust": [
+   "1.25"
+  ],
+  "exasol_cast": [
+   "1.25"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.234 AS c0",
+  "type": "DECIMAL(18,2)",
+  "java": [
+   "1.23"
+  ],
+  "proto_rust": [
+   "1.23"
+  ],
+  "rust": [
+   "1.23"
+  ],
+  "exasol_cast": [
+   "1.23"
+  ]
+ },
+ {
+  "cypher": "RETURN -0.125 AS c0",
+  "type": "DECIMAL(18,2)",
+  "java": [
+   "-0.13"
+  ],
+  "proto_rust": [
+   "-0.13"
+  ],
+  "rust": [
+   "-0.13"
+  ],
+  "exasol_cast": [
+   "-0.13"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.1 + 0.2 AS c0",
+  "type": "DECIMAL(18,2)",
+  "java": [
+   "0.3"
+  ],
+  "proto_rust": [
+   "0.3"
+  ],
+  "rust": [
+   "0.3"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e20 AS c0",
+  "type": "DECIMAL(36,0)",
+  "java": [
+   "100000000000000000000"
+  ],
+  "proto_rust": [
+   "100000000000000000000"
+  ],
+  "rust": [
+   "100000000000000000000"
+  ],
+  "exasol_cast": [
+   "100000000000000000000"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.5 AS c0",
+  "type": "DECIMAL(36,3)",
+  "java": [
+   "1.5"
+  ],
+  "proto_rust": [
+   "1.5"
+  ],
+  "rust": [
+   "1.5"
+  ],
+  "exasol_cast": [
+   "1.5"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.0/0.0 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": [
+   "0"
+  ],
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN 1e30 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN '12' AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN true AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN 1 AS c0",
+  "type": "DOUBLE",
+  "java": [
+   "1"
+  ],
+  "proto_rust": [
+   "1"
+  ],
+  "rust": [
+   "1"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.5 AS c0",
+  "type": "DOUBLE",
+  "java": [
+   "1.5"
+  ],
+  "proto_rust": [
+   "1.5"
+  ],
+  "rust": [
+   "1.5"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.1 + 0.2 AS c0",
+  "type": "DOUBLE",
+  "java": [
+   "0.3"
+  ],
+  "proto_rust": [
+   "0.3"
+  ],
+  "rust": [
+   "0.3"
+  ]
+ },
+ {
+  "cypher": "RETURN 9007199254740993 AS c0",
+  "type": "DOUBLE",
+  "java": "ERROR",
+  "proto_rust": [
+   "9.00719925474099e15"
+  ],
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN 1.0/0.0 AS c0",
+  "type": "DOUBLE",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN '1.5' AS c0",
+  "type": "DOUBLE",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN true AS c0",
+  "type": "BOOLEAN",
+  "java": [
+   "TRUE"
+  ],
+  "proto_rust": [
+   "TRUE"
+  ],
+  "rust": [
+   "TRUE"
+  ]
+ },
+ {
+  "cypher": "RETURN false AS c0",
+  "type": "BOOLEAN",
+  "java": [
+   "FALSE"
+  ],
+  "proto_rust": [
+   "FALSE"
+  ],
+  "rust": [
+   "FALSE"
+  ]
+ },
+ {
+  "cypher": "RETURN 1 AS c0",
+  "type": "BOOLEAN",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN 'true' AS c0",
+  "type": "BOOLEAN",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN date('2024-01-02') AS c0",
+  "type": "DATE",
+  "java": [
+   "2024-01-02"
+  ],
+  "proto_rust": [
+   "2024-01-02"
+  ],
+  "rust": [
+   "2024-01-02"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:05') AS c0",
+  "type": "DATE",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN '2024-01-02' AS c0",
+  "type": "DATE",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:05.123456') AS c0",
+  "type": "TIMESTAMP",
+  "java": [
+   "2024-01-02 03:04:05.123000"
+  ],
+  "proto_rust": [
+   "2024-01-02 03:04:05.123000"
+  ],
+  "rust": [
+   "2024-01-02 03:04:05.123000"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:05.123456') AS c0",
+  "type": "TIMESTAMP(6)",
+  "java": [
+   "2024-01-02 03:04:05.123456"
+  ],
+  "proto_rust": [
+   "2024-01-02 03:04:05.123456"
+  ],
+  "rust": [
+   "2024-01-02 03:04:05.123456"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:05.123456789') AS c0",
+  "type": "TIMESTAMP(9)",
+  "java": [
+   "2024-01-02 03:04:05.123456"
+  ],
+  "proto_rust": [
+   "2024-01-02 03:04:05.123456"
+  ],
+  "rust": [
+   "2024-01-02 03:04:05.123456"
+  ]
+ },
+ {
+  "cypher": "RETURN date('2024-01-02') AS c0",
+  "type": "TIMESTAMP",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN datetime('2024-01-02T03:04:05Z') AS c0",
+  "type": "TIMESTAMP",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN -7 AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   "-7"
+  ],
+  "proto_rust": [
+   "249"
+  ],
+  "rust": [
+   "-7"
+  ],
+  "exasol_cast": [
+   "-7"
+  ]
+ },
+ {
+  "cypher": "RETURN -16 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "-16"
+  ],
+  "proto_rust": [
+   "240"
+  ],
+  "rust": [
+   "-16"
+  ]
+ },
+ {
+  "cypher": "RETURN [-1, -128] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[-1, -128]"
+  ],
+  "proto_rust": [
+   "[255, -128]"
+  ],
+  "rust": [
+   "[-1, -128]"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.0/0.0 AS c0",
+  "type": "DOUBLE",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN -1.0/0.0 AS c0",
+  "type": "DOUBLE",
+  "java": "ERROR",
+  "proto_rust": "ERROR",
+  "rust": "ERROR"
+ },
+ {
+  "cypher": "RETURN -0.0 AS c0",
+  "type": "DOUBLE",
+  "java": [
+   "0"
+  ],
+  "proto_rust": [
+   "0"
+  ],
+  "rust": [
+   "0"
+  ]
+ },
+ {
+  "cypher": "RETURN 1e308 * 10 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "Infinity"
+  ],
+  "proto_rust": [
+   "inf"
+  ],
+  "rust": [
+   "Infinity"
+  ]
+ },
+ {
+  "cypher": "RETURN 4.9e-324 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "4.9E-324"
+  ],
+  "proto_rust": [
+   "5e-324"
+  ],
+  "rust": [
+   "4.9E-324"
+  ]
+ },
+ {
+  "cypher": "RETURN 123456789.125 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.23456789125E8"
+  ],
+  "proto_rust": [
+   "123456789.125"
+  ],
+  "rust": [
+   "1.23456789125E8"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.5 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "0.5"
+  ],
+  "proto_rust": [
+   "0.5"
+  ],
+  "rust": [
+   "0.5"
+  ]
+ },
+ {
+  "cypher": "RETURN 8.41e21 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "8.409999999999999E21"
+  ],
+  "proto_rust": [
+   "8.41e21"
+  ],
+  "rust": [
+   "8.41E21"
+  ]
+ },
+ {
+  "cypher": "RETURN 2.82879384806159e17 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2.82879384806159008E17"
+  ],
+  "proto_rust": [
+   "2.82879384806159e17"
+  ],
+  "rust": [
+   "2.82879384806159E17"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.0e23 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "9.999999999999999E22"
+  ],
+  "proto_rust": [
+   "1e23"
+  ],
+  "rust": [
+   "1.0E23"
+  ]
+ },
+ {
+  "cypher": "RETURN 2e-322 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2.0E-322"
+  ],
+  "proto_rust": [
+   "2e-322"
+  ],
+  "rust": [
+   "2.0E-322"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.1e-320 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.1E-320"
+  ],
+  "proto_rust": [
+   "1.1e-320"
+  ],
+  "rust": [
+   "1.1E-320"
+  ]
+ },
+ {
+  "cypher": "RETURN 5e-324 * 3 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.5E-323"
+  ],
+  "proto_rust": [
+   "1.5e-323"
+  ],
+  "rust": [
+   "1.5E-323"
+  ]
+ },
+ {
+  "cypher": "RETURN 1.7976931348623157e308 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.7976931348623157E308"
+  ],
+  "proto_rust": [
+   "1.7976931348623157e308"
+  ],
+  "rust": [
+   "1.7976931348623157E308"
+  ]
+ },
+ {
+  "cypher": "RETURN 2.2250738585072014e-308 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2.2250738585072014E-308"
+  ],
+  "proto_rust": [
+   "2.2250738585072014e-308"
+  ],
+  "rust": [
+   "2.2250738585072014E-308"
+  ]
+ },
+ {
+  "cypher": "RETURN 0.001 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "0.001"
+  ],
+  "proto_rust": [
+   "0.001"
+  ],
+  "rust": [
+   "0.001"
+  ]
+ },
+ {
+  "cypher": "RETURN 9999999.999999998 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "9999999.999999998"
+  ],
+  "proto_rust": [
+   "9999999.999999998"
+  ],
+  "rust": [
+   "9999999.999999998"
+  ]
+ },
+ {
+  "cypher": "RETURN 123.456 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "123.456"
+  ],
+  "proto_rust": [
+   "123.456"
+  ],
+  "rust": [
+   "123.456"
+  ]
+ },
+ {
+  "cypher": "RETURN -1.5e-10 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "-1.5E-10"
+  ],
+  "proto_rust": [
+   "-1.5e-10"
+  ],
+  "rust": [
+   "-1.5E-10"
+  ]
+ },
+ {
+  "cypher": "RETURN 100.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "100.0"
+  ],
+  "proto_rust": [
+   "100.0"
+  ],
+  "rust": [
+   "100.0"
+  ]
+ },
+ {
+  "cypher": "RETURN 1234567.0 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1234567.0"
+  ],
+  "proto_rust": [
+   "1234567.0"
+  ],
+  "rust": [
+   "1234567.0"
+  ]
+ },
+ {
+  "cypher": "RETURN 12345678.9 AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "1.23456789E7"
+  ],
+  "proto_rust": [
+   "12345678.9"
+  ],
+  "rust": [
+   "1.23456789E7"
+  ]
+ },
+ {
+  "cypher": "RETURN ['a\\\\b', 'tab\\there'] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[\"a\\b\", \"tab\there\"]"
+  ],
+  "proto_rust": [
+   "[\"a\\b\", \"tab\there\"]"
+  ],
+  "rust": [
+   "[\"a\\b\", \"tab\there\"]"
+  ]
+ },
+ {
+  "cypher": "RETURN {z: 1, a: 2, m: [1]} AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "{a: 2, z: 1, m: [1]}"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "{a: 2, z: 1, m: [1]}"
+  ]
+ },
+ {
+  "cypher": "RETURN {} AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "{}"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "{}"
+  ]
+ },
+ {
+  "cypher": "RETURN {name: 'x', key: 1, iri: 'y', zeta: true, alpha: null} AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "{zeta: TRUE, name: \"x\", iri: \"y\", key: 1, alpha: NULL}"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "{name: \"x\", zeta: TRUE, iri: \"y\", key: 1, alpha: NULL}"
+  ]
+ },
+ {
+  "cypher": "RETURN {id: 1, x: 2, y: 3, label: 4, type: 5, value: 6, count: 7, since: 8, weight: 9, k1: 10, k2: 11, b: 12} AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "{b: 12, k1: 10, k2: 11, count: 7, weight: 9, label: 4, type: 5, x: 2, y: 3, id: 1, value: 6, since: 8}"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "{b: 12, k1: 10, k2: 11, count: 7, weight: 9, label: 4, type: 5, x: 2, y: 3, id: 1, value: 6, since: 8}"
+  ]
+ },
+ {
+  "cypher": "RETURN datetime('2024-01-02T03:04:05+01:00') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04:05+01:00"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04:05+01:00"
+  ]
+ },
+ {
+  "cypher": "RETURN datetime('2024-01-02T03:04:05[Europe/Berlin]') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04:05+01:00[Europe/Berlin]"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04:05+01:00[Europe/Berlin]"
+  ]
+ },
+ {
+  "cypher": "RETURN datetime('2024-01-02T03:04:05.000000001Z') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04:05.000000001Z"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04:05.000000001Z"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T03:04:00') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T03:04"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T03:04"
+  ]
+ },
+ {
+  "cypher": "RETURN localdatetime('2024-01-02T00:00') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "2024-01-02T00:00"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "2024-01-02T00:00"
+  ]
+ },
+ {
+  "cypher": "RETURN localtime('03:04:05.123456789') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "03:04:05.123456789"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "03:04:05.123456789"
+  ]
+ },
+ {
+  "cypher": "RETURN localtime('03:04') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "03:04"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "03:04"
+  ]
+ },
+ {
+  "cypher": "RETURN time('03:04:05+02:00') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "03:04:05+02:00"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "03:04:05+02:00"
+  ]
+ },
+ {
+  "cypher": "RETURN date('-0001-01-01') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "-0001-01-01"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "-0001-01-01"
+  ]
+ },
+ {
+  "cypher": "RETURN date('+10000-01-01') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "+10000-01-01"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "+10000-01-01"
+  ]
+ },
+ {
+  "cypher": "RETURN duration('PT0S') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "P0M0DT0S"
+  ],
+  "proto_rust": [
+   "[0, 0]"
+  ],
+  "rust": [
+   "P0M0DT0S"
+  ]
+ },
+ {
+  "cypher": "RETURN duration('P1Y2M3DT4H5M6.5S') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "P14M3DT14706.500000000S"
+  ],
+  "proto_rust": [
+   "[37091106, 500000000]"
+  ],
+  "rust": [
+   "P14M3DT14706.500000000S"
+  ]
+ },
+ {
+  "cypher": "RETURN duration('-PT1.5S') AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "P0M0DT-1.500000000S"
+  ],
+  "proto_rust": [
+   "[254, 500000000]"
+  ],
+  "rust": [
+   "P0M0DT-1.500000000S"
+  ]
+ },
+ {
+  "cypher": "RETURN point({x: 1.0, y: 2.0, z: 3.0}) AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "Point{srid=9157, x=1.0, y=2.0, z=3.0}"
+  ],
+  "proto_rust": "ERROR",
+  "rust": [
+   "Point{srid=9157, x=1.0, y=2.0, z=3.0}"
+  ]
+ },
+ {
+  "cypher": "RETURN point({longitude: 1.5, latitude: 2.5}) AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "Point{srid=4326, x=1.5, y=2.5}"
+  ],
+  "proto_rust": "ERROR",
+  "rust": [
+   "Point{srid=4326, x=1.5, y=2.5}"
+  ]
+ },
+ {
+  "cypher": "RETURN [date('2024-01-02'), point({x: 1, y: 2})] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[2024-01-02, Point{srid=7203, x=1.0, y=2.0}]"
+  ],
+  "proto_rust": "ERROR",
+  "rust": [
+   "[2024-01-02, Point{srid=7203, x=1.0, y=2.0}]"
+  ]
+ },
+ {
+  "cypher": "RETURN null AS c0",
+  "type": "DECIMAL(18,0)",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN null AS c0",
+  "type": "DOUBLE",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN null AS c0",
+  "type": "BOOLEAN",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN null AS c0",
+  "type": "DATE",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "RETURN null AS c0",
+  "type": "TIMESTAMP",
+  "java": [
+   null
+  ],
+  "proto_rust": [
+   null
+  ],
+  "rust": [
+   null
+  ]
+ },
+ {
+  "cypher": "MATCH (n) WITH n ORDER BY elementId(n) LIMIT 1 RETURN n AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "node<0>"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "node<0>"
+  ]
+ },
+ {
+  "cypher": "MATCH ()-[r]->() WITH r ORDER BY elementId(r) LIMIT 1 RETURN r AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "relationship<0>"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "relationship<0>"
+  ]
+ },
+ {
+  "cypher": "MATCH p = ()-[r]->() WITH p, r ORDER BY elementId(r) LIMIT 1 RETURN p AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "path[(4)-[0:SUBCLASS_OF]->(5)]"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "path[(4)-[0:SUBCLASS_OF]->(5)]"
+  ]
+ },
+ {
+  "cypher": "MATCH p = ()-[r]->()-[]->() WITH p, r ORDER BY elementId(r) LIMIT 1 RETURN p AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "path[(4)-[0:SUBCLASS_OF]->(5), (5)-[13:SUBCLASS_OF]->(6)]"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "path[(4)-[0:SUBCLASS_OF]->(5), (5)-[13:SUBCLASS_OF]->(6)]"
+  ]
+ },
+ {
+  "cypher": "MATCH p = ()<-[r]-()-[]->() WITH p, r ORDER BY elementId(r) LIMIT 1 RETURN p AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "path[(5)<-[0:SUBCLASS_OF]-(4), (4)-[1:SUBCLASS_OF]->(6)]"
+  ],
+  "proto_rust": [
+   "to_string not implemented"
+  ],
+  "rust": [
+   "path[(5)<-[0:SUBCLASS_OF]-(4), (4)-[1:SUBCLASS_OF]->(6)]"
+  ]
+ },
+ {
+  "cypher": "MATCH (n) WITH n ORDER BY elementId(n) LIMIT 1 RETURN [n.name, size(labels(n))] AS c0",
+  "type": "VARCHAR(2000)",
+  "java": [
+   "[\"Pump 7\", 2]"
+  ],
+  "proto_rust": [
+   "[\"Pump 7\", 2]"
+  ],
+  "rust": [
+   "[\"Pump 7\", 2]"
+  ]
+ }
+]

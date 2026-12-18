@@ -1,0 +1,2 @@
+{
+    "PA": {"match": "(aid)-[:R]-[:S]->b)", "nodes": ["a", "b"], "distinct": false,    "columns": {"HOPS": {"expr"    "BN": { expr": }

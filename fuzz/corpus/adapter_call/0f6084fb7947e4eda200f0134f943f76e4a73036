@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*1..])\"}}}}", "TYPE_OVERRIDES": "{\"N_ASSET.NAME\": \"VARCHAR(40) UTF8\"}"}}, "T.N": ["N_ASSET"]}

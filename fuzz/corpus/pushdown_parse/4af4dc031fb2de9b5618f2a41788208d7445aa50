@@ -1,0 +1,16 @@
+{"involvedTablesSUM":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\""},{"adapterNAL\", \"precision
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\": 9, \"scale\": 0}}, \"PATH\": "predicate_is_not_null"it) (()-[r:FEEDS W": [\"src\", \"dst\"]}}"}},"type":"pushdown"}

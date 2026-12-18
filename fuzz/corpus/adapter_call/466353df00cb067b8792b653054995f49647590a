@@ -1,0 +1,1 @@
+{"type": "setProperties", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DE: \"(a)-[:DEPENDS_ONVARCHAR(20)\"}}}}", "TYPE_OVERRIDES": "{\"N_ASSET.NAME\": \"VARCHAR(40) UTF8\"}"}}, "properties": {"PATTERNS": ""}}

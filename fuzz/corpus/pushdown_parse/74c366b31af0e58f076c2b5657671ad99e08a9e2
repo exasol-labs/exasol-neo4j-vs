@@ -1,0 +1,3 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"idprop\", \"var\": \"n\", \"pr, \"r\": \"n\", \"prop\": \"name\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"NAME"},
+
+"{"adapterNotes":"{\"kind\": \"prop\", \,"expression":{"columnNr":3,ttern":{

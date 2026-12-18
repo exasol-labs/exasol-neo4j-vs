@@ -1,0 +1,16 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"l\", \"nodes\": [\"src\", \"dst\"]}, \"TYPE_WITNESS\": {\"match\": \"w = (asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)\", \"nodes\": [\"asset\", \"class\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(w) - 1\", \"type\": {\"type\": \"DECIMAL\", \"precision\": 8, \"scale\": 0}}, \"WITN+ESS\": {\"expr\": \"reduce(t = '', x IN nodes(w)[1..] | t + '/' + x.iri)\", \"type\": {\"t{\"match\": \"p = shortestPath((src:Asset)-[:DEPENDS_ON*1..]->(dst:Asset))\", \"nodes\": [\"src\", \"dst\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(p)\", \"type\": {\"type\": \"DECIMAL\", \"precision
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\": 9, \"scale\": 0}}, \"PATH\": {\"expr\": \"reduce(t = '', x IN nodes(p) | t + '/' + toString(x.key))\"}"}},"type":"pushdown"}

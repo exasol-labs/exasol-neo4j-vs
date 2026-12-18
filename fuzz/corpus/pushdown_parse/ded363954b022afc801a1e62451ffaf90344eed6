@@ -1,0 +1,3 @@
+{"involvedTables":[{"adapterNotes":"{\"kincccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccd$\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes"
+
++"([)) -OOL\"id\", \"var\": \"@\"}"": \"(src:Unit) (()-[r:FEEDS W{"involvedTables":[		HERE r.w >= 2]->()){1,3} (dst:Unit)\", \"nodes\": [\"src\", \"dst\"]}}"}},"type":"pushdown"}

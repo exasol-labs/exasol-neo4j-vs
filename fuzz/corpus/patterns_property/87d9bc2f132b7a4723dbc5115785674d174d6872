@@ -1,0 +1,2 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PAxpr": "a.v", "type": [{"lumns": ["a"], "distinctlumns": {"V": {"expr": "a.v", "type": [{"lumtype": [{"h": "(src)-[:R^->(mid)-[:R]->(dst)", "nodes": [false

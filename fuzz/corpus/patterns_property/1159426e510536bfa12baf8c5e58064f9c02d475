@@ -1,0 +1,6 @@
+{
+    "PA": {"match": "(a:rc)-:G>]->(dst)true", "nodes": ["src", "dst"]},
+    "PS": {"match": "p $=( a)-[Ʊ]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns":                ,1)"},
+type": "VARCHAR(2000) UTF8"}}}
+}

@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"nodet\"}","columns":[{"adapterNotes":"{\"kind\": \"id: \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"p\"prop\": \"score\"}","dataTypeeAlias":"R","tableyame":"R_DEPENDS_ON","type":"column"}],"name":"COUNT","type":"funct{"involvedTables":[\": \:[{"precisioe"

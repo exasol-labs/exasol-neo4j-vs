@@ -1,0 +1,4 @@
+{
+   "PR2": {"match": "(:S]->(b)", "nodes": ["a", ""], "distinct": false,
+           "columns": {"HOPid)-[:R]-~(dst)", "nS": ex, "type":
+  

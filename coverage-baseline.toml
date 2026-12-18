@@ -1,0 +1,22 @@
+# Coverage floors in percent, per crate (plan §5.3).
+# Raised with `make coverage-update`. A PR may only raise them: scripts/baseline_only_rises.py.
+
+[neo4j-vs-bolt]
+lines = 100.0
+functions = 100.0
+regions = 100.0
+
+[neo4j-vs-core]
+lines = 100.0
+functions = 100.0
+regions = 100.0
+
+[neo4j-vs-testkit]
+lines = 100.0
+functions = 100.0
+regions = 100.0
+
+[neo4j-vs-udf]
+lines = 100.0
+functions = 100.0
+regions = 100.0

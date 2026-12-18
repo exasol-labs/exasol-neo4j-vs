@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"columns": {"HOPS": {"expr": "leng.name", "type": "AC00) UTF8"}}}
+}

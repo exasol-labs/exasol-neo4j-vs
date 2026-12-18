@@ -1,0 +1,2 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match": "(a:A)", "whetruere": "a.k > 2","AP" :{"match": "(a:A)", "where":            "nodes"}}}}}}}}}}}}}}}}}n

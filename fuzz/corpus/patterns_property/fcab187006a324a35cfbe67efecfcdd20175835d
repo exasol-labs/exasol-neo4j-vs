@@ -1,0 +1,5 @@
+{
+  "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src]->(dst)", "nodes": ["src", "dst"]},
+" P" S  :DATE         VF8"}}}
+}

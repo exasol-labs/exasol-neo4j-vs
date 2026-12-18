@@ -1,0 +1,6 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]->(dst)", "nod"type""src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)": false,
+           "columns": {"H_PS":AR(2000) UTF8"}}}
+}

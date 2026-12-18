@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# gate0/ and prototype/ are local experiments that are not published; fuzz/ is its own (nightly) workspace.
+exclude = ["gate0", "prototype", "fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98.1"
+license = "MIT"
+publish = false
+repository = "https://github.com/exasol/neo4j-virtual-schema"
+
+[workspace.dependencies]
+neo4j-vs-core = { path = "crates/neo4j-vs-core" }
+neo4j-vs-bolt = { path = "crates/neo4j-vs-bolt" }
+neo4j-vs-testkit = { path = "crates/neo4j-vs-testkit" }
+# Pinned exactly: the language container accepts only this SDK build (rust-udf-fingerprint.txt).
+exasol-udf-sdk = "=0.35.0"
+exasol-udf-macros = "=0.35.0"
+# Chosen after a driver evaluation: the 0.9 release candidate, pinned exactly; ring is its only TLS provider.
+neo4rs = "=0.9.0-rc.12"
+thiserror = "2"
+# Same build the SDK and neo4rs use; std only (no clock, no time zone database).
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = { version = "1", default-features = false, features = ["std", "unicode"] }
+proptest = "1"
+insta = "1"
+tokio = { version = "1", default-features = false, features = ["rt", "time"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny" # core, bolt and testkit additionally #![forbid] it; udf allows it only on the macro-generated entry module
+missing_docs = "warn"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+# cargo-llvm-cov sets cfg(coverage); property and live tests are compiled out under instrumentation (§5.3).
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(coverage)", "cfg(coverage_nightly)"] }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+# Exceptions, each with its reason:
+module_name_repetitions = "allow" # `cypher::CypherText`-style names read better at call sites that import the item
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo" # keep the dynamic symbol table: Exasol looks up __exa_udf_entry_* by name
+# panic stays "unwind": the SDK's shims catch a panic and report it as a UDF error instead of killing exaudfclient.

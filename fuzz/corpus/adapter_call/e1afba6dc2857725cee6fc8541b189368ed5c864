@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "N\": {\"expr\": \" \"type\": \"VARCHAR(20)\"}}}}", "TYPE_OVERRIDES": "{\"N_ASEST.=NAME\": \"V(RCHAR====0) UTF8\"}"}}, "requestedTables": ["N_ASSET"]}

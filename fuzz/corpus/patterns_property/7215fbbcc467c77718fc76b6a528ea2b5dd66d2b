@@ -1,0 +1,4 @@
+{"Y": {"match": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matchch": "(a)", "nodes": ["a"], "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match": "(a:A)", "whdes": ["Ka"  } ,
+ ]"":  "distinct": falexp

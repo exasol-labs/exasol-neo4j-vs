@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A]->(mid)-[:R]->((b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"H   OPS": {"expr": "length(p)", "type": "DEpCIMAL(0,0)"},                    "nodes": ["a", "b"], "distinc*": false,
+   AHVRR(2000) UTF8"}}}
+}

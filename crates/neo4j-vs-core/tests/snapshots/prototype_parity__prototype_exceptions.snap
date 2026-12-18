@@ -1,0 +1,88 @@
+---
+source: crates/neo4j-vs-core/tests/prototype_parity.rs
+expression: "exceptions.join(\"\\n\\n\")"
+---
+== catalogue/C06a#0
+-- why: LEFT JOIN of a node table on an ID bound earlier: the prototype re-used the bound variable (`OPTIONAL MATCH (x:Label)`), so a node without the label still filled the optional side's columns; Rust matches a fresh variable with an element-ID equality, which is NULL when the match fails
+-- prototype:
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+MATCH (a_n)-[r_r:`DEPENDS_ON`]->(r_e)
+OPTIONAL MATCH (r_e:`Asset`)
+WITH r_e.`key` AS c0
+RETURN c0', 'p0', 7) EMITS ("C0" DECIMAL(19,0))
+-- rust (cypher):
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+MATCH (a_n)-[r_r:`DEPENDS_ON`]->(r_e)
+OPTIONAL MATCH (b_n:`Asset`) WHERE (elementId(b_n) = elementId(r_e))
+WITH b_n.`key` AS c0
+RETURN c0', 'p0', 7) EMITS ("C0" DECIMAL(19,0))
+
+== catalogue/C06a#1
+-- why: LEFT JOIN of a node table on an ID bound earlier: the prototype re-used the bound variable (`OPTIONAL MATCH (x:Label)`), so a node without the label still filled the optional side's columns; Rust matches a fresh variable with an element-ID equality, which is NULL when the match fails
+-- prototype:
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+MATCH (r_s)-[r_r:`DEPENDS_ON`]->(a_n)
+OPTIONAL MATCH (r_s:`Asset`)
+WITH r_s.`key` AS c0
+RETURN c0', 'p0', 7) EMITS ("C0" DECIMAL(19,0))
+-- rust (cypher):
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+MATCH (r_s)-[r_r:`DEPENDS_ON`]->(a_n)
+OPTIONAL MATCH (b_n:`Asset`) WHERE (elementId(b_n) = elementId(r_s))
+WITH b_n.`key` AS c0
+RETURN c0', 'p0', 7) EMITS ("C0" DECIMAL(19,0))
+
+== catalogue/C06b#0
+-- why: LEFT JOIN of a node table on an ID bound earlier: the prototype re-used the bound variable (`OPTIONAL MATCH (x:Label)`), so a node without the label still filled the optional side's columns; Rust matches a fresh variable with an element-ID equality, which is NULL when the match fails
+-- prototype:
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+MATCH (a_n)-[:DEPENDS_ON]-(u_b)
+OPTIONAL MATCH (u_b:`Asset`)
+WITH u_b.`key` AS c0
+RETURN c0', 'p0', 7) EMITS ("C0" DECIMAL(19,0))
+-- rust (cypher):
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+MATCH (a_n)-[:DEPENDS_ON]-(u_b)
+OPTIONAL MATCH (b_n:`Asset`) WHERE (elementId(b_n) = elementId(u_b))
+WITH b_n.`key` AS c0
+RETURN c0', 'p0', 7) EMITS ("C0" DECIMAL(19,0))
+
+== catalogue/C14#0
+-- why: LEFT JOIN of a node table on an ID bound earlier: the prototype re-used the bound variable (`OPTIONAL MATCH (x:Label)`), so a node without the label still filled the optional side's columns; Rust matches a fresh variable with an element-ID equality, which is NULL when the match fails
+-- prototype:
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+OPTIONAL MATCH (a_n)-[r_r:`DEPENDS_ON`]->(r_e) WHERE (CASE WHEN r_r.`criticality` = '''' THEN null ELSE r_r.`criticality` END = $p0)
+OPTIONAL MATCH (r_e:`Asset`)
+WITH a_n.`key` AS c0, r_e.`key` AS c1
+RETURN c0, c1', 'p0', 'HIGH') EMITS ("C0" DECIMAL(19,0), "C1" DECIMAL(19,0))
+-- rust (cypher):
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+OPTIONAL MATCH (a_n)-[r_r:`DEPENDS_ON`]->(r_e) WHERE (CASE WHEN r_r.`criticality` = '''' THEN null ELSE r_r.`criticality` END = $p0)
+OPTIONAL MATCH (b_n:`Asset`) WHERE (elementId(b_n) = elementId(r_e))
+WITH a_n.`key` AS c0, b_n.`key` AS c1
+RETURN c0, c1', 'p0', 'HIGH') EMITS ("C0" DECIMAL(19,0), "C1" DECIMAL(19,0))
+
+== catalogue/A01#0
+-- why: LEFT JOIN of a node table on an ID bound earlier: the prototype re-used the bound variable (`OPTIONAL MATCH (x:Label)`), so a node without the label still filled the optional side's columns; Rust matches a fresh variable with an element-ID equality, which is NULL when the match fails
+-- prototype:
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+CALL { WITH a_n MATCH (a_n)-[:DEPENDS_ON*1..]->(x_dst) RETURN DISTINCT x_dst }
+OPTIONAL MATCH (x_dst:`Asset`)
+OPTIONAL MATCH (x_dst:`Supplier`)
+WITH x_dst.`key` AS c0, CASE WHEN x_dst.`name` = '''' THEN null ELSE x_dst.`name` END AS c1, CASE WHEN x_dst.`name` = '''' THEN null ELSE x_dst.`name` END AS c2
+RETURN c0, c1, c2', 'p0', 42) EMITS ("C0" DECIMAL(19,0), "C1" VARCHAR(2000) UTF8, "C2" VARCHAR(2000) UTF8)
+-- rust (cypher):
+SELECT NEOX.CYPHER_SCAN('NEO4J_READER', 'MATCH (a_n:`Asset`)
+WITH * WHERE (a_n.`key` = $p0)
+CALL { WITH a_n MATCH (a_n)-[:DEPENDS_ON*1..]->(x_dst) RETURN DISTINCT x_dst }
+OPTIONAL MATCH (b_n:`Asset`) WHERE (elementId(b_n) = elementId(x_dst))
+OPTIONAL MATCH (p_n:`Supplier`) WHERE (elementId(p_n) = elementId(x_dst))
+WITH b_n.`key` AS c0, CASE WHEN b_n.`name` = '''' THEN null ELSE b_n.`name` END AS c1, CASE WHEN p_n.`name` = '''' THEN null ELSE p_n.`name` END AS c2
+RETURN c0, c1, c2', 'p0', 42) EMITS ("C0" DECIMAL(19,0), "C1" VARCHAR(2000) UTF8, "C2" VARCHAR(2000) UTF8)

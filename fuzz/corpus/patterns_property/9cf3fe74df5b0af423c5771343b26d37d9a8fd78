@@ -1,0 +1,4 @@
+{
+      "PS": {"match": "p77LLLLL(a)-LLLL[LLLse(a)(a)-V-[LLLLLLLLLLL]mLR>:/m(b-(]mLR>:/m(b-(enns->(b-(ennse(a)-V-[LLLAVR(09) UTF8:R]>(b-(ennsDATE->(b)-V-[LLLLLLLLLLL(LLL-(ennse(a)-V-[LLLLLLLLLLL]mLR>:/m(b-(enns->(b-(e-V-[LLLLLLLLLLL]mLR>:/m(b-(ennLLLLLLLLL]mLR>:/m(b-(enns->(b-(ennse(a)-V-[LLLAVR(09) UTF8:R]>(b-(ena)-V-[LLLLLLLLLLL]mLR>:/m(b-(enns->(b-(ennSe( = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HON": {"expr": "b.name", "type": "VARCHAR(046) UTF8"}}}
+}

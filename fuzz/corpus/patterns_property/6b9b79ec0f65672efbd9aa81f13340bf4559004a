@@ -1,0 +1,3 @@
+{
+    "PA": {"match": ")a(b)", "nodes": ["a", "b"], "distinct":
+        }

@@ -1,0 +1,2 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V}": ["a"]},
+R2"type": "A(2000

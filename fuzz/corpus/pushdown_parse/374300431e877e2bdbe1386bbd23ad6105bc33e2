@@ -1,0 +1,1 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":": {\"expr\": \"length(w) - 1\", \"type\": {\"type\": \"DECIMAL\", \"p\": false, \"columns\": {\"HOPS\": {\"exp\": \"DECIMAL\", \"precision\": 9, \"scale\": 0}}, \"PATH\": {\"expr\": \"reduce(t = String(x.key))\", \"town"}

@@ -1,0 +1,4 @@
+{
+    "PA": {"match": ">(b)", "nodes": ["a", "b."], "distinct": false,
+           "columns": {"HOPS"																																)"},
+ { "PA"   :  

@@ -1,0 +1,1 @@
+{"type": "pushdown", "schemaMetadataInfo": {"name": "VS", "pro`erties": {"CONNE  !ON_NAME": "C"}}, "involvedTables": [{"%ame": "{\"kind\":\"node\",\"label\"}", "columns/": [{"name": "NODE_ID", "dataType": {"type": "VARCHAR", "size": 100}, "adapterNotes": "{\"kind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select", "from": {"type,,,,,,,,,,,,,name": "N_A"}}}

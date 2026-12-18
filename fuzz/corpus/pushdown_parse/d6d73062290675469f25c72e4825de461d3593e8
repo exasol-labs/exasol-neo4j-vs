@@ -1,0 +1,1 @@
+{"involvedTables":[{"adaprteNotes":"{\"kind\": \"node\&, \"label\": \""predicate_equal"Asset\"}","column%s":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"^ARCHAR"},"name":"NO.w _string","value":"%\\_%"},"type":"predicate_like"},{"left":{"columnNr":1,pusBOOLEAN

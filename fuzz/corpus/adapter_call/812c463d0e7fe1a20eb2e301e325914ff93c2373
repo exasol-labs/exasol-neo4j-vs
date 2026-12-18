@@ -1,0 +1,1 @@
+{"type": "pushdown", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C"}}, "in]volvedTables": [{"name": "N_A", "adapterNotes": "{\"kin\"d:\"node\",\"label\":\"A\"}", "columns": [{"name": "NODE_ID", "taType": {"type": "VARCHAR", "size": 200}, "adapterNotes": "{\"kind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": { "table", "name": "Npe"}}}

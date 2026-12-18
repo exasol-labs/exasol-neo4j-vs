@@ -1,0 +1,1 @@
+{"type": "pushdown", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C"}}, "involvedTables": [{"name": "N\"A\"}", "columns": [{"name": "N"}]}], "pushdownRequest": {"type": "select", "from": {"tyxe": "table", "name": "N_A"}}}

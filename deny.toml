@@ -1,0 +1,40 @@
+# cargo-deny (plan §5.5). Run: cargo deny --locked check
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+  # "Unmaintained", not a vulnerability. chrono is required by exasol-udf-sdk 0.35 and neo4rs 0.9 (and
+  # chrono-tz by neo4rs); neither offers an alternative. Re-check on every SDK or neo4rs bump (plan §7).
+  { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; required by exasol-udf-sdk and neo4rs" },
+  { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained; required by neo4rs" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+  "MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC",
+  "Unicode-3.0", "Zlib", "CDLA-Permissive-2.0",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true # workspace path dependencies of unpublished crates
+deny = [
+  # TLS is rustls with the ring provider only.
+  { crate = "openssl-sys", reason = "use rustls" },
+  { crate = "native-tls", reason = "use rustls" },
+  # A second rustls crypto provider makes rustls panic on the first handshake (Gate 0 finding).
+  { crate = "aws-lc-rs", reason = "neo4rs uses ring; two providers make rustls panic" },
+  { crate = "aws-lc-sys", reason = "neo4rs uses ring; two providers make rustls panic" },
+]
+skip = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

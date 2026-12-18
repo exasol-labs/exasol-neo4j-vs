@@ -1,0 +1,2 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\"_ \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var \"var\": \"r\", \"prop\": \"criticality\"}","dataType":
+{"size":2000,"type":"VARCHAR"},"name":"CRITICALITY"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \

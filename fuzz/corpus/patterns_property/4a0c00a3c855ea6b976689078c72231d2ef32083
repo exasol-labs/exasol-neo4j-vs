@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.= (a)-[:S]->(b)", "nodes": ["a", "Q"], "distinct": false,
+           "columns": {"HOPS":              																																				 																																																																															y														"condition"							["B{"P": {"N"

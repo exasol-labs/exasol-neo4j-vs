@@ -1,0 +1,5 @@
+{
+    "PA": {"match":"( a:A)", "where": "a.k->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns"
+    (PA": {"match":"( :A)" {"expr": "¢   {"expr": "b.nam
+}

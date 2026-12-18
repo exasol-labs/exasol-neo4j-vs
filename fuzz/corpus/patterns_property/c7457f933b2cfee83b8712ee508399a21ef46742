@@ -1,0 +1,6 @@
+{
+    "PA": {"match": "(a:A)", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p)", "type": ÿÿÿIMA00L(9,0)"},
+     "BN": {"expr"º             "BN": "ACAHVRR(

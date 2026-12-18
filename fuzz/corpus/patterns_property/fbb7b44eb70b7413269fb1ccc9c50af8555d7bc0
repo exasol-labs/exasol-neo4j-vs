@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "->(dst)", "nodes": ["src", "dst"]},
+    "PS": {          "columns":   "BN": }}
+}

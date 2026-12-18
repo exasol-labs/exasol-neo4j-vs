@@ -1,0 +1,4 @@
+{
+    "BBBBBBBBBBBBBS": {"match": "p m(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS":        UÿT, 8"}}}
+}

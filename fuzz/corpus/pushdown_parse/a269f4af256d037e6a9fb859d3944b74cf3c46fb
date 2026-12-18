@@ -1,0 +1,24 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\"op\": \"dep_key\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"DEP_KEY"}],"name":"R_DEPENDS_ON"}],"pushdownRequest":{"filter":{"expressions":[{"escapeChar":{"type":"literal_string","value":"\\"},"expression":{"columnNr":3,"name":"NAME","tableAlias":"A","tableName":"N_ASSET","type":"column"},"pattern":{"type":"literal_string","value":"Fan\\_%"},"type":"predicate_like"},{"expresse(nodes(w)) - 2) WHERE NOT nodes(w)[i] IN nodes(w)[i + 1..])\"}, \"FEEDS_REACH3\": {\"martestPath((src:Asset)-[:DEPERDS_ON*1..]->(dst:Asset))\", \"nodes\": [\"src\", \"dst\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(p)\", \"type\": {\"type\": \"DECIMAL\", \"precision\": 9, \"scale\": 0}}, \"PATion":{"columnNr":2,"name":"KEY","tableAlias":"label\": \"Asset\b}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"size":
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+`
+
+
+
+
+
+"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"sizeNAME LIKExactnumeric","value":"0.":15

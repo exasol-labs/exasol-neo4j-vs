@@ -1,0 +1,146 @@
+{
+ "EFFECTIVE_TYPE": {
+  "match": "(asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)",
+  "nodes": [
+   "asset",
+   "class"
+  ]
+ },
+ "DEPENDS_ON_REACH": {
+  "match": "(src)-[:DEPENDS_ON*1..]->(dst)",
+  "nodes": [
+   "src",
+   "dst"
+  ]
+ },
+ "TYPE_WITNESS": {
+  "match": "w = (asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)",
+  "nodes": [
+   "asset",
+   "class"
+  ],
+  "distinct": false,
+  "columns": {
+   "HOPS": {
+    "expr": "length(w) - 1",
+    "type": {
+     "type": "DECIMAL",
+     "precision": 9,
+     "scale": 0
+    }
+   },
+   "WITNESS": {
+    "expr": "reduce(t = '', x IN nodes(w)[1..] | t + '/' + x.iri)",
+    "type": {
+     "type": "VARCHAR",
+     "size": 2000,
+     "characterSet": "UTF8"
+    }
+   }
+  },
+  "where": "all(i IN range(0, size(nodes(w)) - 2) WHERE NOT nodes(w)[i] IN nodes(w)[i + 1..])"
+ },
+ "FEEDS_REACH3": {
+  "match": "(src:Unit)-[:FEEDS*1..3]->(dst:Unit)",
+  "nodes": [
+   "src",
+   "dst"
+  ]
+ },
+ "DEPENDS_ON_SHORTEST": {
+  "match": "p = shortestPath((src:Asset)-[:DEPENDS_ON*1..]->(dst:Asset))",
+  "nodes": [
+   "src",
+   "dst"
+  ],
+  "distinct": false,
+  "columns": {
+   "HOPS": {
+    "expr": "length(p)",
+    "type": {
+     "type": "DECIMAL",
+     "precision": 9,
+     "scale": 0
+    }
+   },
+   "PATH": {
+    "expr": "reduce(t = '', x IN nodes(p) | t + '/' + toString(x.key))",
+    "type": {
+     "type": "VARCHAR",
+     "size": 2000,
+     "characterSet": "UTF8"
+    }
+   }
+  },
+  "where": "src <> dst"
+ },
+ "DEPENDS_ON_PATHS": {
+  "match": "p = (src)-[:DEPENDS_ON*1..]->(dst)",
+  "nodes": [
+   "src",
+   "dst"
+  ],
+  "distinct": false,
+  "columns": {
+   "HOPS": {
+    "expr": "length(p)",
+    "type": {
+     "type": "DECIMAL",
+     "precision": 9,
+     "scale": 0
+    }
+   },
+   "PATH": {
+    "expr": "reduce(t = '', x IN nodes(p) | t + '/' + coalesce(toString(x.key), x.name))",
+    "type": {
+     "type": "VARCHAR",
+     "size": 2000,
+     "characterSet": "UTF8"
+    }
+   }
+  }
+ },
+ "DEPENDS_ON_UNDIRECTED": {
+  "match": "(a)-[:DEPENDS_ON]-(b)",
+  "nodes": [
+   "a",
+   "b"
+  ],
+  "distinct": false
+ },
+ "FEEDS_HEAVY_1_3": {
+  "match": "(src:Unit) (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (dst:Unit)",
+  "nodes": [
+   "src",
+   "dst"
+  ]
+ },
+ "FEEDS_DIJKSTRA": {
+  "call": "CALL apoc.algo.dijkstra(src, dst, 'FEEDS>', 'w') YIELD path, weight",
+  "inputs": [
+   "src",
+   "dst"
+  ],
+  "nodes": [
+   "src",
+   "dst"
+  ],
+  "distinct": false,
+  "columns": {
+   "HOPS": {
+    "expr": "length(path)",
+    "type": {
+     "type": "DECIMAL",
+     "precision": 9,
+     "scale": 0
+    }
+   },
+   "COST": {
+    "expr": "weight",
+    "type": {
+     "type": "DOUBLE"
+    }
+   }
+  }
+ }
+}

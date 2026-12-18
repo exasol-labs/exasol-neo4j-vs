@@ -1,0 +1,1 @@
+{"type": "setProperties", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS_ON*0..]->(b)\", \"nodes\": [\"a\", \"b\"]}, \"X\": {\"match\": \"(a)\", \"nodes\"21)\"}}}}", "TYPE_OVERRIDES": "{\"N_ASSET.NAME\": \"VARCHAR(8TUF\"}"}}, "properties": {"JOIN_PUSHDOWN": "OFF", "SCAN_UDF": null}}

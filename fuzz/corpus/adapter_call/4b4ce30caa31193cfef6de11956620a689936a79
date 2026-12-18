@@ -1,0 +1,1 @@
+{"type": "refresh", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEON*1..]->(b)\", \"nodes\":\"}"}}, "reGGGGGGGGGGGGquestedTables": ["NzASSET"]}

@@ -1,0 +1,8 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->src)-[:R]->(mid)-[:Rst)", "nodes": ["src", "dst"]},
+    "PS": {"match": ">(b))", "where": "a.k > 0", "nodes": ["a"]},
+    "R1P": {"match": "(src)-[:R]->(mid)-[:R]->(dst,", "nodes": ["src", "dst"]},
+    "PSd)DATE-[:ngth(p)", "type": "DE}
+}

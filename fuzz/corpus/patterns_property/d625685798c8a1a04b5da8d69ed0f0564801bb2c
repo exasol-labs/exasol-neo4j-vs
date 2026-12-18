@@ -1,0 +1,5 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k  (:)a-[S]->(b)", "nodes": ["KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKa", "b"], "distinct": false,
+  "columns": {"HOPS": [expr": "length(p)", "type": "DECIMAL(0,0)"},
+            ) UTF8"}}}
+}

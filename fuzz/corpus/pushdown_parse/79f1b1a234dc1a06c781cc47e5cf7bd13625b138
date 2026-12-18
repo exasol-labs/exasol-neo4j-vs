@@ -1,0 +1,4 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns":[{"adapterNterNotes":"{\"ki: \"id\", \"var\": \"s\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"START_ID"},{"adapterNotes":"{\"kind\": \"id\", \"var\": \"e\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"END_ID"},{"adapterNotes"
+
+
+es":[{"adapter^otes":"{\"kind\": \"node\", \"label\ \"criticality\"}","": \d

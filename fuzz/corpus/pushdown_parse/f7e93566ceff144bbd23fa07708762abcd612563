@@ -1,0 +1,3 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"pattern\", \"match\": \"w = (asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)\", \"where\":  nodes(w)[] iIN nodes(w)[i + 1..])\", \"distinct\": false}","columns":[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"asset\"}","dataType":{"size":
+
+","type":"VARCHAR"},"name":"ASSET_ID"},{"ada \"id\", \"var\": \"class\"}","dataType":{"sizL"},"name":"HOPS"},{"adapterNotes":"{\"kind\": \"expr\", \"expr\": \"reduce(t = '', x IN nodes(w)[1..] | t + '/' + x.iri)\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"WITNESS"}],"F*0..]"pushdown"}

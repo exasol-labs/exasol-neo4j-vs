@@ -1,0 +1,4 @@
+{
+     "PR2": {"match": "(sr>(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr"                      "gth(p)",  {"expr": 1) UTF8"}}}
+}

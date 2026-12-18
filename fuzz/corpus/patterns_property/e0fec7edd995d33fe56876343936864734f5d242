@@ -1,0 +1,6 @@
+{
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWPA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-[:R]->(mid)-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PV2": {"match": "(src)-[:R])-[:R]-7(dst)", "nodes": ["src", "dst"]}:trueR]->(mid)-[:R]->(s": ["src", "}
+}

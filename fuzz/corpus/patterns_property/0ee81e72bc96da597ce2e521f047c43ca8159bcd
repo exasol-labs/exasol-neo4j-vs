@@ -1,0 +1,36 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn{": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch":{"V": {"expr": "a.v", "":{
+    "PA": {"matmatch":			{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-:[>(-R]m-d[i):R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p =( 	
+
+
+
+
+
+
+a)-

@@ -1,0 +1,925 @@
+{
+ "nodes": [
+  [
+   [
+    "Asset"
+   ],
+   "iri",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Asset"
+   ],
+   "key",
+   [
+    "Long"
+   ]
+  ],
+  [
+   [
+    "Asset"
+   ],
+   "name",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Asset"
+   ],
+   "score",
+   [
+    "Double"
+   ]
+  ],
+  [
+   [
+    "Asset"
+   ],
+   "tags",
+   [
+    "StringArray"
+   ]
+  ],
+  [
+   [
+    "Asset",
+    "Critical"
+   ],
+   "iri",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Asset",
+    "Critical"
+   ],
+   "key",
+   [
+    "Long"
+   ]
+  ],
+  [
+   [
+    "Asset",
+    "Critical"
+   ],
+   "name",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Asset",
+    "Critical"
+   ],
+   "score",
+   [
+    "Double"
+   ]
+  ],
+  [
+   [
+    "Asset",
+    "Critical"
+   ],
+   "serial",
+   [
+    "Long"
+   ]
+  ],
+  [
+   [
+    "Asset",
+    "Critical"
+   ],
+   "tags",
+   [
+    "StringArray"
+   ]
+  ],
+  [
+   [
+    "Bulk"
+   ],
+   "k",
+   [
+    "Long"
+   ]
+  ],
+  [
+   [
+    "Bulk"
+   ],
+   "name",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Bulk"
+   ],
+   "v",
+   [
+    "Double"
+   ]
+  ],
+  [
+   [
+    "Class"
+   ],
+   "iri",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Supplier"
+   ],
+   "name",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Unit"
+   ],
+   "name",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Unit"
+   ],
+   "plant",
+   [
+    "String"
+   ]
+  ],
+  [
+   [
+    "Unit"
+   ],
+   "uid",
+   [
+    "Long"
+   ]
+  ],
+  [
+   [],
+   "name",
+   [
+    "String"
+   ]
+  ]
+ ],
+ "properties": {
+  "CONNECTION_NAME": "NEO4J_READER",
+  "PATTERNS": "{\"EFFECTIVE_TYPE\": {\"match\": \"(asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)\", \"nodes\": [\"asset\", \"class\"]}, \"DEPENDS_ON_REACH\": {\"match\": \"(src)-[:DEPENDS_ON*1..]->(dst)\", \"nodes\": [\"src\", \"dst\"]}, \"TYPE_WITNESS\": {\"match\": \"w = (asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)\", \"nodes\": [\"asset\", \"class\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(w) - 1\", \"type\": {\"type\": \"DECIMAL\", \"precision\": 9, \"scale\": 0}}, \"WITNESS\": {\"expr\": \"reduce(t = '', x IN nodes(w)[1..] | t + '/' + x.iri)\", \"type\": {\"type\": \"VARCHAR\", \"size\": 2000, \"characterSet\": \"UTF8\"}}}, \"where\": \"all(i IN range(0, size(nodes(w)) - 2) WHERE NOT nodes(w)[i] IN nodes(w)[i + 1..])\"}, \"FEEDS_REACH3\": {\"match\": \"(src:Unit)-[:FEEDS*1..3]->(dst:Unit)\", \"nodes\": [\"src\", \"dst\"]}, \"DEPENDS_ON_SHORTEST\": {\"match\": \"p = shortestPath((src:Asset)-[:DEPENDS_ON*1..]->(dst:Asset))\", \"nodes\": [\"src\", \"dst\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(p)\", \"type\": {\"type\": \"DECIMAL\", \"precision\": 9, \"scale\": 0}}, \"PATH\": {\"expr\": \"reduce(t = '', x IN nodes(p) | t + '/' + toString(x.key))\", \"type\": {\"type\": \"VARCHAR\", \"size\": 2000, \"characterSet\": \"UTF8\"}}}, \"where\": \"src <> dst\"}, \"DEPENDS_ON_PATHS\": {\"match\": \"p = (src)-[:DEPENDS_ON*1..]->(dst)\", \"nodes\": [\"src\", \"dst\"], \"distinct\": false, \"columns\": {\"HOPS\": {\"expr\": \"length(p)\", \"type\": {\"type\": \"DECIMAL\", \"precision\": 9, \"scale\": 0}}, \"PATH\": {\"expr\": \"reduce(t = '', x IN nodes(p) | t + '/' + coalesce(toString(x.key), x.name))\", \"type\": {\"type\": \"VARCHAR\", \"size\": 2000, \"characterSet\": \"UTF8\"}}}}, \"DEPENDS_ON_UNDIRECTED\": {\"match\": \"(a)-[:DEPENDS_ON]-(b)\", \"nodes\": [\"a\", \"b\"], \"distinct\": false}, \"FEEDS_HEAVY_1_3\": {\"match\": \"(src:Unit) (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (dst:Unit)\", \"nodes\": [\"src\", \"dst\"]}}"
+ },
+ "rels": [
+  [
+   ":`DEPENDS_ON`",
+   "criticality",
+   [
+    "String"
+   ]
+  ],
+  [
+   ":`DEPENDS_ON`",
+   "dep_key",
+   [
+    "String"
+   ]
+  ],
+  [
+   ":`FEEDS`",
+   "w",
+   [
+    "Long"
+   ]
+  ],
+  [
+   ":`HAS_TYPE`",
+   "assertion",
+   [
+    "String"
+   ]
+  ],
+  [
+   ":`SUBCLASS_OF`",
+   null,
+   []
+  ]
+ ],
+ "tables": {
+  "DEPENDS_ON_PATHS": {
+   "columns": [
+    [
+     "SRC_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "src"
+     }
+    ],
+    [
+     "DST_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "dst"
+     }
+    ],
+    [
+     "HOPS",
+     "DECIMAL(9,0)",
+     {
+      "expr": "length(p)",
+      "kind": "expr"
+     }
+    ],
+    [
+     "PATH",
+     "VARCHAR(2000) UTF8",
+     {
+      "expr": "reduce(t = '', x IN nodes(p) | t + '/' + coalesce(toString(x.key), x.name))",
+      "kind": "expr"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": false,
+    "kind": "pattern",
+    "match": "p = (src)-[:DEPENDS_ON*1..]->(dst)",
+    "where": null
+   }
+  },
+  "DEPENDS_ON_REACH": {
+   "columns": [
+    [
+     "SRC_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "src"
+     }
+    ],
+    [
+     "DST_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "dst"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": true,
+    "kind": "pattern",
+    "match": "(src)-[:DEPENDS_ON*1..]->(dst)",
+    "where": null
+   }
+  },
+  "DEPENDS_ON_SHORTEST": {
+   "columns": [
+    [
+     "SRC_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "src"
+     }
+    ],
+    [
+     "DST_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "dst"
+     }
+    ],
+    [
+     "HOPS",
+     "DECIMAL(9,0)",
+     {
+      "expr": "length(p)",
+      "kind": "expr"
+     }
+    ],
+    [
+     "PATH",
+     "VARCHAR(2000) UTF8",
+     {
+      "expr": "reduce(t = '', x IN nodes(p) | t + '/' + toString(x.key))",
+      "kind": "expr"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": false,
+    "kind": "pattern",
+    "match": "p = shortestPath((src:Asset)-[:DEPENDS_ON*1..]->(dst:Asset))",
+    "where": "src <> dst"
+   }
+  },
+  "DEPENDS_ON_UNDIRECTED": {
+   "columns": [
+    [
+     "A_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "a"
+     }
+    ],
+    [
+     "B_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "b"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": false,
+    "kind": "pattern",
+    "match": "(a)-[:DEPENDS_ON]-(b)",
+    "where": null
+   }
+  },
+  "EFFECTIVE_TYPE": {
+   "columns": [
+    [
+     "ASSET_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "asset"
+     }
+    ],
+    [
+     "CLASS_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "class"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": true,
+    "kind": "pattern",
+    "match": "(asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)",
+    "where": null
+   }
+  },
+  "FEEDS_HEAVY_1_3": {
+   "columns": [
+    [
+     "SRC_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "src"
+     }
+    ],
+    [
+     "DST_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "dst"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": true,
+    "kind": "pattern",
+    "match": "(src:Unit) (()-[r:FEEDS WHERE r.w >= 2]->()){1,3} (dst:Unit)",
+    "where": null
+   }
+  },
+  "FEEDS_REACH3": {
+   "columns": [
+    [
+     "SRC_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "src"
+     }
+    ],
+    [
+     "DST_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "dst"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": true,
+    "kind": "pattern",
+    "match": "(src:Unit)-[:FEEDS*1..3]->(dst:Unit)",
+    "where": null
+   }
+  },
+  "N_ASSET": {
+   "columns": [
+    [
+     "NODE_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "n"
+     }
+    ],
+    [
+     "IRI",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "iri",
+      "var": "n"
+     }
+    ],
+    [
+     "KEY",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "key",
+      "var": "n"
+     }
+    ],
+    [
+     "NAME",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "name",
+      "var": "n"
+     }
+    ],
+    [
+     "SCORE",
+     "DOUBLE",
+     {
+      "kind": "prop",
+      "prop": "score",
+      "var": "n"
+     }
+    ],
+    [
+     "SERIAL",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "serial",
+      "var": "n"
+     }
+    ],
+    [
+     "TAGS",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "tags",
+      "var": "n"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "node",
+    "label": "Asset"
+   }
+  },
+  "N_BULK": {
+   "columns": [
+    [
+     "NODE_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "n"
+     }
+    ],
+    [
+     "K",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "k",
+      "var": "n"
+     }
+    ],
+    [
+     "NAME",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "name",
+      "var": "n"
+     }
+    ],
+    [
+     "V",
+     "DOUBLE",
+     {
+      "kind": "prop",
+      "prop": "v",
+      "var": "n"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "node",
+    "label": "Bulk"
+   }
+  },
+  "N_CLASS": {
+   "columns": [
+    [
+     "NODE_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "n"
+     }
+    ],
+    [
+     "IRI",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "iri",
+      "var": "n"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "node",
+    "label": "Class"
+   }
+  },
+  "N_CRITICAL": {
+   "columns": [
+    [
+     "NODE_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "n"
+     }
+    ],
+    [
+     "IRI",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "iri",
+      "var": "n"
+     }
+    ],
+    [
+     "KEY",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "key",
+      "var": "n"
+     }
+    ],
+    [
+     "NAME",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "name",
+      "var": "n"
+     }
+    ],
+    [
+     "SCORE",
+     "DOUBLE",
+     {
+      "kind": "prop",
+      "prop": "score",
+      "var": "n"
+     }
+    ],
+    [
+     "SERIAL",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "serial",
+      "var": "n"
+     }
+    ],
+    [
+     "TAGS",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "tags",
+      "var": "n"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "node",
+    "label": "Critical"
+   }
+  },
+  "N_SUPPLIER": {
+   "columns": [
+    [
+     "NODE_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "n"
+     }
+    ],
+    [
+     "NAME",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "name",
+      "var": "n"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "node",
+    "label": "Supplier"
+   }
+  },
+  "N_UNIT": {
+   "columns": [
+    [
+     "NODE_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "n"
+     }
+    ],
+    [
+     "NAME",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "name",
+      "var": "n"
+     }
+    ],
+    [
+     "PLANT",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "plant",
+      "var": "n"
+     }
+    ],
+    [
+     "UID",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "uid",
+      "var": "n"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "node",
+    "label": "Unit"
+   }
+  },
+  "R_DEPENDS_ON": {
+   "columns": [
+    [
+     "REL_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "relid",
+      "var": "r"
+     }
+    ],
+    [
+     "START_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "s"
+     }
+    ],
+    [
+     "END_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "e"
+     }
+    ],
+    [
+     "CRITICALITY",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "criticality",
+      "var": "r"
+     }
+    ],
+    [
+     "DEP_KEY",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "dep_key",
+      "var": "r"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "rel",
+    "type": "DEPENDS_ON"
+   }
+  },
+  "R_FEEDS": {
+   "columns": [
+    [
+     "REL_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "relid",
+      "var": "r"
+     }
+    ],
+    [
+     "START_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "s"
+     }
+    ],
+    [
+     "END_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "e"
+     }
+    ],
+    [
+     "W",
+     "DECIMAL(19,0)",
+     {
+      "kind": "prop",
+      "prop": "w",
+      "var": "r"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "rel",
+    "type": "FEEDS"
+   }
+  },
+  "R_HAS_TYPE": {
+   "columns": [
+    [
+     "REL_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "relid",
+      "var": "r"
+     }
+    ],
+    [
+     "START_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "s"
+     }
+    ],
+    [
+     "END_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "e"
+     }
+    ],
+    [
+     "ASSERTION",
+     "VARCHAR(2000) UTF8",
+     {
+      "kind": "prop",
+      "prop": "assertion",
+      "var": "r"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "rel",
+    "type": "HAS_TYPE"
+   }
+  },
+  "R_SUBCLASS_OF": {
+   "columns": [
+    [
+     "REL_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "relid",
+      "var": "r"
+     }
+    ],
+    [
+     "START_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "s"
+     }
+    ],
+    [
+     "END_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "e"
+     }
+    ]
+   ],
+   "notes": {
+    "kind": "rel",
+    "type": "SUBCLASS_OF"
+   }
+  },
+  "TYPE_WITNESS": {
+   "columns": [
+    [
+     "ASSET_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "asset"
+     }
+    ],
+    [
+     "CLASS_ID",
+     "VARCHAR(100) UTF8",
+     {
+      "kind": "id",
+      "var": "class"
+     }
+    ],
+    [
+     "HOPS",
+     "DECIMAL(9,0)",
+     {
+      "expr": "length(w) - 1",
+      "kind": "expr"
+     }
+    ],
+    [
+     "WITNESS",
+     "VARCHAR(2000) UTF8",
+     {
+      "expr": "reduce(t = '', x IN nodes(w)[1..] | t + '/' + x.iri)",
+      "kind": "expr"
+     }
+    ]
+   ],
+   "notes": {
+    "distinct": false,
+    "kind": "pattern",
+    "match": "w = (asset:Asset)-[:HAS_TYPE]->(:Class)-[:SUBCLASS_OF*0..]->(class:Class)",
+    "where": "all(i IN range(0, size(nodes(w)) - 2) WHERE NOT nodes(w)[i] IN nodes(w)[i + 1..])"
+   }
+  }
+ }
+}

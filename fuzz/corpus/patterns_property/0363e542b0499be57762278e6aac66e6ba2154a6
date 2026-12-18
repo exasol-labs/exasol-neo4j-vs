@@ -1,0 +1,4 @@
+{
+   
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "ame", "type"          "columns": {"HOP}

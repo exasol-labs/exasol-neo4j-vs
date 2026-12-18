@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:A-[:R]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"mat        "colu}

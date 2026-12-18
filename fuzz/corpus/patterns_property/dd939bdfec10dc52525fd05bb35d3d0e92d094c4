@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(a:)-[:R]->(mid)-[:R]->(dst)-[:S]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPUTF8"}ype":

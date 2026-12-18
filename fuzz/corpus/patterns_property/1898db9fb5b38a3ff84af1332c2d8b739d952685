@@ -1,0 +1,4 @@
+{
+      "PS": {"match": "p = (a)-[ì]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HON": {"expr": "b.name", "type": "VARCHAR(200) UTF8"}}}
+}

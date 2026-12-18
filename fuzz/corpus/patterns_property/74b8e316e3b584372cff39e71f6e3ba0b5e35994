@@ -1,0 +1,7 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src)-:[>(-R]m-d[i):R]->(dst)true", "nodes": ["src", "dst"]},
+    "PS": {"match": "p $=( a)-[Ʊ]->(b)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr": "length(p9", "type": "DECIMAL(4,0nnn:lR>]mafnnnnnnnnn>]mafnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>]ma@@@@@@@@@@@@@@@@@@@@@@@@@@@fnnnnnnnnn`nse(a)nnnnnnnnnmLLLLLLLLLLLL(b-(enns-nnnnuens->(bs(eenn-(aA-HCRYAVR(10) UTF8:R]>nnnnnnnnn;nnnnse(a)nnnnnnnnnse(cnnnnnnnnnnnnnnuenn)na(nnnnnnnn>nnnnnnnnn;nnnnse(a)nnnnnnnnnse(annnnnnnnnnnnnnuenn)na(nnnn@fnnnnnn)"},
+                       "BN": {"expr": "b.name", "type": "VARCHAR(2000) UTF8"}}}
+}

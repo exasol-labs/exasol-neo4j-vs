@@ -1,0 +1,18 @@
+{"involvedTables":[{"adapterNotes":"{\"kind\": \"node\", \"label\": \"Asset\"}","columns"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ã
+:[{"adapterNotes":"{\"kind\": \"id\", \"var\": \"n\"}","dataType":{"size":100,"type":"VARCHAR"},"name":"NODE_ID"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"iri\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"IRI"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"key\"}","dataTypevar\": \"n\", \"prop\": \"score\"}","dataType":{"type":"DOUBLE"},"name":"SCORE"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"n\", \"prop\": \"serial\"}","dataType":{"precision":19,"scale":0,""predicate_between"ame":"SERIAL"},{"":2000,"type":"VARCHAR"},"name":"CRITICALITY" WHERE r.w >= 2]->()){1,3} (dst:Unit)\", \"nodes\"},{"adapterNotes":"{\"kind\": \"prop\", \"var\": \"r\", \"prop\": \"dep_key\"}","dataType":{"size":2000,"type":"VARCHAR"},"name":"DEP_KEY"}],"name":"R_DEPENDS_ON"}],"pushdownRequest":{"filter":{"expressions":[{"escapeChar":{"type":"literal_string","value":"\\"},"expression":{"columnNr":3,"name":"NAME","tableAlias":"A","tableName":"N_ASSET","type"ã"column"},"pattern":{"type":"literal_string","value: \"prop: [\": \"key\"}",\"src\", \"dst\"]}}"}},""dataType":{"precision":19,"scale":0,"type":"DECIMAL"},"name":"KEY"},{"adatype":"pushdowpterNotes":"{\"kind\": \", \"var\":n" \"n"R}_DEPENDS_ON","t\ype":"t

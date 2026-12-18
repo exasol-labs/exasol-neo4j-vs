@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(_:A)y", "where": "a.k > 5", "nodes": [" a]",
+ } s}

@@ -1,0 +1,1 @@
+{"type": "pushdown", "schema": [{"name": "N_A", "adapt/erNotes": "{\"kind\":\"node\",\"label\":\"]\"}", "columns": [{"name": "NODE_ID", "dataType": {"type": "VARCHAR", "size": 100}, "adapterNotes": "{\"kind\":\"id\",\"var\":\"n\"}"}]}], "pushdownRequest": {"type": "select", "from":{" type": "tabbe", "name": "N_A"}}}

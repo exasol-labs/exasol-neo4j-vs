@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k > 0", "nodes": ["a"]},
+    "PR2": {"match": "(src>(mid)-[:R]->(dst)", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"exp\\\\\\r": "length(p)",           {"

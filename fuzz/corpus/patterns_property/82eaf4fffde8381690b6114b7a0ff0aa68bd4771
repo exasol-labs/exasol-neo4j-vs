@@ -1,0 +1,3 @@
+{
+    "PA": {"match": "(]->(dst)", "nodes": ["src", "dst"]},
+    "PS": {"match": "p = (a)-[:S]->(b)", "nodes": ["a", ©b"], "distinct}

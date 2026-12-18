@@ -1,0 +1,1 @@
+{"P": {"match": "(a)-[:R]->f[:R]->e(balse(b)", "nodes": ["a", "b"]}}

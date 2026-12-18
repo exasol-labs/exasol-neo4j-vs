@@ -1,0 +1,1 @@
+{"type": "setProperties", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{}}}", "PE_OVERRIDES": "{\"N_ASSET.NAME\": \"VARGHAR(UF\"}"}}, "properties": {"JOIN_PUSHDOWN": "OFF", "SCAN_UDF": null}}

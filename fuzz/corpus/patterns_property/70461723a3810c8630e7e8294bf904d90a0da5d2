@@ -1,0 +1,4 @@
+{
+    "PA": {"match": "(a:A)", "where": "a.k>()", "nodes": ["a", "b"], "distinct": false,
+           "columns": {"HOPS": {"expr" "["a", "b"ype
+}

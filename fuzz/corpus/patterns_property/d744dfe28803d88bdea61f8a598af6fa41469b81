@@ -1,0 +1,1 @@
+{"P": {"match": "(a)-[:R]->(b9VARCHAR(10) UTF8", "nodes": ["a", "b"]}}

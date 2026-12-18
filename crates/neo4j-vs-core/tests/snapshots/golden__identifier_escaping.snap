@@ -1,0 +1,15 @@
+---
+source: crates/neo4j-vs-core/tests/golden.rs
+assertion_line: 26
+expression: "rendered.join(\"\\n\")"
+---
+"Person" => `Person`
+"ACTED_IN" => `ACTED_IN`
+"first name" => `first name`
+"a`b" => `a``b`
+"``" => ``````
+"é 😀" => `é 😀`
+"日本" => `日本`
+"x\ty" => `x	y`
+"" => error: empty name: a Neo4j label, relationship type or property name cannot be empty
+"x\\u0060y" => error: name "x\\u0060y" contains a backslash, which Neo4j may expand into other characters; it cannot be mapped

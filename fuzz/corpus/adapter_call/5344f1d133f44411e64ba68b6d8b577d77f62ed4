@@ -1,0 +1,1 @@
+{"type": "createVirtualSchema", "schemaMetadataInfo": {"name": "VS", "properties": {"CONNECTION_NAME": "C", "PATTERNS": "{\"DEPS\": {\"match\": \"(a)-[:DEPENDS \"type\": \"VARCHAR(20)\"}}}}", "TYPE_OVERR, \"tualSchb\"]}, \"X\": {\"match\": \"(a)\", \"noIDES": "{\"N_ASSET.NAME\": \"VARCHAJ(40) UTF8\"}"}}}

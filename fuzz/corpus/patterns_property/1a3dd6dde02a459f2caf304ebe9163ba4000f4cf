@@ -1,0 +1,38 @@
+{"Q": {"match": "(a)", "nodes": ["a"], "distinct": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumn": false, "columns": {"V": {"expr": "a.v", "type":{
+    "PA": {"match":	 {" {atch":{"V": {"expr": "a.v", "type":{
+    "PA": {"matmatch":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumtype":{
+    "PA": {"match":				
+
+
+
+
+
+
+
+
+
+
+ [{"lumns": {" {atch": "(sr "(src)-[:R]->(mid)-[:R]->(dst)", "nodes": ["sr""						:			

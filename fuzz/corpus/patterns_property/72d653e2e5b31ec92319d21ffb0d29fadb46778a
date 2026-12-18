@@ -1,0 +1,1 @@
+{"P": {"match": "(a)-[:R]->(b)RCHAR(91) UT8", "nodes": ["a", "b"]}}
