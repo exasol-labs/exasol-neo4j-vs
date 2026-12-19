@@ -95,16 +95,13 @@ impl Properties {
         let overrides = props
             .get("TYPE_OVERRIDES")
             .map_or_else(|| Ok(BTreeMap::new()), |o| parse_type_overrides(o))?;
-        let undirected = props
-            .get("UNDIRECTED_TABLES")
-            .map(|v| {
-                v.split(',')
-                    .map(str::trim)
-                    .filter(|t| !t.is_empty())
-                    .map(str::to_owned)
-                    .collect()
-            })
-            .unwrap_or_default();
+        let undirected = props.get("UNDIRECTED_TABLES").map_or_default(|v| {
+            v.split(',')
+                .map(str::trim)
+                .filter(|t| !t.is_empty())
+                .map(str::to_owned)
+                .collect()
+        });
         let join_pushdown = match props.get("JOIN_PUSHDOWN").map(|v| v.to_ascii_uppercase()) {
             None => true,
             Some(v) if v == "ON" => true,

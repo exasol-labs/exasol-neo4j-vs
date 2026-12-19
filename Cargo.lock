@@ -282,9 +282,9 @@ dependencies = [
 
 [[package]]
 name = "exasol-udf-macros"
-version = "0.35.0"
+version = "0.36.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e654cfe5783fb30ca9bcc172ecac43e2e673e03ab807ae93e73222653dee3c58"
+checksum = "0e0ddd4fd339cedb673944f1127c2fca07db508c8f323e5834e2def2e90e09d4"
 dependencies = [
  "exasol-udf-sdk",
  "proc-macro2",
@@ -294,9 +294,9 @@ dependencies = [
 
 [[package]]
 name = "exasol-udf-sdk"
-version = "0.35.0"
+version = "0.36.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a44efd8016ace4a8ca78cdec4b794cdf3a0083aee85f20842cf9d2a46fb92ea"
+checksum = "7cd18b1e5389b924b49317d686579b85ca3ecc7aa523c21bbcf7c0c81396870a"
 dependencies = [
  "chrono",
  "thiserror 2.0.21",

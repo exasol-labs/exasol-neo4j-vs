@@ -8,8 +8,8 @@
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Rust](https://img.shields.io/badge/rust-1.98.1-orange?logo=rust)](rust-toolchain.toml)
-[![Exasol Rust SLC](https://img.shields.io/badge/Exasol%20Rust%20SLC-0.35.0-00a59a)](rust-udf-fingerprint.txt)
+[![Rust](https://img.shields.io/badge/rust-1.100.1-orange?logo=rust)](rust-toolchain.toml)
+[![Exasol Rust SLC](https://img.shields.io/badge/Exasol%20Rust%20SLC-0.36.0-00a59a)](rust-udf-fingerprint.txt)
 [![Neo4j](https://img.shields.io/badge/Neo4j-5.26%20LTS%20%7C%202026.x-018bff?logo=neo4j&logoColor=white)](#quick-start)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](docs/coverage-exclusions.md)
 
@@ -205,7 +205,7 @@ The full threat model and the tests behind it are in the [security review](docs/
 ## Quick start
 
 1. Unpack the release package `neo4j-vs-<version>.tar.gz`, check it with `shasum -a 256 -c SHA256SUMS`, and upload the library for your database's architecture (`linux-x86_64/` or `linux-aarch64/`) to BucketFS, e.g. `/buckets/bfsdefault/default/neo4j-vs/`.
-2. Run [`sql/install.sql`](sql/install.sql) with `${BUCKET_PATH}` set to that directory and `${LANGUAGE}` to the alias of the Rust language container 0.35.0 (usually `RUST`; see [operations guide §6](docs/operations.md#6-upgrades) for running it next to an older container), then check:
+2. Run [`sql/install.sql`](sql/install.sql) with `${BUCKET_PATH}` set to that directory and `${LANGUAGE}` to the alias of the Rust language container 0.36.0 (usually `RUST`; see [operations guide §6](docs/operations.md#6-upgrades) for running it next to an older container), then check:
    ```sql
    SELECT NEO4J_VS.NEO4J_VS_VERSION();   -- neo4j-vs 0.1.0 (neo4rs 0.9.0-rc.12)
    ```

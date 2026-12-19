@@ -251,10 +251,7 @@ impl Fragment {
                 label,
                 on: w,
             } => {
-                let label = label
-                    .as_deref()
-                    .map(|l| format!(":{}", quoted(l)))
-                    .unwrap_or_default();
+                let label = label.as_deref().map_or_default(|l| format!(":{}", quoted(l)));
                 format!("{} ({var}{label}){}", kw(*optional), on(w))
             }
             Fragment::Rel {
@@ -266,10 +263,7 @@ impl Fragment {
                 end,
                 on: w,
             } => {
-                let t = rel_type
-                    .as_deref()
-                    .map(|t| format!(":{}", quoted(t)))
-                    .unwrap_or_default();
+                let t = rel_type.as_deref().map_or_default(|t| format!(":{}", quoted(t)));
                 let arrow = if *undirected { "-" } else { "->" };
                 format!("{} ({start})-[{rel}{t}]{arrow}({end}){}", kw(*optional), on(w))
             }
@@ -1833,7 +1827,7 @@ mod tests {
 
     /// The reason for falling back (the message of `Unsupported`, without its prefix), or the error text.
     fn unsupported(v: &Value) -> String {
-        let text = compile_json(v).err().map(|e| e.to_string()).unwrap_or_default();
+        let text = compile_json(v).err().map_or_default(|e| e.to_string());
         text.strip_prefix("not translatable to Cypher: ")
             .map_or(text.clone(), str::to_owned)
     }
@@ -2190,8 +2184,7 @@ mod tests {
         let cmp = |t: &str, l: &Value, r: &Value| json!({"type": t, "left": l, "right": r});
         let first = |filter: Value| {
             compile_json(&json!({"from": table("H", "T"), "filter": filter}))
-                .map(|p| p.cypher().lines().next().unwrap_or_default().to_owned())
-                .unwrap_or_default()
+                .map_or_default(|p| p.cypher().lines().next().unwrap_or_default().to_owned())
         };
         let and = |xs: Vec<Value>| json!({"type": "predicate_and", "expressions": xs});
         assert_eq!(
@@ -2266,9 +2259,7 @@ mod tests {
             &json!({"type": "literal_bool", "value": true}),
         );
         let filter = cmp("predicate_equal", &col("U", "H", "HOPS"), &n("1"));
-        let text = compile_json(&json!({"from": both, "filter": filter}))
-            .map(|p| p.cypher())
-            .unwrap_or_default();
+        let text = compile_json(&json!({"from": both, "filter": filter})).map_or_default(|p| p.cypher());
         assert!(
             text.contains("MATCH t_p = (t_a)-[:R*1..]->(t_b)")
                 && text.contains("MATCH u_p = (u_a)-[:R*1..1]->(u_b)"),

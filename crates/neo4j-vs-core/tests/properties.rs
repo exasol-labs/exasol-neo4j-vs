@@ -396,7 +396,7 @@ proptest! {
         });
         let marked_plan = compile(&marked, &c.tables);
         prop_assert!(marked_plan.is_ok());
-        let text = marked_plan.map(|p| p.cypher()).unwrap_or_default();
+        let text = marked_plan.map_or_default(|p| p.cypher());
         prop_assert_eq!(&text, &plan.cypher());
         prop_assert!(!text.contains('§') && !text.contains("900"), "{}", text);
     }
@@ -490,7 +490,7 @@ proptest! {
         let rels = [RelTypeProperty { rel_type: format!(":`{rel}`"), property: Some(prop.clone()), types: vec!["Long".into()] }];
         let cat = build(&nodes, &rels, &BTreeMap::new(), &BTreeMap::new());
         prop_assert!(cat.is_ok());
-        for t in cat.map(|c| c.tables).unwrap_or_default() {
+        for t in cat.map_or_default(|c| c.tables) {
             let select = Select {
                 from: From::Table { name: t.name.clone(), alias: Some("T".into()) },
                 filter: None, select_list: None, select_list_data_types: None, aggregation_type: None,
@@ -498,7 +498,7 @@ proptest! {
             };
             let plan = compile(&select, std::slice::from_ref(&t));
             prop_assert!(plan.is_ok(), "{plan:?}");
-            let text = plan.map(|p| p.cypher()).unwrap_or_default();
+            let text = plan.map_or_default(|p| p.cypher());
             let name = match table_notes(&t) {
                 // The catalogue tables name no label or type.
                 Ok(TableNotes::AnyNode | TableNotes::AnyRel) => continue,
@@ -522,7 +522,7 @@ proptest! {
     fn strategies_agree_with_exasol_semantics(seed in any::<u64>()) {
         let c = the_case(seed);
         let r = check(&c);
-        prop_assert!(r.is_ok(), "{}\n{}", r.err().map(|e| e.to_string()).unwrap_or_default(), serde_json::to_string(&c.select).unwrap_or_default());
+        prop_assert!(r.is_ok(), "{}\n{}", r.err().map_or_default(|e| e.to_string()), serde_json::to_string(&c.select).unwrap_or_default());
     }
 
     /// 9. The request model round-trips through JSON.

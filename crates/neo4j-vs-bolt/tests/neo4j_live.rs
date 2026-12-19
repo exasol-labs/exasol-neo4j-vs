@@ -28,7 +28,7 @@ async fn column_name(g: &Graph, text: &str) -> Result<String, String> {
         .await
         .map_err(|e| e.to_string())?;
     let row = rows.next().await.map_err(|e| e.to_string())?.ok_or("no row")?;
-    Ok(row.keys().first().map(|k| k.value.clone()).unwrap_or_default())
+    Ok(row.keys().first().map_or_default(|k| k.value.clone()))
 }
 
 #[tokio::test(flavor = "current_thread")]

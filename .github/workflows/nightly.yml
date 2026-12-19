@@ -8,7 +8,7 @@ permissions:
   contents: read
 env:
   CARGO_TERM_COLOR: always
-  NIGHTLY: nightly-2026-08-01
+  NIGHTLY: nightly-2026-12-17
 
 jobs:
   fuzz:

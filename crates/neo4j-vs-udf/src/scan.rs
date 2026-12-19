@@ -451,7 +451,7 @@ mod tests {
             .with_output_columns(columns())
             .with_connection("NEO", connection("neo4j://h"));
         run(&mut scalar, &fake).unwrap();
-        assert!(scalar.emitted().is_empty());
+        assert_eq!(scalar.emitted().len(), 0);
         // No input rows: no scan.
         let mut empty = context(vec![], columns());
         run(&mut empty, &fake).unwrap();

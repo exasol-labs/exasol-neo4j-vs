@@ -197,7 +197,7 @@ mod tests {
     }
 
     fn error(c: &Case) -> String {
-        check(c).err().map(|e| e.to_string()).unwrap_or_default()
+        check(c).err().map_or_default(|e| e.to_string())
     }
 
     #[test]
@@ -205,6 +205,6 @@ mod tests {
         assert_eq!(error(&odd_case("RX", "NOPE")), "unknown column X.NOPE");
         assert!(error(&odd_case("RX", "E")).starts_with("cypher: "));
         assert_eq!(error(&odd_case("NOPE", "E")), "unknown table");
-        assert!(!error(&odd_case("BADNOTES", "E")).is_empty());
+        assert_ne!(error(&odd_case("BADNOTES", "E")), "");
     }
 }

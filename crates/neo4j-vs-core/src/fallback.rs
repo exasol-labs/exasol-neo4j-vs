@@ -207,8 +207,7 @@ fn column_ref(alias: &str, name: &str, select: &Select) -> Expr {
         .aliases()
         .into_iter()
         .find(|(a, _)| a == alias)
-        .map(|(_, t)| t)
-        .unwrap_or_default();
+        .map_or_default(|(_, t)| t);
     Expr::column(alias, &table, name)
 }
 
@@ -381,16 +380,13 @@ fn tree<'a>(
     colref: &ColRef,
 ) -> String {
     match node {
-        From::Table { .. } => scans
-            .next()
-            .map(|s| {
-                let relation = match target {
-                    Some(target) => scan_sql(&s.plan, target, Some(&s.columns)),
-                    None => empty_sql(&s.plan, &s.columns),
-                };
-                format!("({relation}) {}", sql_ident(&s.alias))
-            })
-            .unwrap_or_default(),
+        From::Table { .. } => scans.next().map_or_default(|s| {
+            let relation = match target {
+                Some(target) => scan_sql(&s.plan, target, Some(&s.columns)),
+                None => empty_sql(&s.plan, &s.columns),
+            };
+            format!("({relation}) {}", sql_ident(&s.alias))
+        }),
         From::Join {
             join_type,
             left,
@@ -520,8 +516,7 @@ pub fn sql_expr(e: &Expr, colref: &ColRef) -> String {
         } => {
             let esc = escape_char
                 .as_ref()
-                .map(|c| format!(" ESCAPE {}", r(c)))
-                .unwrap_or_default();
+                .map_or_default(|c| format!(" ESCAPE {}", r(c)));
             format!("({} LIKE {}{esc})", r(expression), r(pattern))
         }
         Expr::FunctionAggregate {

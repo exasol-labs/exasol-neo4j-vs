@@ -7,7 +7,7 @@ exclude = ["gate0", "prototype", "fuzz"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.98.1"
+rust-version = "1.100.1"
 license = "MIT"
 publish = false
 repository = "https://github.com/exasol/neo4j-virtual-schema"
@@ -17,8 +17,8 @@ neo4j-vs-core = { path = "crates/neo4j-vs-core" }
 neo4j-vs-bolt = { path = "crates/neo4j-vs-bolt" }
 neo4j-vs-testkit = { path = "crates/neo4j-vs-testkit" }
 # Pinned exactly: the language container accepts only this SDK build (rust-udf-fingerprint.txt).
-exasol-udf-sdk = "=0.35.0"
-exasol-udf-macros = "=0.35.0"
+exasol-udf-sdk = "=0.36.0"
+exasol-udf-macros = "=0.36.0"
 # Chosen after a driver evaluation: the 0.9 release candidate, pinned exactly; ring is its only TLS provider.
 neo4rs = "=0.9.0-rc.12"
 thiserror = "2"

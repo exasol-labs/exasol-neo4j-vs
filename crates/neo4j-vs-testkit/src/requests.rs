@@ -404,7 +404,7 @@ impl Gen<'_> {
     /// A select-list column, biased towards the ID columns of the last joined alias (the columns whose
     /// NULLs depend on how an outer join's variables are shared).
     fn select_col(&mut self) -> Option<Column> {
-        let last = self.cols.last().map(|c| c.alias.clone()).unwrap_or_default();
+        let last = self.cols.last().map_or_default(|c| c.alias.clone());
         if self.rng.chance(30)
             && let Some(c) = self.pick_col(|c| c.id && c.alias == last)
         {

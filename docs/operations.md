@@ -6,7 +6,7 @@ This guide covers installing, connecting, securing and upgrading the Neo4j virtu
 
 | Component | Supported |
 |---|---|
-| Exasol | with the Rust language container whose fingerprint equals `rust-udf-fingerprint.txt` (0.1.0: `0.35.0:rustc_1.98.1__48a229cea_2026-09-01_`, the container `lc-rust-0.35.0` from [language-container-rs](https://github.com/exasol-labs/language-container-rs/releases)). Tested on Exasol 2026.2 (Exasol Personal), with that container installed next to the built-in 0.33.0 one (§6). |
+| Exasol | with the Rust language container whose fingerprint equals `rust-udf-fingerprint.txt` (0.1.0: `0.36.0:rustc_1.100.1__20ddd0171_2026-11-25_`, the container `lc-rust-0.36.0` from [language-container-rs](https://github.com/exasol-labs/language-container-rs/releases)). Tested on Exasol 2026.2 (Exasol Personal), with that container installed next to the built-in 0.33.0 one (§6). |
 | Architecture | linux-x86_64 and linux-aarch64: one `libneo4j_vs.so` per architecture |
 | Neo4j | 5.26 LTS and 2026.x, Community or Enterprise, plain or TLS, single instance or cluster (`neo4j://` routing) |
 | Neo4j 4.4 | Reads only, best effort. 4.4 honours neither the scan deadline nor cancellation (§4). |
@@ -110,13 +110,13 @@ A procedure table calls whatever its `call` body names, for example `apoc.algo.d
 To roll back, put the previous library back and refresh again.
 
 **A second Rust language container.** Every library in a Rust container must be built for its exact fingerprint, and one alias serves one container. When other Rust libraries on the database still need the current container (Exasol Personal 2.5.0, for example, ships 0.33.0), install the container this library needs next to it, under its own alias, instead of replacing `RUST`:
-1. Put [`lc-rust-0.35.0-<arch>.tar.gz`](https://github.com/exasol-labs/language-container-rs/releases), extracted, in a BucketFS directory, e.g. `/buckets/bfsdefault/default/rust035/`. On a local Exasol Personal there is no BucketFS upload: extract it into the deployment's file-mapped bucket (`<deployment>/local/runtime/exa/bucketfs/bfsdefault/default/rust035/`), as the container's installation guide describes.
+1. Put [`lc-rust-0.36.0-<arch>.tar.gz`](https://github.com/exasol-labs/language-container-rs/releases), extracted, in a BucketFS directory, e.g. `/buckets/bfsdefault/default/rust036/`. On a local Exasol Personal there is no BucketFS upload: extract it into the deployment's file-mapped bucket (`<deployment>/local/runtime/exa/bucketfs/bfsdefault/default/rust036/`), as the container's installation guide describes.
 2. Append an alias to the current value, keeping every entry:
    ```sql
    SELECT SYSTEM_VALUE FROM EXA_PARAMETERS WHERE PARAMETER_NAME = 'SCRIPT_LANGUAGES';
-   ALTER SYSTEM SET SCRIPT_LANGUAGES = '<that value> RUST035=localzmq+protobuf:///bfsdefault/default/rust035?lang=rust#buckets/bfsdefault/default/rust035/exaudf/exaudfclient';
+   ALTER SYSTEM SET SCRIPT_LANGUAGES = '<that value> RUST036=localzmq+protobuf:///bfsdefault/default/rust036?lang=rust#buckets/bfsdefault/default/rust036/exaudf/exaudfclient';
    ```
-3. Run `sql/install.sql` with `${LANGUAGE}` = `RUST035`, and call `NEO4J_VS_VERSION()`.
+3. Run `sql/install.sql` with `${LANGUAGE}` = `RUST036`, and call `NEO4J_VS_VERSION()`.
 
 When the database's own container reaches the library's fingerprint, reinstall with `${LANGUAGE}` = `RUST` and remove the alias.
 

@@ -346,7 +346,7 @@ impl Eval<'_> {
             }
             let tuple: Vec<String> = returns
                 .iter()
-                .map(|v| inner.get(v).map(Val::key).unwrap_or_default())
+                .map(|v| inner.get(v).map_or_default(Val::key))
                 .collect();
             if seen.insert(tuple) {
                 let mut m = r.clone();
@@ -757,7 +757,7 @@ mod tests {
     }
 
     fn err(p: &CypherPlan, g: &Graph) -> String {
-        run(p, g).err().map(|e| e.to_string()).unwrap_or_default()
+        run(p, g).err().map_or_default(|e| e.to_string())
     }
 
     #[test]
@@ -801,7 +801,7 @@ mod tests {
         );
         assert_eq!(err(&plus, &g), "not a number");
         for p in [Param::Num("x".into()), Param::Double("x".into())] {
-            assert!(!err(&plan(vec![], vec![CExpr::Param(0)], vec![p]), &g).is_empty());
+            assert_ne!(err(&plan(vec![], vec![CExpr::Param(0)], vec![p]), &g), "");
         }
     }
 

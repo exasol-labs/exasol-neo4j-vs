@@ -9,7 +9,7 @@ All notable changes to the Neo4j virtual schema for Exasol. The format follows
 
 First release. One Rust library, `libneo4j_vs.so`, for linux-x86_64 and linux-aarch64, holding the adapter
 (`NEO4J_ADAPTER`), the scan (`NEO4J_SCAN`) and `NEO4J_VS_VERSION`. Built for the Rust language container
-0.35.0 (`0.35.0:rustc_1.98.1__48a229cea_2026-09-01_`), with neo4rs 0.9.0-rc.12.
+0.36.0 (`0.36.0:rustc_1.100.1__20ddd0171_2026-11-25_`, Rust 1.100.1), with neo4rs 0.9.0-rc.12.
 
 ### Added
 

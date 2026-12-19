@@ -6,7 +6,7 @@ all-features = true
 version = 2
 yanked = "deny"
 ignore = [
-  # "Unmaintained", not a vulnerability. chrono is required by exasol-udf-sdk 0.35 and neo4rs 0.9 (and
+  # "Unmaintained", not a vulnerability. chrono is required by exasol-udf-sdk 0.36 and neo4rs 0.9 (and
   # chrono-tz by neo4rs); neither offers an alternative. Re-check on every SDK or neo4rs bump (plan §7).
   { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; required by exasol-udf-sdk and neo4rs" },
   { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained; required by neo4rs" },

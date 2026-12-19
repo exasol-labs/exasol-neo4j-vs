@@ -19,15 +19,15 @@ This guide is for people who change the Neo4j virtual schema itself: one Rust li
 
 ## Toolchains and tools
 
-- **Release builds** use `rust-toolchain.toml`: 1.98.1, which must match the language container's fingerprint in `rust-udf-fingerprint.txt` (SDK and container 0.35.0). A newer rustc is not usable until a container release is built with it: the container refuses any other rustc at load time. Moving to another container is described under "Building for another language container" below.
-- **Coverage and fuzzing** use `nightly-2026-12-17` with `llvm-tools`. The `#[coverage(off)]` attribute is unstable on 1.98.1, which is why these need nightly.
+- **Release builds** use `rust-toolchain.toml`: 1.100.1, which must match the language container's fingerprint in `rust-udf-fingerprint.txt` (SDK and container 0.36.0). A newer rustc is not usable until a container release is built with it: the container refuses any other rustc at load time. Moving to another container is described under "Building for another language container" below.
+- **Coverage and fuzzing** use `nightly-2026-12-17` with `llvm-tools`. The `#[coverage(off)]` attribute is unstable on stable Rust, which is why these need nightly.
 - **Tools**, with the versions CI uses:
   - `cargo-llvm-cov` 0.9.4. Earlier versions cannot read this nightly's build layout and report 0 %.
   - `cargo-deny` 0.20.2
   - `cargo-machete` 0.10.1
   - `cargo-fuzz` 0.13.2
   - `cargo-mutants` 27.1.0, nightly only
-- **Linux builds** run in Docker, in the `rust:1.98.1-trixie` image.
+- **Linux builds** run in Docker, in the `rust:<toolchain>-trixie` image (`rust:1.100.1-trixie`), whose rustc is the one in `rust-toolchain.toml`.
 
 ## The gates
 

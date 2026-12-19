@@ -259,8 +259,7 @@ mod tests {
         };
         let e = call(&mut context(), &create(&props), &refusing)
             .err()
-            .map(|e| e.to_string())
-            .unwrap_or_default();
+            .map_or_default(|e| e.to_string());
         assert!(
             e.contains(
                 "NEO4J_ADAPTER: pattern DEP: Neo4j refuses its query: Neo4j: Invalid input '-' at *** as ***"
