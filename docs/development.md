@@ -91,7 +91,7 @@ They run against the installed library (`make e2e`) and a Neo4j holding the e2e 
 | `make e2e-perf-full PERF_TREND=…` | `perf.py full` | the smoke budgets, plus the 200k/600k query table, full pushdown against `JOIN_PUSHDOWN=OFF` (same rows); appends one JSON line to the trend file |
 | `make e2e-bug001` | `bug001_probe.py` | the Exasol `UNION ALL` bug (BUG-001 in test names; user guide §6) still reproduces: the session that runs `COUNT(*)` over a UNION ALL with a virtual table is lost, and the database survives. When Exasol fixes it, the probe fails with the database version; set `EXPECT_FIXED = True` and it becomes a guard that the answer stays right. |
 
-`make e2e-suites` runs `e2e-diff e2e-catalogue e2e-perf e2e-bug001` (CI's `exasol-e2e`, about 3 minutes). The nightly workflow's `differential-random` job runs 2,000 queries on a fresh seed and the full performance run.
+`make e2e-suites` runs `e2e-diff e2e-catalogue e2e-perf e2e-bug001` (CI's `exasol-e2e`, about 3 minutes). The nightly workflow's `differential-random` job runs 2,000 queries on a fresh seed and the full performance run. Both jobs need a self-hosted runner labelled `exasol-personal` with Exasol Personal and Docker, and run only when the repository variable `EXASOL_RUNNER` is `true`; they also read the variable `NEO4J_E2E_ADDRESS` and the secret `NEO4J_E2E_PASSWORD`.
 
 **Avoiding BUG-001 in tests.** Do not write a global aggregate (no `GROUP BY`) over a `UNION ALL` that contains a virtual table. Aggregate each branch on its own, and combine the results: `SELECT (SELECT COUNT(*) FROM vs.T) + (SELECT COUNT(*) FROM local)`. A `GROUP BY` on a column is not affected.
 

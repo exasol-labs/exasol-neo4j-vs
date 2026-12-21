@@ -62,14 +62,18 @@ baseline-check:
 	git show $(BASE):coverage-baseline.toml > target/base-coverage-baseline.toml
 	$(PYTHON) scripts/baseline_only_rises.py target/base-coverage-baseline.toml coverage-baseline.toml
 
+# cargo-fuzz defaults to the platform its own binary was built for; CI installs a static musl build, whose
+# target the sanitizers refuse. Fuzz for the nightly compiler's host instead.
+FUZZ_TRIPLE ?= $(shell rustc +$(NIGHTLY) -vV 2>/dev/null | sed -n 's/^host: //p')
+
 fuzz-replay:
-	cd fuzz && for t in $(FUZZ_TARGETS); do cargo +$(NIGHTLY) fuzz run $$t corpus/$$t -- -runs=0 -timeout=10 || exit 1; done
+	cd fuzz && for t in $(FUZZ_TARGETS); do cargo +$(NIGHTLY) fuzz run --target $(FUZZ_TRIPLE) $$t corpus/$$t -- -runs=0 -timeout=10 || exit 1; done
 
 # Nightly: $(FUZZ_SECONDS) s per target; new findings land in fuzz/artifacts/ and must become regression seeds.
 fuzz:
 	cd fuzz && for t in $(FUZZ_TARGETS); do \
 	  opt=""; if [[ -f dictionaries/$$t.dict ]]; then opt="-dict=dictionaries/$$t.dict"; fi; \
-	  cargo +$(NIGHTLY) fuzz run $$t corpus/$$t -- -max_total_time=$(FUZZ_SECONDS) -timeout=10 $$opt || exit 1; done
+	  cargo +$(NIGHTLY) fuzz run --target $(FUZZ_TRIPLE) $$t corpus/$$t -- -max_total_time=$(FUZZ_SECONDS) -timeout=10 $$opt || exit 1; done
 
 build-so:
 	scripts/build_so.sh $(ARCH)
