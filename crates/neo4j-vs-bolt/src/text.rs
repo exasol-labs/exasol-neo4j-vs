@@ -115,7 +115,12 @@ pub fn java_double(d: f64) -> String {
         return "NaN".into();
     }
     if d.is_infinite() {
-        return if d > 0.0 { "Infinity" } else { "-Infinity" }.into();
+        return if d.is_sign_positive() {
+            "Infinity"
+        } else {
+            "-Infinity"
+        }
+        .into();
     }
     let sign = if d.is_sign_negative() { "-" } else { "" };
     if d == 0.0 {
@@ -269,7 +274,7 @@ fn java_offset(out: &mut String, offset: i32) {
         return;
     }
     let a = offset.unsigned_abs();
-    let sign = if offset < 0 { '-' } else { '+' };
+    let sign = if offset.is_negative() { '-' } else { '+' };
     let _ = write!(out, "{sign}{:02}:{:02}", a / 3600, a / 60 % 60);
     if !a.is_multiple_of(60) {
         let _ = write!(out, ":{:02}", a % 60);
@@ -415,6 +420,11 @@ mod tests {
                 "+10000-01-01",
             ),
             (Value::LocalTime(time), "03:04:05"),
+            // Zero seconds are written when a fraction follows.
+            (
+                Value::LocalTime(NaiveTime::from_hms_milli_opt(3, 4, 0, 500).unwrap()),
+                "03:04:00.500",
+            ),
             (
                 Value::LocalTime(NaiveTime::from_hms_micro_opt(3, 4, 5, 123_456).unwrap()),
                 "03:04:05.123456",

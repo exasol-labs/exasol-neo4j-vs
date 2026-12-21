@@ -1,0 +1,30 @@
+# cargo-mutants (the nightly `mutants` job): mutants that are not tested, each with its reason.
+#
+# Every other mutant must be caught by a test. A new entry needs the same care as a coverage exclusion: the
+# mutant either cannot change an answer (equivalent), or only loops forever (a timeout, which cargo-mutants
+# ranks above a missed mutant in its exit code and so would hide one), or needs a Neo4j server.
+# Patterns match "file:line:col: description"; they name the description only, so they survive edits.
+
+exclude_re = [
+    # Needs a Neo4j server: `make neo4j-it` runs it (see docs/coverage-exclusions.md).
+    'neo4rs_driver\.rs:.*replace <impl Driver for Neo4rs>::scan',
+
+    # Equivalent: the probe compiles one column only to stay cheap; with every column (no select list) or a
+    # column looked up under another table name (the compiler resolves columns by alias) the filter compiles
+    # or falls back alike.
+    'fallback\.rs:.*delete field select_list from struct Select expression in translatable',
+    'fallback\.rs:.*replace == with != in column_ref',
+
+    # Equivalent or endless: after a mismatch, `pi = sp * 1` re-reads the `%` and `vi = sv * 1` retries a
+    # split one step later, with the same answer; `sv * 1` and `pi *= 1` never advance (timeouts).
+    'semantics\.rs:.*replace \+ with \* in like_matches',
+    'semantics\.rs:.*replace \+= with \*= in like_matches',
+
+    # Endless loops (timeouts): the mutated step never advances.
+    'catalog\.rs:.*replace \+= with \*= in unique',
+    'cypher\.rs:.*replace var_token -> Option<&str> with Some\(""\)',
+    'cypher\.rs:.*replace quoted_or_comment -> Option<usize> with Some\(0\)',
+    # (the other `+` in rename_vars only sizes a buffer: equivalent)
+    'cypher\.rs:.*replace \+ with \* in rename_vars',
+    'plan\.rs:.*replace != with == in Vars::find',
+]

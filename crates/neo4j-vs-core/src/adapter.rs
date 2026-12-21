@@ -766,6 +766,9 @@ mod tests {
         assert_eq!(default_scan_udf("my\"vs"), "\"my\"\"vs\".NEO4J_SCAN");
         assert_eq!(edits("", "AB"), 2);
         assert_eq!(edits("KITTEN", "SITTING"), 3);
+        assert_eq!(edits("ABC", "C"), 2);
+        // A plain name that is not upper case would change meaning unquoted.
+        assert_eq!(default_scan_udf("my_vs"), "\"my_vs\".NEO4J_SCAN");
         assert_eq!(closest("join_pushdwn"), Some("JOIN_PUSHDOWN"));
         assert_eq!(closest("XYZ"), None);
     }

@@ -207,7 +207,7 @@ fn path(p: &neo4rs::BoltPath) -> Result<Value, ValueError> {
             let [rel, node] = pair else {
                 return Err(ValueError::Path);
             };
-            let forward = rel.value > 0;
+            let forward = rel.value.is_positive();
             let r = rel
                 .value
                 .unsigned_abs()

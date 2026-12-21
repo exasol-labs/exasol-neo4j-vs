@@ -841,6 +841,11 @@ mod tests {
         let condition: Expr =
             serde_json::from_value(serde_json::to_value(&s.from).unwrap()["condition"].clone()).unwrap();
         assert_eq!(condition.aliases().into_iter().collect::<Vec<_>>(), ["B", "T"]);
+        // Filled in, not only read through the table name: the column inside the condition carries the alias.
+        assert_eq!(
+            serde_json::to_value(&s.from).unwrap()["condition"]["expression"]["tableAlias"],
+            "T"
+        );
         assert_eq!(
             s.from.aliases(),
             [("T".to_owned(), "T".to_owned()), ("B".to_owned(), "U".to_owned())]

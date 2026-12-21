@@ -86,6 +86,19 @@ fn var_token(s: &str) -> Option<&str> {
     Some(&s[..len.max(first.len_utf8())])
 }
 
+/// The length of the string, quoted name or comment at the start of `rest` (whose first character is `c`).
+fn quoted_or_comment(rest: &str, c: char) -> Option<usize> {
+    if matches!(c, '\'' | '"' | '`') {
+        Some(rest[1..].find(c).map_or(rest.len(), |i| i + 2))
+    } else if rest.starts_with("//") {
+        Some(rest.find('\n').unwrap_or(rest.len()))
+    } else {
+        // The closing `*/` comes after the opening `/*`: in `/*/`, the `*` belongs to the opening.
+        rest.strip_prefix("/*")
+            .map(|body| body.find("*/").map_or(rest.len(), |i| i + 4))
+    }
+}
+
 /// Node variables of a pattern, sorted: every `(` followed by optional space and a variable.
 #[must_use]
 pub fn pattern_vars(pattern: &str) -> BTreeSet<String> {
@@ -175,22 +188,17 @@ pub fn updating_clause(text: &str) -> Option<String> {
     let mut prev: Option<char> = None;
     let mut rest = text;
     while let Some(c) = rest.chars().next() {
-        let skip = if matches!(c, '\'' | '"' | '`') {
-            rest[1..].find(c).map_or(rest.len(), |i| i + 2)
-        } else if rest.starts_with("//") {
-            rest.find('\n').unwrap_or(rest.len())
-        } else if rest.starts_with("/*") {
-            rest.find("*/").map_or(rest.len(), |i| i + 2)
-        } else {
-            0
-        };
-        if skip > 0 {
+        if let Some(skip) = quoted_or_comment(rest, c) {
             prev = Some(' ');
             rest = &rest[skip..];
             continue;
         }
         if c.is_alphabetic() {
-            let len = rest.find(|x: char| !is_word(x)).unwrap_or(rest.len());
+            // A word is at least the letter it starts with.
+            let len = rest
+                .find(|x: char| !is_word(x))
+                .unwrap_or(rest.len())
+                .max(c.len_utf8());
             let (word, after) = rest.split_at(len);
             let free = !prev.is_some_and(|p| matches!(p, ':' | '.' | '$'));
             let key = after.trim_start().starts_with(':');
@@ -290,9 +298,10 @@ pub fn bound_length(pattern: &str, path: &str, min: Option<i64>, max: Option<i64
         return None;
     };
     let at = star + 1;
-    let len = pattern[at..]
+    let tail = &pattern[at..];
+    let len = tail
         .find(|c: char| !(c.is_ascii_digit() || c == '.'))
-        .unwrap_or(pattern.len() - at);
+        .unwrap_or(tail.len());
     let spec = &pattern[at..at + len];
     if !pattern[at + len..].starts_with([']', ' ', '{']) {
         return None;
@@ -735,6 +744,9 @@ mod tests {
             ("(a {merge: 1, `create`: 2})", None),
             ("(a) WHERE a.name = 'SET me' OR a.x = \"create\"", None),
             ("(a) // SET a.x = 1\n WHERE a.k > 0 /* CREATE */", None),
+            // `/*/` opens a comment; it does not close it.
+            ("(a) /*/ SET a.x = 1 */ RETURN a", None),
+            ("(a) /* x */ SET a.k = 1", Some("SET")),
             ("(settlement)-[:R]->(createdBy)", None),
         ] {
             assert_eq!(updating_clause(text).as_deref(), want, "{text}");
@@ -823,6 +835,11 @@ mod tests {
             b("p = (a)-[*2..4 {x: 1}]->(b)", Some(3), None).as_deref(),
             Some("p = (a)-[*3..4 {x: 1}]->(b)")
         );
+        // Property maps: a `)` or `*` inside one is neither a hop nor the variable-length star.
+        assert_eq!(
+            b("p = (a {k: 2*3})-[:R*]->(b)", None, Some(2)).as_deref(),
+            Some("p = (a {k: 2*3})-[:R*1..2]->(b)")
+        );
         // shortestPath: the lower bound stays.
         assert_eq!(
             b("p = shortestPath((a)-[:R*1..]->(b))", Some(3), Some(4)).as_deref(),
@@ -838,6 +855,7 @@ mod tests {
             "p = (a)-[]->+(b)",
             "p = (a)-[r]->(b)",
             "p = (a)-[*]->()-[*]->(b)",
+            "p = (a)-[*2",
             "p = (a)-[r [*]]->(b)",
             "p = (a)-[*x]->(b)",
             "p = (a)-[*1..x]->(b)",

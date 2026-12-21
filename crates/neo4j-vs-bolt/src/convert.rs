@@ -227,7 +227,11 @@ fn round_decimal(f: f64, scale: u8) -> Option<i128> {
             None => 0,
         }
     };
-    Some(if f < 0.0 { -magnitude } else { magnitude })
+    Some(if f.is_sign_negative() {
+        -magnitude
+    } else {
+        magnitude
+    })
 }
 
 /// The shortest decimal that reads back as `a` (> 0): `digits × 10^exp`.
