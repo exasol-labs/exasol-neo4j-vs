@@ -417,14 +417,7 @@ pub(crate) struct Vars {
 }
 
 impl Vars {
-    fn add(&mut self, v: &str) {
-        self.parent.entry(v.to_owned()).or_insert_with(|| v.to_owned());
-    }
-
-    fn contains(&self, v: &str) -> bool {
-        self.parent.contains_key(v)
-    }
-
+    /// The representative of `v`'s class; a variable no equality mentions is its own.
     pub(crate) fn find(&self, v: &str) -> String {
         let mut cur = v.to_owned();
         while let Some(p) = self.parent.get(&cur).filter(|p| **p != cur) {
@@ -436,7 +429,9 @@ impl Vars {
     fn union(&mut self, a: &str, b: &str) {
         let (ra, rb) = (self.find(a), self.find(b));
         if ra != rb {
-            let (lo, hi) = if ra < rb { (ra, rb) } else { (rb, ra) };
+            let mut pair = [ra, rb];
+            pair.sort();
+            let [lo, hi] = pair;
             self.parent.insert(hi, lo);
         }
     }
@@ -558,13 +553,10 @@ enum Kind {
     Text,
     /// `DECIMAL(p,0)`: a Neo4j integer.
     Int,
-    /// `DECIMAL(p,s)` with `s > 0`: no Cypher type holds it exactly.
-    Exact,
     /// `DOUBLE`.
     Double,
-    /// `BOOLEAN`.
-    Bool,
-    /// Dates, timestamps, anything else.
+    /// Exact decimals (`DECIMAL(p,s)` with `s > 0`: no Cypher type holds them exactly), booleans, dates,
+    /// timestamps: anything Cypher's arithmetic and text functions do not share with Exasol.
     Other,
 }
 
@@ -573,9 +565,7 @@ impl Kind {
         match dt.kind.as_str() {
             _ if dt.is_text() => Kind::Text,
             "DECIMAL" if dt.scale.unwrap_or(0) == 0 => Kind::Int,
-            "DECIMAL" => Kind::Exact,
             "DOUBLE" => Kind::Double,
-            "BOOLEAN" => Kind::Bool,
             _ => Kind::Other,
         }
     }
@@ -586,7 +576,6 @@ impl Kind {
             (Kind::Null, k) | (k, Kind::Null) => k,
             (a, b) if a == b => a,
             (Kind::Int | Kind::Double, Kind::Int | Kind::Double) => Kind::Double,
-            (Kind::Int | Kind::Exact, Kind::Int | Kind::Exact) => Kind::Exact,
             _ => Kind::Other,
         }
     }
@@ -712,11 +701,7 @@ impl<'a> Compiler<'a> {
     }
 
     fn resolve(&self, v: &str) -> String {
-        if self.vars.contains(v) {
-            self.vars.find(v)
-        } else {
-            v.to_owned()
-        }
+        self.vars.find(v)
     }
 
     fn id_var(&self, e: &Expr) -> Result<Option<String>, CompileError> {
@@ -929,7 +914,7 @@ impl<'a> Compiler<'a> {
             Expr::Column { name, .. } => Kind::of(self.column_info(e.alias().unwrap_or_default(), name)?.1),
             Expr::LiteralNull => Kind::Null,
             Expr::LiteralString { .. } => Kind::Text,
-            Expr::LiteralExactnumeric { value } if value.0.contains(['.', 'e', 'E']) => Kind::Exact,
+            Expr::LiteralExactnumeric { value } if value.0.contains(['.', 'e', 'E']) => Kind::Other,
             Expr::LiteralExactnumeric { .. } => Kind::Int,
             Expr::LiteralDouble { .. } => Kind::Double,
             Expr::FunctionAggregate { name, arguments, .. } => {
@@ -954,7 +939,7 @@ impl<'a> Compiler<'a> {
             Expr::FunctionScalarCase { results, .. } => results
                 .iter()
                 .try_fold(Kind::Null, |k, a| Ok::<_, CompileError>(k.join(self.kind(a)?)))?,
-            _ => Kind::Bool,
+            _ => Kind::Other,
         })
     }
 
@@ -1139,30 +1124,6 @@ impl<'a> Compiler<'a> {
     }
 
     // ------------------------------------------------------------------ clauses
-
-    /// The variables an alias declares.
-    fn declared(&self, e: &Entry) -> Vec<String> {
-        let locals: Vec<String> = match &e.notes {
-            TableNotes::Node { .. } | TableNotes::AnyNode => vec!["n".into()],
-            TableNotes::List { .. } => vec!["n".into(), "i".into()],
-            TableNotes::Rel { .. } | TableNotes::AnyRel => vec!["s".into(), "e".into()],
-            TableNotes::Pattern { pattern, .. } => pattern_vars(pattern).into_iter().collect(),
-            TableNotes::Call { inputs, .. } => {
-                let mut v: BTreeSet<String> = inputs.iter().cloned().collect();
-                v.extend(
-                    e.table
-                        .columns
-                        .iter()
-                        .filter_map(|c| match column_notes(&e.table.name, c) {
-                            Ok(ColumnNotes::Id { var }) => Some(var),
-                            _ => None,
-                        }),
-                );
-                v.into_iter().collect()
-            }
-        };
-        locals.iter().map(|l| self.var(&e.alias, l)).collect()
-    }
 
     #[allow(clippy::too_many_lines)] // one arm per table kind
     fn fragment(
@@ -1432,10 +1393,6 @@ impl<'a> Compiler<'a> {
                 TableNotes::List { .. } | TableNotes::Pattern { .. } | TableNotes::Call { .. } => 3,
             });
         }
-        let names: Vec<String> = self.aliases.iter().flat_map(|e| self.declared(e)).collect();
-        for n in names {
-            self.vars.add(&n);
-        }
         self.nullable = self
             .aliases
             .iter()
@@ -1465,12 +1422,14 @@ impl<'a> Compiler<'a> {
                 .then(|| self.vars.find(&self.var(&e.alias, "n")))
         };
         let mut deferred: BTreeSet<String> = BTreeSet::new();
-        for p in self
-            .aliases
-            .iter()
-            .filter(|e| matches!(e.notes, TableNotes::Pattern { .. }))
-        {
-            let ends: BTreeSet<String> = self.declared(p).iter().map(|v| self.vars.find(v)).collect();
+        for p in &self.aliases {
+            let TableNotes::Pattern { pattern, .. } = &p.notes else {
+                continue;
+            };
+            let ends: BTreeSet<String> = pattern_vars(pattern)
+                .iter()
+                .map(|v| self.vars.find(&self.var(&p.alias, v)))
+                .collect();
             let joined: Vec<&Entry> = self
                 .aliases
                 .iter()
@@ -1853,6 +1812,40 @@ mod tests {
         json!({"type": "predicate_equal", "left": l, "right": r})
     }
 
+    /// `OFFSET 0` is no `SKIP`; an aggregate only in `HAVING` still makes the query one group (one row or none).
+    #[test]
+    fn offset_zero_and_an_aggregate_only_in_having() {
+        let n = |v: &str| json!({"type": "literal_exactnumeric", "value": v});
+        let plan = compile_json(
+            &json!({"from": table("N_A", "a"), "selectList": [col("a", "N_A", "NAME")],
+            "limit": {"numElements": 3, "offset": 0}}),
+        )
+        .unwrap();
+        assert_eq!(
+            plan.cypher(),
+            "MATCH (a_n:`A`)\nWITH CASE WHEN a_n.`name` = '' THEN null ELSE a_n.`name` END AS c0\nRETURN c0 LIMIT 3"
+        );
+        let having = json!({"type": "predicate_greater", "left": {"type": "function_aggregate", "name": "COUNT"},
+            "right": n("0")});
+        let plan = compile_json(&json!({"from": table("N_A", "a"), "selectList": [n("1")],
+            "selectListDataTypes": [{"type": "DECIMAL", "precision": 1, "scale": 0}],
+            "aggregationType": "single_group", "having": having}))
+        .unwrap();
+        assert_eq!(
+            plan.cypher(),
+            "MATCH (a_n:`A`)\nWITH count(*) AS a0\nWITH * WHERE (a0 > $p0)\nWITH $p1 AS c0\nRETURN c0"
+        );
+        // An aggregate in the select list groups by itself, with or without Exasol's `aggregationType`.
+        let count = json!({"from": table("N_A", "a"), "selectList": [{"type": "function_aggregate", "name": "COUNT"}]});
+        let mut typed = count.clone();
+        typed["aggregationType"] = json!("single_group");
+        assert_eq!(
+            compile_json(&count).unwrap().cypher(),
+            compile_json(&typed).unwrap().cypher()
+        );
+        assert!(compile_json(&count).unwrap().cypher().contains("count(*)"));
+    }
+
     #[test]
     fn aliases_differing_in_case_get_distinct_variables() {
         let from = join(
@@ -2223,6 +2216,13 @@ mod tests {
             first(cmp("predicate_equal", &h("H2"), &n("3"))),
             "MATCH t_p = (t_a)-[:R*2..2]->(t_b)"
         );
+        assert_eq!(
+            first(and(vec![
+                cmp("predicate_greaterequal", &h("H2"), &n("3")),
+                cmp("predicate_greaterequal", &h("H2"), &n("5"))
+            ])),
+            "MATCH t_p = (t_a)-[:R*4..]->(t_b)"
+        );
         let between =
             json!({"type": "predicate_between", "expression": h("HOPS"), "left": n("2"), "right": n("5")});
         assert_eq!(
@@ -2445,6 +2445,21 @@ mod tests {
             Ok(p) => p.projection[0].render(),
             Err(e) => e.to_string(),
         }
+    }
+
+    /// Kinds decide what pushes: integer columns and mixed integer/double sums are numeric, the text functions
+    /// return text, so nested arithmetic and nested text functions push as one expression.
+    #[test]
+    fn kinds_of_columns_and_functions() {
+        assert_eq!(projected(&f("ADD", &[t("K"), num("1")])), "(t_n.`k` + $p0)");
+        assert_eq!(
+            projected(&f("MULT", &[f("ADD", &[t("K"), t("X")]), num("2")])),
+            "((t_n.`k` + CASE WHEN t_n.`x` <> t_n.`x` THEN null ELSE t_n.`x` END) * $p0)"
+        );
+        assert_eq!(
+            projected(&f("LOWER", &[f("UPPER", &[t("NAME")])])),
+            format!("toLower(toUpper({NAME}))")
+        );
     }
 
     const NAME: &str = "CASE WHEN t_n.`name` = '' THEN null ELSE t_n.`name` END";

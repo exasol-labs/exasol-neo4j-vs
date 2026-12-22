@@ -214,12 +214,10 @@ fn column_ref(alias: &str, name: &str, select: &Select) -> Expr {
 /// Whether one conjunct compiles over the join tree.
 fn translatable(select: &Select, tables: &[TableMetadata], conjunct: &Expr) -> Result<bool, CompileError> {
     let first = all_columns(select, tables).into_iter().next();
-    let probe = Select {
-        from: select.from.clone(),
-        filter: Some(conjunct.clone()),
-        select_list: Some(first.iter().map(|(a, c)| column_ref(a, c, select)).collect()),
-        ..empty(select)
-    };
+    // One column keeps the probe cheap; the answer depends on the filter only.
+    let mut probe = empty(select);
+    probe.filter = Some(conjunct.clone());
+    probe.select_list = Some(first.iter().map(|(a, c)| column_ref(a, c, select)).collect());
     match compile(&probe, tables) {
         Ok(_) => Ok(true),
         Err(CompileError::Unsupported(_)) => Ok(false),
@@ -612,6 +610,52 @@ mod tests {
                 .tables,
             pushdown_request: serde_json::from_value(select).unwrap(),
         }
+    }
+
+    /// The SQL Exasol runs over the fallback's scans: arithmetic infix, other functions by name, `CASE`, an
+    /// empty select list, and an offset only when there is one.
+    #[test]
+    fn exasol_sql_for_functions_case_and_the_tail() {
+        let colref: &ColRef = &|a: &str, c: &str| format!("{a}.{c}");
+        let e = |v: serde_json::Value| -> Expr { serde_json::from_value(v).unwrap() };
+        let k = json!({"type": "column", "tableAlias": "T", "tableName": "N_T", "name": "K"});
+        let one = json!({"type": "literal_exactnumeric", "value": "1"});
+        let sql = |v: serde_json::Value| sql_expr(&e(v), colref);
+        let f = |name: &str, args: serde_json::Value| {
+            sql(json!({"type": "function_scalar", "name": name, "arguments": args}))
+        };
+        assert_eq!(f("ADD", json!([k, one])), "(T.K + 1)");
+        assert_eq!(f("SUB", json!([k, one])), "(T.K - 1)");
+        assert_eq!(f("MULT", json!([k, one])), "(T.K * 1)");
+        assert_eq!(f("FLOAT_DIV", json!([k, one])), "(T.K / 1)");
+        assert_eq!(f("NEG", json!([k])), "(-T.K)");
+        assert_eq!(f("ABS", json!([k])), "ABS(T.K)");
+        let gt = json!({"type": "predicate_greater", "left": k, "right": one});
+        assert_eq!(
+            sql(
+                json!({"type": "function_scalar_case", "name": "CASE", "arguments": [gt], "results": [one, k]})
+            ),
+            "CASE WHEN (T.K > 1) THEN 1 ELSE T.K END"
+        );
+        assert_eq!(
+            sql(
+                json!({"type": "function_scalar_case", "name": "CASE", "basis": k, "arguments": [one], "results": [k]})
+            ),
+            "CASE T.K WHEN 1 THEN T.K END"
+        );
+        let tail = |select: serde_json::Value| {
+            let s: Select = serde_json::from_value(select).unwrap();
+            finish_sql(&s, "X", colref, &[])
+        };
+        let from = json!({"type": "table", "name": "N_T", "alias": "T"});
+        assert_eq!(
+            tail(json!({"from": from, "selectList": [], "limit": {"numElements": 5, "offset": 0}})),
+            "SELECT TRUE FROM X LIMIT 5"
+        );
+        assert_eq!(
+            tail(json!({"from": from, "selectList": [k], "limit": {"numElements": 5, "offset": 2}})),
+            "SELECT T.K FROM X LIMIT 5 OFFSET 2"
+        );
     }
 
     fn name(alias: &str, c: &str) -> serde_json::Value {

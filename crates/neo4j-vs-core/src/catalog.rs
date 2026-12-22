@@ -1067,6 +1067,8 @@ mod tests {
             ("varchar(10)", "VARCHAR(10) UTF8"),
             ("VARCHAR(10) ASCII", "VARCHAR(10) ASCII"),
             ("CHAR(3) UTF8", "CHAR(3) UTF8"),
+            ("CHAR(2000)", "CHAR(2000) UTF8"),
+            ("VARCHAR(2000000)", "VARCHAR(2000000) UTF8"),
             ("DECIMAL(9)", "DECIMAL(9,0)"),
             ("decimal(10, 2)", "DECIMAL(10,2)"),
             ("DOUBLE PRECISION", "DOUBLE"),
@@ -1085,14 +1087,18 @@ mod tests {
             "DECIMAL(5,6)",
             "DECIMAL(x)",
             "DECIMAL(9) X",
+            "DECIMAL(9,2) UTF8",
             "DOUBLE(3)",
             "GEOMETRY",
             "",
             "DATE X",
+            "DATE() X",
         ] {
             assert_eq!(DataType::parse(bad), Err(Invalid::Type(bad.into())), "{bad}");
         }
         assert!(DataType::simple("TIMESTAMP").sql() == "TIMESTAMP" && !DataType::simple("DATE").is_text());
+        // The constructor and the parser agree, character set included (it is sent to Exasol).
+        assert_eq!(Ok(DataType::varchar(10)), DataType::parse("VARCHAR(10) UTF8"));
         assert_eq!(
             DataType {
                 size: None,

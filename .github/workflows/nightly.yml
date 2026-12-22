@@ -1,5 +1,6 @@
-# Nightly (plan §5.6): long fuzzing, mutation testing of core, many more property cases, Aura, and (P5) the
-# random differential (2,000 fresh queries) and the full performance run on the self-hosted Exasol runner.
+# Nightly: long fuzzing, mutation testing, many more property cases, Neo4j Aura (when AURA_ENABLED), and the
+# random differential (2,000 fresh queries) and the full performance run on the self-hosted Exasol runner
+# (when EXASOL_RUNNER).
 name: nightly
 on:
   schedule: [{ cron: "17 2 * * *" }]
@@ -35,7 +36,7 @@ jobs:
       - run: rustup toolchain install
       - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2
         with: { tool: "cargo-mutants@27.1.0" }
-      # Informational in P1-P2, gating for core from P3 (plan §5.2).
+      # Gating: a surviving (missed) mutant fails the job; mutants.out/ lists them.
       - run: cargo mutants --package neo4j-vs-core --package neo4j-vs-bolt --no-shuffle
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
@@ -60,6 +61,7 @@ jobs:
           NEO4J_TEST_PASSWORD: ${{ secrets.AURA_PASSWORD }}
 
   differential-random:
+    if: ${{ vars.EXASOL_RUNNER == 'true' }}
     runs-on: [self-hosted, linux, exasol-personal]
     env:
       NEO4J_E2E_ADDRESS: "${{ vars.NEO4J_E2E_ADDRESS }}"
