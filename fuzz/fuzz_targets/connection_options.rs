@@ -16,7 +16,11 @@ fuzz_target!(|address: &str| {
         // occur inside that fixed text, as "unsupported scheme in the CONNECTION" does.)
         Err(OptionError::Unknown(name)) => {
             let query = address.split_once('?').map_or("", |(_, q)| q);
-            assert!(query.split('&').any(|p| p.split_once('=').map_or(p, |(k, _)| k) == name));
+            assert!(
+                query
+                    .split('&')
+                    .any(|p| p.split_once('=').map_or(p, |(k, _)| k) == name)
+            );
         }
         Err(OptionError::Scheme | OptionError::Value(_) | OptionError::Duplicate(_)) => {}
     }
