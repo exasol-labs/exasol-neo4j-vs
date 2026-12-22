@@ -3,8 +3,8 @@
     python -I tests/e2e/perf.py smoke                 # budgets; exit 1 when one is exceeded
     python -I tests/e2e/perf.py full [--trend=FILE]   # smoke, plus the query table; appends one JSON line
 
-Needs the performance graph (tests/e2e/load_graph.sh <container> all). Budgets are plan §1's v1 targets
-with 50 % headroom for shared runners. Each figure is the best of several runs, query cache off.
+Needs the performance graph (tests/e2e/load_graph.sh <container> all). Budgets are the performance targets
+(docs/development.md, End-to-end suites) with 50 % headroom for shared runners. Each figure is the best of several runs, query cache off.
 Port of the prototype's perf_rust.py.
 """
 import json
@@ -12,10 +12,10 @@ import pathlib
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from harness import connect, neo4j_connection, sql_string, virtual_schema  # noqa: E402
+from harness import connect, neo4j_connection, sql_string, virtual_schema
 
 VS, VS_SCAN = "NEO4J_PERF", "NEO4J_PERF_SCAN"
 HEADROOM = 1.5
@@ -140,7 +140,7 @@ def main():
     connection = neo4j_connection(c)
     virtual_schema(c, VS, connection)
     metrics, failed = smoke(c, connection)
-    record = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "smoke": metrics}
+    record = {"at": datetime.now(UTC).isoformat(timespec="seconds"), "smoke": metrics}
     if mode == "full":
         virtual_schema(c, VS_SCAN, connection, JOIN_PUSHDOWN="OFF")
         record["queries"] = full(c)

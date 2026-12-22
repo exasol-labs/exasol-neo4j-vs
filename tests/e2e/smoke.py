@@ -1,4 +1,4 @@
-"""End-to-end smoke test (P1): install dist/<arch>/libneo4j_vs.so into Exasol and call NEO4J_VS_VERSION.
+"""End-to-end smoke test: install dist/<arch>/libneo4j_vs.so into Exasol and call NEO4J_VS_VERSION.
 
     python tests/e2e/smoke.py [aarch64|x86_64]
 

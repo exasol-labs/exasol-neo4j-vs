@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A PR may only raise coverage floors (plan §5.3).
+"""A PR may only raise coverage floors.
 
     baseline_only_rises.py <base coverage-baseline.toml> <head coverage-baseline.toml>
 
@@ -25,7 +25,7 @@ for crate, metrics in base.items():
 for p in problems:
     print(("allowed by label: " if os.environ.get("ALLOW_LOWER") else "") + p, file=sys.stderr)
 if problems and not os.environ.get("ALLOW_LOWER"):
-    print("coverage floors may only rise; see plan §5.3", file=sys.stderr)
+    print("coverage floors may only rise; see docs/development.md", file=sys.stderr)
     sys.exit(1)
 n = sum(len(m) for m in head.values())
 print(f"ok: {len(problems)} floor(s) lowered, allowed by the coverage-lowered label ({n} floors)" if problems

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Layering rules (plan §3), from the resolved dependency graph:
+# Layering rules (docs/development.md, Layout), from the resolved dependency graph:
 #   core:     only serde, serde_json, thiserror, regex (+ workspace testkit as a dev-dependency)
 #   bolt:     core's set + neo4rs, tokio, chrono, neo4j-vs-core
 #   udf:      the only crate allowed to depend on exasol-udf-sdk / -macros

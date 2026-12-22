@@ -1,4 +1,4 @@
-// Reference corpus for the scan UDF's text rendering (P3): how neo4j-java-driver 5.28 writes values with
+// Reference corpus for the scan UDF's text rendering (rule S11): how neo4j-java-driver 5.28 writes values with
 // Value.toString(), the rule the prototype's Java UDF used for VARCHAR columns.
 //
 //   java -cp neo4j-java-driver-all-5.28.5.jar tests/e2e/JavaText.java > crates/neo4j-vs-bolt/tests/fixtures/java_text.tsv

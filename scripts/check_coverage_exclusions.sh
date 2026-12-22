@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Every coverage(off) in the code must be listed, with its reason, in docs/coverage-exclusions.md (plan §5.3).
+# Every coverage(off) in the code must be listed, with its reason, in docs/coverage-exclusions.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 fail=0

@@ -8,14 +8,25 @@ Passes when every case meets its expectation: "equal" rows, a documented differe
 form. Needs the fixture graph and the 200k/600k performance graph (tests/e2e/load_graph.sh all).
 """
 import pathlib
-import re
 import sys
 import time
 
+import pyexasol
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from catalogue_cases import CASES, WATCH  # noqa: E402
-from harness import (WORK, bag, connect, error_message, explain, neo4j_connection, sql_string,  # noqa: E402
-                     strategy, virtual_schema, write_json)
+from catalogue_cases import CASES, WATCH
+from harness import (
+    WORK,
+    bag,
+    connect,
+    error_message,
+    explain,
+    neo4j_connection,
+    sql_string,
+    strategy,
+    virtual_schema,
+    write_json,
+)
 
 VS = "NEO4J_CAT"
 
@@ -40,7 +51,7 @@ def run(c, connection, cases):
                   f"EMITS ({k['emits']})")
         try:
             r["t_native"], want = timed(c, native)
-        except Exception as e:  # pyexasol errors
+        except pyexasol.ExaError as e:
             r["status"], r["error"] = "reference error", error_message(e)
             print(f"{k['id']:5s} REFERENCE ERROR {r['error']}", flush=True)
             out.append(r)
@@ -49,7 +60,7 @@ def run(c, connection, cases):
             r["strategies"] = [strategy(p) for p in explain(c, sql)]
             r["t_sql"], got = timed(c, sql)
             r["t_sql"] = min(r["t_sql"], timed(c, sql)[0])
-        except Exception as e:
+        except pyexasol.ExaError as e:
             r["status"], r["error"] = "SQL error", error_message(e)
             print(f"{k['id']:5s} SQL ERROR    {r['error']}", flush=True)
             out.append(r)

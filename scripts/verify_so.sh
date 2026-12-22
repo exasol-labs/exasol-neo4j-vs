@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify-so (plan §5.5) for dist/<arch>/libneo4j_vs.so, run inside the toolchain image of that architecture:
+# verify-so for dist/<arch>/libneo4j_vs.so, run inside the toolchain image of that architecture:
 #   1. ELF class and machine match <arch>
 #   2. the exported __exa_udf_entry_* symbols are exactly scripts/udf-entries.txt
 #   3. the embedded SDK/rustc fingerprint equals rust-udf-fingerprint.txt

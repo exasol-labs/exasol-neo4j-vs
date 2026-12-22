@@ -8,8 +8,8 @@ tables (evaluated by Exasol alone). Result multisets must be equal.
 The snapshot of each table is `SELECT *` from the virtual schema: a single-table scan, the simplest
 translation there is, so every join, filter, aggregate and ordering is checked against Exasol's own
 evaluation. The schema under test is NEO4J_DIFF; snapshots live in NEO4J_E2E_WORK. Port of the prototype's
-diff.py; the generator adds the shapes of lesson 12 (pattern tables with outer joins, outer joins after a
-pattern, joins continuing from a pattern), the P2 bug shapes, and P6's scalar functions.
+diff.py; the generator adds pattern-table join shapes (pattern tables with outer joins, outer joins after a
+pattern, joins continuing from a pattern), the shapes of fixed compiler bugs, and scalar functions.
 """
 import json
 import pathlib
@@ -18,9 +18,22 @@ import re
 import sys
 from collections import Counter
 
+import pyexasol
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from harness import (ROOT, WORK, bag, connect, error_message, explain, neo4j_connection, strategy,  # noqa: E402
-                     tables, virtual_schema, write_json)
+from harness import (
+    ROOT,
+    WORK,
+    bag,
+    connect,
+    error_message,
+    explain,
+    neo4j_connection,
+    strategy,
+    tables,
+    virtual_schema,
+    write_json,
+)
 
 VS = "NEO4J_DIFF"
 # The fixture graph's tables; the 200k/600k performance tables are not snapshotted.
@@ -125,13 +138,13 @@ def prototype_shape(rnd):
     return f"SELECT a.NAME, a.KEY, a.SCORE FROM {{s}}.N_ASSET a ORDER BY {o}, a.KEY LIMIT {rnd.randint(1, 5)}"
 
 
-def lesson12_shape(rnd):
-    """Pattern tables, outer joins and joins after a pattern, combined (lesson 12), and the P2 bug shapes."""
+def join_shape(rnd):
+    """Pattern tables, outer joins and joins after a pattern, combined, and the shapes of two fixed compiler bugs."""
     shape = rnd.choice(["pattern_left", "left_after_pattern", "join_after_pattern", "left_node_on_bound",
                         "bushy", "pattern_agg", "undirected", "paths_left", "right_after_pattern"])
     if shape == "pattern_left":  # a node table LEFT JOINed to a pattern, then to the far node
-        return (f"SELECT a.KEY AS A, d.KEY AS D FROM {{s}}.N_ASSET a LEFT JOIN {{s}}.DEPENDS_ON_REACH x "
-                f"ON x.SRC_ID = a.NODE_ID LEFT JOIN {{s}}.N_ASSET d ON d.NODE_ID = x.DST_ID"
+        return ("SELECT a.KEY AS A, d.KEY AS D FROM {s}.N_ASSET a LEFT JOIN {s}.DEPENDS_ON_REACH x "
+                "ON x.SRC_ID = a.NODE_ID LEFT JOIN {s}.N_ASSET d ON d.NODE_ID = x.DST_ID"
                 + rnd.choice(["", f" WHERE {pred('a', rnd)}", f" WHERE {pred('d', rnd)}"]))
     if shape == "left_after_pattern":  # outer join after a pattern table
         return (f"SELECT s.KEY AS S, r.DEP_KEY FROM {{s}}.DEPENDS_ON_REACH x JOIN {{s}}.N_ASSET s "
@@ -142,13 +155,13 @@ def lesson12_shape(rnd):
                 f"ON a.NODE_ID = t.ASSET_ID JOIN {{s}}.N_CLASS k ON k.NODE_ID = t.CLASS_ID "
                 f"{rnd.choice(['', 'LEFT '])}JOIN {{s}}.R_SUBCLASS_OF sc ON sc.START_ID = k.NODE_ID "
                 f"{rnd.choice(['', 'LEFT '])}JOIN {{s}}.N_CLASS k2 ON k2.NODE_ID = sc.END_ID WHERE {pred('a', rnd)}")
-    if shape == "left_node_on_bound":  # P2 bug 1: LEFT JOIN of a node table on an ID bound earlier
+    if shape == "left_node_on_bound":  # fixed bug: LEFT JOIN of a node table on an ID bound earlier
         t = rnd.choice(["N_SUPPLIER", "N_CRITICAL", "N_ASSET"])
         col = "NAME"
         return (f"SELECT r.DEP_KEY, b.{col} AS B FROM {{s}}.R_DEPENDS_ON r LEFT JOIN {{s}}.{t} b "
                 f"ON b.NODE_ID = r.{rnd.choice(['END_ID', 'START_ID'])}"
                 + rnd.choice(["", f" WHERE {rel_pred('r', rnd)}", " WHERE b.NODE_ID IS NULL"]))
-    if shape == "bushy":  # P2 bug 2: a join whose right side is itself a join
+    if shape == "bushy":  # fixed bug: a join whose right side is itself a join
         return (f"SELECT a.KEY AS A, b.KEY AS B FROM {{s}}.N_ASSET a JOIN ({{s}}.R_DEPENDS_ON r JOIN {{s}}.N_ASSET b "
                 f"ON b.NODE_ID = r.END_ID AND {pred('b', rnd)}) ON r.START_ID = a.NODE_ID"
                 + rnd.choice(["", f" WHERE {pred('a', rnd)}"]))
@@ -179,7 +192,7 @@ NUM_FNS = ["a.KEY + 1", "a.KEY * 2 - 3", "-a.KEY", "10 - a.KEY", "a.SCORE / 2.0"
            "a.KEY + a.SCORE", "CASE WHEN a.KEY > 10 THEN a.KEY ELSE -1 END"]
 
 
-def p6_shape(rnd):
+def function_shape(rnd):
     """Scalar functions everywhere Exasol pushes them: select list, filter, group key, over aggregates."""
     joins = f"FROM {{s}}.N_ASSET a {rnd.choice(['', 'LEFT '])}JOIN {{s}}.R_DEPENDS_ON r ON r.START_ID = a.NODE_ID"
     t, n = rnd.choice(TEXT_FNS), rnd.choice(NUM_FNS)
@@ -229,12 +242,12 @@ FIXED = [
 
 
 def generated(n, seed):
-    """FIXED, then n queries: half from the prototype's shapes, a quarter each from lesson 12's and P6's."""
+    """FIXED, then n queries: half from the prototype's shapes, a quarter each from the join and the function shapes."""
     rnd = random.Random(seed)
     out = [(f"fixed-{i}", q) for i, q in enumerate(FIXED)]
     for i in range(n):
         x = rnd.random()
-        q = lesson12_shape(rnd) if x < 0.25 else p6_shape(rnd) if x < 0.5 else prototype_shape(rnd)
+        q = join_shape(rnd) if x < 0.25 else function_shape(rnd) if x < 0.5 else prototype_shape(rnd)
         out.append((f"s{seed}-{i:04d}", q))
     return out
 
@@ -267,7 +280,7 @@ def run(c, queries):
         try:
             r["strategies"] = [strategy(p) for p in explain(c, sql)]
             got, want = bag(c.execute(sql).fetchall()), bag(c.execute(ref).fetchall())
-        except Exception as e:  # pyexasol: ExaQueryError and friends
+        except pyexasol.ExaError as e:
             r["status"], r["error"] = "error", error_message(e)
             print(f"ERROR    {qid}: {sql}\n         {r['error']}", flush=True)
             results.append(r)

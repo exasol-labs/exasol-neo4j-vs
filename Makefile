@@ -1,10 +1,11 @@
-# Neo4j virtual schema: every gate of plan §5, runnable locally exactly as CI runs it.
-#   make quality        all PR gates that need no database (fmt … fuzz-replay)
+# Neo4j virtual schema: every gate, runnable locally exactly as CI runs it (docs/development.md).
+#   make quality        all PR gates that need no database (lint-workflows … fuzz-replay)
+#   make mutants-diff BASE=origin/main   mutation testing of the lines changed since BASE;  make mutants: all
 #   make coverage       instrumented tests + ratchet;  make coverage-update raises the floors
 #   make build-so verify-so ARCH=x86_64|aarch64   release library in the toolchain image + checks
 #   make neo4j-it NEO4J_TEST_URI=bolt://127.0.0.1:7687 NEO4J_TEST_PASSWORD=…   driver integration
 #   make e2e ARCH=…     install the built library into Exasol (starter kit) and smoke-test it
-#   make e2e-graph e2e-diff e2e-catalogue e2e-perf e2e-bug001   the P5 suites against the e2e graphs
+#   make e2e-graph e2e-diff e2e-catalogue e2e-perf e2e-bug001   the end-to-end suites on the e2e graphs
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
 # Coverage exclusions and fuzzing need nightly; release builds use rust-toolchain.toml (= the SLC's rustc).
@@ -15,12 +16,25 @@ FUZZ_TARGETS := identifier_escape connection_options pushdown_parse compile comp
 FUZZ_SECONDS ?= 1800
 BASE ?= origin/main
 PYTHON ?= python3
+# The Python linter runs through uv, so nothing is installed globally.
+RUFF ?= uvx ruff@0.17.8
+ZIZMOR ?= zizmor
+MUTANTS_PACKAGES := --package neo4j-vs-core --package neo4j-vs-bolt
+MUTANTS_SHARD ?= 0/1
 
-.PHONY: quality fmt clippy docs test deny machete layering exclusions coverage coverage-update baseline-check \
+.PHONY: quality lint-workflows lint-python mutants mutants-diff fmt clippy docs test deny machete layering exclusions coverage coverage-update baseline-check \
         fuzz-replay fuzz build-so verify-so release neo4j-it e2e e2e-adapter e2e-graph e2e-diff e2e-diff-random \
         e2e-catalogue e2e-perf e2e-perf-full e2e-bug001 e2e-max-rows e2e-suites
 
-quality: fmt clippy docs test deny machete layering exclusions coverage fuzz-replay
+quality: lint-workflows lint-python fmt clippy docs test deny machete layering exclusions coverage fuzz-replay
+
+# GitHub Actions security audit (zizmor): template injection, persisted credentials, unpinned actions.
+lint-workflows:
+	$(ZIZMOR) --offline --min-severity=low .github
+
+# The end-to-end suites, the example and the gate scripts (ruff.toml).
+lint-python:
+	$(RUFF) check .
 
 fmt:
 	cargo fmt --all --check
@@ -75,6 +89,17 @@ fuzz:
 	  opt=""; if [[ -f dictionaries/$$t.dict ]]; then opt="-dict=dictionaries/$$t.dict"; fi; \
 	  cargo +$(NIGHTLY) fuzz run --target $(FUZZ_TRIPLE) $$t corpus/$$t -- -max_total_time=$(FUZZ_SECONDS) -timeout=10 $$opt || exit 1; done
 
+# Mutation testing (.cargo/mutants.toml lists the reasoned exceptions). Nightly runs every mutant in shards
+# (MUTANTS_SHARD=k/n, k from 0); a PR runs the mutants in the lines it changes.
+mutants:
+	cargo mutants $(MUTANTS_PACKAGES) --no-shuffle --shard $(MUTANTS_SHARD)
+
+mutants-diff:
+	mkdir -p target
+	git diff $$(git merge-base $(BASE) HEAD) -- crates > target/mutants.diff
+	if [[ -s target/mutants.diff ]]; then cargo mutants $(MUTANTS_PACKAGES) --no-shuffle --in-diff target/mutants.diff; \
+	else echo "no Rust changes since $(BASE)"; fi
+
 build-so:
 	scripts/build_so.sh $(ARCH)
 
@@ -98,7 +123,7 @@ e2e:
 e2e-adapter:
 	$(PYTHON) tests/e2e/adapter_e2e.py
 
-# P5 suites. The graphs: a Neo4j container loaded by tests/e2e/load_graph.sh, reached by Exasol through the
+# End-to-end suites. The graphs: a Neo4j container loaded by tests/e2e/load_graph.sh, reached by Exasol through the
 # CONNECTION NEO4J_E2E_CONNECTION (default NEO4J_READER) or, with NEO4J_E2E_ADDRESS set, one the suites create.
 NEO4J_E2E_CONTAINER ?= neo4j-e2e
 NEO4J_E2E_PORT ?= 7687
@@ -119,7 +144,7 @@ e2e-perf-full:
 	$(PYTHON) -I tests/e2e/perf.py full --trend=$(PERF_TREND)
 e2e-bug001:
 	$(PYTHON) -I tests/e2e/bug001_probe.py
-# Every PR (after e2e): the gates of P5's exit criterion that finish in minutes.
+# After e2e: the suites that finish in minutes (CI's exasol-e2e job).
 # Needs NEO4J_E2E_ADDRESS and NEO4J_E2E_PASSWORD: it creates its own CONNECTION with max_rows=3.
 e2e-max-rows:
 	$(PYTHON) tests/e2e/max_rows.py

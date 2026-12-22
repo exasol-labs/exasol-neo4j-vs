@@ -88,7 +88,7 @@ CASES = [
     case("C02", "String predicates (STARTS WITH, CONTAINS a wildcard character)",
          "MATCH (a:Asset) WHERE a.name STARTS WITH 'Pump' OR a.name CONTAINS '%' RETURN a.key AS c0", "K DECIMAL(19,0)",
          "SELECT KEY FROM {s}.N_ASSET WHERE NAME LIKE 'Pump%' OR NAME LIKE '%\\%%' ESCAPE '\\'",
-         "LIKE ... ESCAPE becomes a regular expression (P6): one Cypher statement", pushed=("=~",)),
+         "LIKE ... ESCAPE becomes a regular expression: one Cypher statement", pushed=("=~",)),
     case("C03", "Case-insensitive match",
          "MATCH (a:Asset) WHERE toLower(a.name) STARTS WITH 'pump' RETURN a.key AS c0", "K DECIMAL(19,0)",
          "SELECT KEY FROM {s}.N_ASSET WHERE LOWER(NAME) LIKE 'pump%'",
@@ -117,7 +117,7 @@ CASES = [
          "MATCH (:Asset {key: 7})-[:DEPENDS_ON]-(b) RETURN b.key AS c0", "K DECIMAL(19,0)",
          "SELECT b.KEY FROM {s}.N_ASSET a JOIN {s}.U_DEPENDS_ON u ON u.START_ID = a.NODE_ID "
          "LEFT JOIN {s}.N_ASSET b ON b.NODE_ID = u.END_ID WHERE a.KEY = 7",
-         "U_<TYPE> reads each relationship in both directions, a self-loop once (P6)", pushed=("`DEPENDS_ON`]-(",)),
+         "U_<TYPE> reads each relationship in both directions, a self-loop once", pushed=("`DEPENDS_ON`]-(",)),
     case("C07", "Out-degree including zero (OPTIONAL MATCH + count)",
          "MATCH (a:Asset) OPTIONAL MATCH (a)-[r:DEPENDS_ON]->() RETURN a.key AS c0, count(r) AS c1",
          "K DECIMAL(19,0), N DECIMAL(18,0)",
@@ -131,7 +131,7 @@ CASES = [
          "MATCH (a:Unit)-[r:FEEDS]->() RETURN a.plant AS c0, sum(r.w) AS c1, avg(r.w) AS c2",
          "P VARCHAR(2000), S DECIMAL(36,0), A DOUBLE",
          "SELECT a.PLANT, SUM(r.W), AVG(r.W) FROM {s}.N_UNIT a JOIN {s}.R_FEEDS r ON r.START_ID = a.NODE_ID GROUP BY a.PLANT",
-         "AVG is translated, grouping in two phases on the normalised plant (P6)", pushed=("toFloat(sum(", " AS k0")),
+         "AVG is translated, grouping in two phases on the normalised plant", pushed=("toFloat(sum(", " AS k0")),
     case("C10", "Two hops from one unit",
          "MATCH (:Unit {uid: 12345})-[:FEEDS]->()-[:FEEDS]->(c:Unit) RETURN c.uid AS c0", "U DECIMAL(19,0)",
          "SELECT c.UID FROM {s}.N_UNIT a JOIN {s}.R_FEEDS r1 ON r1.START_ID = a.NODE_ID "
@@ -207,7 +207,7 @@ CASES = [
     case("I08", "UNWIND a list property",
          "MATCH (a:Asset) UNWIND a.tags AS t RETURN a.key AS c0, t AS c1", "K DECIMAL(19,0), T VARCHAR(2000)",
          "SELECT a.KEY, t.ITEM FROM {s}.N_ASSET a JOIN {s}.L_ASSET_TAGS t ON t.NODE_ID = a.NODE_ID",
-         "the list table L_ASSET_TAGS has one row per element (P6); an empty list has none", pushed=("UNWIND range(",)),
+         "the list table L_ASSET_TAGS has one row per element; an empty list has none", pushed=("UNWIND range(",)),
     case("I08b", "The first element of a list, by position",
          "MATCH (a:Asset) WHERE size(a.tags) > 0 RETURN a.key AS c0, a.tags[0] AS c1", "K DECIMAL(19,0), T VARCHAR(2000)",
          "SELECT a.KEY, t.ITEM FROM {s}.N_ASSET a JOIN {s}.L_ASSET_TAGS t ON t.NODE_ID = a.NODE_ID WHERE t.POS = 1",
@@ -225,7 +225,7 @@ CASES = [
          "ELSE 'unknown' END AS b RETURN b AS c0, count(*) AS c1", "B VARCHAR(20), N DECIMAL(18,0)",
          "SELECT CASE WHEN SCORE > 0 THEN 'positive' WHEN SCORE <= 0 THEN 'non-positive' ELSE 'unknown' END AS B, COUNT(*) "
          "FROM {s}.N_ASSET GROUP BY CASE WHEN SCORE > 0 THEN 'positive' WHEN SCORE <= 0 THEN 'non-positive' ELSE 'unknown' END",
-         "CASE is translated and grouped on in Cypher (P6). NaN scores: Exasol reads NaN as NULL (S2), Cypher's "
+         "CASE is translated and grouped on in Cypher. NaN scores: Exasol reads NaN as NULL (S2), Cypher's "
          "comparisons with NaN are false: both answer 'unknown'", pushed=("CASE WHEN",)),
     case("I11a", "Closed 2-cycle a->b->a, SQL written naively",
          "MATCH (a)-[r1:DEPENDS_ON]->(b)-[r2:DEPENDS_ON]->(a) RETURN r1.dep_key AS c0, r2.dep_key AS c1",
@@ -331,11 +331,11 @@ CASES = [
     case("A11b", "Any relationship type, through R_ANY",
          "MATCH (:Asset {key: 7})-[r]->() RETURN type(r) AS c0, count(*) AS c1", "T VARCHAR(50), N DECIMAL(18,0)",
          "SELECT r.TYPE, COUNT(*) FROM {s}.N_ASSET a JOIN {s}.R_ANY r ON r.START_ID = a.NODE_ID WHERE a.KEY = 7 GROUP BY r.TYPE",
-         "R_ANY covers every type (P6)", pushed=("type(",)),
+         "R_ANY covers every type", pushed=("type(",)),
     case("A12", "All nodes regardless of label (labels(n), unlabelled nodes)",
          "MATCH (n) WHERE NOT n:Unit AND NOT n:Bulk RETURN labels(n) AS c0, count(*) AS c1", "L VARCHAR(200), N DECIMAL(18,0)",
          "SELECT LABELS, COUNT(*) FROM {s}.N_ANY WHERE LABELS NOT LIKE '%\"Unit\"%' AND LABELS NOT LIKE '%\"Bulk\"%' GROUP BY LABELS",
-         "N_ANY covers every node, the unlabelled one too; LABELS is the list as text (P6)", pushed=("labels(",)),
+         "N_ANY covers every node, the unlabelled one too; LABELS is the list as text", pushed=("labels(",)),
     case("A13", "Variable depth from a parameter (*1..$k), with SQL recursion",
          "MATCH (:Unit {uid: 12345})-[:FEEDS*1..2]->(d:Unit) RETURN count(DISTINCT d) AS c0", "N DECIMAL(18,0)",
          "SELECT COUNT(DISTINCT x.END_ID) FROM (SELECT r.END_ID FROM {s}.R_FEEDS r "
@@ -354,7 +354,7 @@ CASES = [
          "U DECIMAL(19,0), H DECIMAL(9,0), W DOUBLE",
          "SELECT b.UID, d.HOPS, d.COST FROM {s}.N_UNIT a JOIN {s}.FEEDS_DIJKSTRA d ON d.SRC_ID = a.NODE_ID "
          "JOIN {s}.N_UNIT b ON d.DST_ID = b.NODE_ID WHERE a.UID = 12345 AND b.UID IN (12346, 99999)",
-         "a procedure table (P6): PATTERNS declares the CALL body, its inputs and its columns; the joins bind the "
+         "a procedure table: PATTERNS declares the CALL body, its inputs and its columns; the joins bind the "
          "inputs, so the procedure runs once per (a, b) pair", pushed=("apoc.algo.dijkstra(",)),
     case("A15", "Return a subgraph (nodes and relationships as structures)",
          "RETURN 1 AS c0", "X DECIMAL(9,0)",

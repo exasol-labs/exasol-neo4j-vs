@@ -12,8 +12,10 @@ stays right.
 import pathlib
 import sys
 
+import pyexasol
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from harness import WORK, connect, error_message, neo4j_connection, virtual_schema  # noqa: E402
+from harness import WORK, connect, error_message, neo4j_connection, virtual_schema
 
 EXPECT_FIXED = False
 VS = "NEO4J_BUG001"
@@ -35,7 +37,7 @@ def main():
     try:
         got = probe.execute(PROBE).fetchval()
         outcome = f"answered {got}"
-    except Exception as e:  # pyexasol: a lost connection, or a query error
+    except pyexasol.ExaError as e:  # a lost connection, or a query error
         got, outcome = None, f"failed: {error_message(e)[:200]}"
     print(f"probe: {PROBE}\n       {outcome}")
 
