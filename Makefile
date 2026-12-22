@@ -1,5 +1,6 @@
 # Neo4j virtual schema: every gate, runnable locally exactly as CI runs it (docs/development.md).
 #   make quality        all PR gates that need no database (lint-workflows … fuzz-replay)
+#                       lint-types needs pyexasol: PYTHON=<the starter kit's pyexasol interpreter> locally
 #   make mutants-diff BASE=origin/main   mutation testing of the lines changed since BASE;  make mutants: all
 #   make coverage       instrumented tests + ratchet;  make coverage-update raises the floors
 #   make build-so verify-so ARCH=x86_64|aarch64   release library in the toolchain image + checks
@@ -19,14 +20,17 @@ PYTHON ?= python3
 # The Python linter runs through uv, so nothing is installed globally.
 RUFF ?= uvx ruff@0.17.8
 ZIZMOR ?= zizmor
+# mypy needs pyexasol importable for its types; PYTHON is the interpreter that has it.
+MYPY ?= uvx mypy@2.5.0
+MYPY_PYTHON ?= $(shell command -v $(PYTHON))
 MUTANTS_PACKAGES := --package neo4j-vs-core --package neo4j-vs-bolt
 MUTANTS_SHARD ?= 0/1
 
-.PHONY: quality lint-workflows lint-python mutants mutants-diff fmt clippy docs test deny machete layering exclusions coverage coverage-update baseline-check \
+.PHONY: quality lint-workflows lint-python lint-types mutants mutants-diff fmt clippy docs test deny machete layering exclusions coverage coverage-update baseline-check \
         fuzz-replay fuzz build-so verify-so release neo4j-it e2e e2e-adapter e2e-graph e2e-diff e2e-diff-random \
         e2e-catalogue e2e-perf e2e-perf-full e2e-bug001 e2e-max-rows e2e-suites
 
-quality: lint-workflows lint-python fmt clippy docs test deny machete layering exclusions coverage fuzz-replay
+quality: lint-workflows lint-python lint-types fmt clippy docs test deny machete layering exclusions coverage fuzz-replay
 
 # GitHub Actions security audit (zizmor): template injection, persisted credentials, unpinned actions.
 lint-workflows:
@@ -35,6 +39,10 @@ lint-workflows:
 # The end-to-end suites, the example and the gate scripts (ruff.toml).
 lint-python:
 	$(RUFF) check .
+
+# Type check of the same Python (mypy.ini: default checking, not --strict).
+lint-types:
+	$(MYPY) --python-executable $(MYPY_PYTHON)
 
 fmt:
 	cargo fmt --all --check

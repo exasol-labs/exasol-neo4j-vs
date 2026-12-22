@@ -27,7 +27,9 @@ jobs:
       - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with: { tool: "cargo-llvm-cov@0.9.4,cargo-deny@0.22.3,cargo-machete@0.10.1,cargo-fuzz@0.13.2,uv@0.14.0,zizmor@1.33.1" }
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: make lint-workflows lint-python
+      # mypy reads pyexasol's types from a throwaway environment that has it (pinned as the starter kit's).
+      - run: uv venv --python 3.12 target/lint-venv && uv pip install --python target/lint-venv pyexasol==4.1.0
+      - run: make lint-workflows lint-python lint-types PYTHON=target/lint-venv/bin/python
       - run: make fmt clippy docs test
       - run: make deny machete layering exclusions
       - run: make coverage

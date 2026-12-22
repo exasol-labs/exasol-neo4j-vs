@@ -25,7 +25,7 @@ VS = "NEO4J_E2E"
 REFERENCE = "NEO_RS"
 SEP = "|~|"
 
-failures = []
+failures: list[str] = []
 
 
 def check(ok, what):

@@ -28,7 +28,7 @@ This guide is for people who change the Neo4j virtual schema itself: one Rust li
   - `cargo-fuzz` 0.13.2
   - `cargo-mutants` 27.1.0
   - `zizmor` 1.33.1, the GitHub Actions audit
-  - `ruff` 0.17.8, run through `uvx` (uv 0.14), for the Python in `tests/e2e`, `examples` and `scripts`
+  - `ruff` 0.17.8 and `mypy` 2.5.0, run through `uvx` (uv 0.14), for the Python in `tests/e2e`, `examples` and `scripts`
 - **CI actions** are pinned by commit SHA. Dependabot proposes updates weekly, once a release is a week old (`.github/dependabot.yml`); the tool versions above are updated by hand, in the workflows and here.
 - **Linux builds** run in Docker, in the `rust:<toolchain>-trixie` image (`rust:1.100.1-trixie`), whose rustc is the one in `rust-toolchain.toml`.
 
@@ -37,7 +37,7 @@ This guide is for people who change the Neo4j virtual schema itself: one Rust li
 | Command | What it checks |
 |---|---|
 | `make quality` | everything below that needs no database |
-| `make lint-workflows lint-python` | the workflows' security audit (zizmor: template injection, persisted credentials, unpinned actions) and the Python lint (`ruff.toml`) |
+| `make lint-workflows lint-python lint-types` | the workflows' security audit (zizmor: template injection, persisted credentials, unpinned actions), the Python lint (`ruff.toml`) and its type check (mypy, `mypy.ini`: default checking, not `--strict`). CI runs no end-to-end suite without an Exasol runner, so these are the only checks its Python gets there. `lint-types` needs an interpreter with pyexasol: pass the starter kit's as `PYTHON=…`. |
 | `make fmt clippy docs` | `rustfmt`; clippy with `pedantic` and the deny list in `Cargo.toml`, `-D warnings`; rustdoc with `-D warnings` |
 | `make test` | unit, golden and property tests. Golden snapshots are under `crates/*/tests/snapshots`. Review changes with `cargo insta review`; `CI=true` stops insta from writing them silently. |
 | `make coverage` | instrumented tests, then the ratchet against `coverage-baseline.toml` (per crate: lines, functions and regions of `src/`, as the union over all test binaries) |
