@@ -1,4 +1,4 @@
-"""Live check of the CONNECTION option max_rows (P7): a scan may return max_rows rows; one more fails it.
+"""Live check of the CONNECTION option max_rows: a scan may return max_rows rows; one more fails it.
 
     NEO4J_E2E_ADDRESS=bolt://host:7687 NEO4J_E2E_PASSWORD=... python -I tests/e2e/max_rows.py
 
@@ -9,7 +9,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from harness import connect, error_message, sql_string  # noqa: E402
+from harness import connect, error_message, sql_string
 
 CAP = "NEO4J_E2E_CAP"
 

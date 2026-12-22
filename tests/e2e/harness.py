@@ -15,7 +15,7 @@ from collections import Counter
 from decimal import Decimal, InvalidOperation
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from smoke import connect as _connect  # noqa: E402
+from smoke import connect as _connect
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]

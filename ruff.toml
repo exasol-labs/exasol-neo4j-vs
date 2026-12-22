@@ -1,0 +1,10 @@
+# The Python around the library: the end-to-end suites, the example and the gate scripts.
+# They run on the starter kit's pyexasol interpreter (Python 3.12), with the standard library and pyexasol only.
+target-version = "py312"
+line-length = 120
+
+[lint]
+# pyflakes, pycodestyle, import order, pyupgrade, bugbear, blind except, simplify, ruff's own.
+select = ["F", "E", "W", "I", "UP", "B", "BLE", "SIM", "RUF"]
+# Test tables are clearer with aligned text than with one item per line.
+ignore = ["E501"]

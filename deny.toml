@@ -1,4 +1,4 @@
-# cargo-deny (plan §5.5). Run: cargo deny --locked check
+# cargo-deny: licences, advisories, bans and sources. Run: cargo deny --locked check
 [graph]
 all-features = true
 
@@ -7,7 +7,7 @@ version = 2
 yanked = "deny"
 ignore = [
   # "Unmaintained", not a vulnerability. chrono is required by exasol-udf-sdk 0.36 and neo4rs 0.9 (and
-  # chrono-tz by neo4rs); neither offers an alternative. Re-check on every SDK or neo4rs bump (plan §7).
+  # chrono-tz by neo4rs); neither offers an alternative. Re-check on every SDK or neo4rs bump.
   { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; required by exasol-udf-sdk and neo4rs" },
   { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained; required by neo4rs" },
 ]
@@ -28,7 +28,7 @@ deny = [
   # TLS is rustls with the ring provider only.
   { crate = "openssl-sys", reason = "use rustls" },
   { crate = "native-tls", reason = "use rustls" },
-  # A second rustls crypto provider makes rustls panic on the first handshake (Gate 0 finding).
+  # A second rustls crypto provider makes rustls panic on the first handshake (found when the driver was first tested against Neo4j).
   { crate = "aws-lc-rs", reason = "neo4rs uses ring; two providers make rustls panic" },
   { crate = "aws-lc-sys", reason = "neo4rs uses ring; two providers make rustls panic" },
 ]

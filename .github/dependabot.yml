@@ -1,0 +1,12 @@
+# Weekly updates of the SHA-pinned actions, in one PR. Crates are pinned deliberately (the language
+# container's SDK, neo4rs) and audited by cargo-deny, so they are not included.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    # A release must be a week old before it is proposed: time for a compromised one to be found and pulled.
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }
+    commit-message: { prefix: "CI" }

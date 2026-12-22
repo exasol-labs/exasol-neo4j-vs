@@ -23,10 +23,13 @@ This guide is for people who change the Neo4j virtual schema itself: one Rust li
 - **Coverage and fuzzing** use `nightly-2026-12-17` with `llvm-tools`. The `#[coverage(off)]` attribute is unstable on stable Rust, which is why these need nightly.
 - **Tools**, with the versions CI uses:
   - `cargo-llvm-cov` 0.9.4. Earlier versions cannot read this nightly's build layout and report 0 %.
-  - `cargo-deny` 0.20.2
+  - `cargo-deny` 0.22.3
   - `cargo-machete` 0.10.1
   - `cargo-fuzz` 0.13.2
-  - `cargo-mutants` 27.1.0, nightly only
+  - `cargo-mutants` 27.1.0
+  - `zizmor` 1.33.1, the GitHub Actions audit
+  - `ruff` 0.17.8 and `mypy` 2.5.0, run through `uvx` (uv 0.14), for the Python in `tests/e2e`, `examples` and `scripts`
+- **CI actions** are pinned by commit SHA. Dependabot proposes updates weekly, once a release is a week old (`.github/dependabot.yml`); the tool versions above are updated by hand, in the workflows and here.
 - **Linux builds** run in Docker, in the `rust:<toolchain>-trixie` image (`rust:1.100.1-trixie`), whose rustc is the one in `rust-toolchain.toml`.
 
 ## The gates
@@ -34,14 +37,15 @@ This guide is for people who change the Neo4j virtual schema itself: one Rust li
 | Command | What it checks |
 |---|---|
 | `make quality` | everything below that needs no database |
+| `make lint-workflows lint-python lint-types` | the workflows' security audit (zizmor: template injection, persisted credentials, unpinned actions), the Python lint (`ruff.toml`) and its type check (mypy, `mypy.ini`: default checking, not `--strict`). CI runs no end-to-end suite without an Exasol runner, so these are the only checks its Python gets there. `lint-types` needs an interpreter with pyexasol: pass the starter kit's as `PYTHON=…`. |
 | `make fmt clippy docs` | `rustfmt`; clippy with `pedantic` and the deny list in `Cargo.toml`, `-D warnings`; rustdoc with `-D warnings` |
 | `make test` | unit, golden and property tests. Golden snapshots are under `crates/*/tests/snapshots`. Review changes with `cargo insta review`; `CI=true` stops insta from writing them silently. |
 | `make coverage` | instrumented tests, then the ratchet against `coverage-baseline.toml` (per crate: lines, functions and regions of `src/`, as the union over all test binaries) |
 | `make coverage-update` | raises the floors to today's numbers. It never lowers them. Commit the file. |
 | `make baseline-check BASE=origin/main` | fails if a floor was lowered or removed. On a PR, the label `coverage-lowered` (a CODEOWNER decision, with the reason written in the PR) allows it. |
 | `make deny machete layering exclusions` | supply chain (`deny.toml`), unused dependencies, the crate layering rules, and the listed coverage exclusions (`docs/coverage-exclusions.md`) |
-| `make fuzz-replay`, `make fuzz` | replays the corpus (every PR); fuzzes for 30 minutes per target (nightly), with `-timeout=10` per input. Targets: `identifier_escape`, `connection_options`, `pushdown_parse`, `compile`, `compile_vs_reference`, `patterns_property`, `like_to_regex`, `bolt_to_exasol`, `adapter_call`. Run one with `make fuzz FUZZ_TARGETS=compile FUZZ_SECONDS=60`. |
-| `cargo mutants --package neo4j-vs-core --package neo4j-vs-bolt` | mutation testing (nightly): every mutant of the compiler and the driver code must make a test fail. The exceptions are in `.cargo/mutants.toml`, each with its reason: mutants that cannot change an answer, mutants that only loop forever (a timeout outranks a missed mutant in cargo-mutants' exit code, so it would hide one), and the network part of the scan. A new exception needs the same care as a coverage exclusion. Results go to `mutants.out/` (`missed.txt`, `timeout.txt`). |
+| `make fuzz-replay`, `make fuzz` | replays the corpus (every PR); fuzzes for 30 minutes per target (nightly), with `-timeout=10` per input. Each nightly run starts from the corpus the previous one grew (an Actions cache over the committed corpus); a finding lands in `fuzz/artifacts/` and becomes a seed in `fuzz/corpus/<target>/` with its fix. Targets: `identifier_escape`, `connection_options`, `pushdown_parse`, `compile`, `compile_vs_reference`, `patterns_property`, `like_to_regex`, `bolt_to_exasol`, `adapter_call`. Run one with `make fuzz FUZZ_TARGETS=compile FUZZ_SECONDS=60`. |
+| `make mutants-diff BASE=origin/main`, `make mutants` | mutation testing of `neo4j-vs-core` and `neo4j-vs-bolt`. Every PR runs the mutants in the lines it changes (`mutants-diff`); the nightly job runs all of them in four shards (`make mutants MUTANTS_SHARD=k/4`, k from 0). every mutant of the compiler and the driver code must make a test fail. The exceptions are in `.cargo/mutants.toml`, each with its reason: mutants that cannot change an answer, mutants that only loop forever (a timeout outranks a missed mutant in cargo-mutants' exit code, so it would hide one), and the network part of the scan. A new exception needs the same care as a coverage exclusion. Results go to `mutants.out/` (`missed.txt`, `timeout.txt`). |
 | `make build-so verify-so ARCH=aarch64\|x86_64` | builds the release library, then checks it: ELF architecture, the entry points in `scripts/udf-entries.txt`, the SDK fingerprint, and `cargo-exasol-udf validate --deny-unknown-deps` |
 | `make neo4j-it NEO4J_TEST_URI=… NEO4J_TEST_PASSWORD=…` | the driver tests against a real Neo4j (`crates/neo4j-vs-bolt/tests/neo4j_live.rs`): escaped identifiers round-trip; parameters of every type arrive typed; values of every kind read as the Java driver writes them; small fetch sizes; the deadline; a wrong password; Cypher errors. Options go in the URI (`bolt+s://host:7687?ca=/path/ca.crt`). `NEO4J_TEST_SLOW=1` also waits out neo4rs's 60 s connect retry to see Neo4j's own login error. It also runs the adapter's discovery against the server (`crates/neo4j-vs-udf/tests/neo4j_live.rs`): it writes a few `P4…` nodes, reads the catalog, and deletes them. |
 | `make e2e ARCH=…` | installs the library into the starter kit's Exasol and smoke-tests it |

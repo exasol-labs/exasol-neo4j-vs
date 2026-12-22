@@ -1,4 +1,4 @@
-"""End-to-end test of the adapter (P4): create, refresh and alter a virtual schema on the fixture graph.
+"""End-to-end test of the adapter: create, refresh and alter a virtual schema on the fixture graph.
 
     python -I tests/e2e/adapter_e2e.py [--capture]
 
@@ -14,8 +14,10 @@ import json
 import pathlib
 import sys
 
+import pyexasol
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from smoke import connect  # noqa: E402
+from smoke import connect
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "crates/neo4j-vs-core/tests/fixtures/catalog_neo_rs.json"
@@ -23,7 +25,7 @@ VS = "NEO4J_E2E"
 REFERENCE = "NEO_RS"
 SEP = "|~|"
 
-failures = []
+failures: list[str] = []
 
 
 def check(ok, what):
@@ -78,7 +80,7 @@ def properties(c, schema):
 def error_of(c, sql):
     try:
         c.execute(sql)
-    except Exception as e:  # pyexasol raises ExaQueryError; its text holds the server message
+    except pyexasol.ExaError as e:  # pyexasol raises ExaQueryError; its text holds the server message
         return str(e)
     return None
 

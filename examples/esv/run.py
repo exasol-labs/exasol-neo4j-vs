@@ -60,17 +60,21 @@ def run(c, name):
 def main():
     c = connect()
     if "--only-drop" not in sys.argv:
-        print("01_source.sql"); run(c, "01_source.sql")
+        print("01_source.sql")
+        run(c, "01_source.sql")
         print("smoke tests")
         for sql in SMOKE:
             print(f"  {sql[:90]} -> {c.execute(sql).fetchall()}")
-        print("02_model.sql"); run(c, "02_model.sql")
+        print("02_model.sql")
+        run(c, "02_model.sql")
         issues = c.execute("SELECT SEVERITY, RULE_CODE, OBJECT_NAME, MESSAGE FROM "
                            "SEMANTIC_CATALOG.CURRENT_VALIDATION_ISSUES WHERE MODEL_NAME = 'neo4j_demo'").fetchall()
         print(f"  validation issues: {issues or 'none'}")
-        print("03_query.sql"); run(c, "03_query.sql")
+        print("03_query.sql")
+        run(c, "03_query.sql")
     if "--drop" in sys.argv or "--only-drop" in sys.argv:
-        print("99_drop.sql"); run(c, "99_drop.sql")
+        print("99_drop.sql")
+        run(c, "99_drop.sql")
 
 
 main()

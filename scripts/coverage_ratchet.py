@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coverage ratchet (plan §5.3).
+"""Coverage ratchet: per-crate floors that may only rise (docs/development.md).
 
     coverage_ratchet.py coverage.json lcov.info [coverage-baseline.toml]          fail if any crate metric fell
     UPDATE=1 coverage_ratchet.py coverage.json lcov.info [coverage-baseline.toml] raise floors to today's numbers
@@ -62,7 +62,7 @@ def measured(report, lcov_text):
 
 
 def write(path, floors):
-    lines = ["# Coverage floors in percent, per crate (plan §5.3).",
+    lines = ["# Coverage floors in percent, per crate.",
              "# Raised with `make coverage-update`. A PR may only raise them: scripts/baseline_only_rises.py.", ""]
     for crate in sorted(floors):
         lines.append(f"[{crate}]")

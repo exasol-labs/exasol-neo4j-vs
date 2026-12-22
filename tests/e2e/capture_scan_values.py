@@ -1,4 +1,4 @@
-"""Capture how the prototype scan UDFs turn Neo4j values into Exasol values: the P3 conversion fixture.
+"""Capture how the prototype scan UDFs turn Neo4j values into Exasol values: the scan conversion fixture.
 
 For each case (a Cypher expression and an EMITS type) this runs, in the local Exasol:
   * NEOX.CYPHER_SCAN     the prototype's Java UDF (neo4j-java-driver 5.28),
@@ -16,9 +16,12 @@ import json
 import pathlib
 import sys
 
+import pyexasol
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from smoke import connect
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "prototype/vs"))
-from db import connect  # noqa: E402
 
 OUT = ROOT / "crates/neo4j-vs-udf/tests/fixtures/scan_values.json"
 UDFS = {"java": "NEOX.CYPHER_SCAN", "proto_rust": "NEOX.CYPHER_SCAN_RS", "rust": "NEO4J_VS.NEO4J_SCAN"}
@@ -106,7 +109,7 @@ def run(c, sql):
     try:
         rows = c.execute(sql).fetchall()
         return [r[0] for r in rows]
-    except Exception:  # the UDF's message is not part of the fixture: only that it failed
+    except pyexasol.ExaError:  # the UDF's message is not part of the fixture: only that it failed
         return "ERROR"
 
 
