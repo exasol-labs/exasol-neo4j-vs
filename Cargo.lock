@@ -728,7 +728,7 @@ checksum = "bc0287524726960e07b119cebd01678f852f147742ae0d925e6a520dca956126"
 
 [[package]]
 name = "neo4j-vs-bolt"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "neo4j-vs-core",
@@ -741,7 +741,7 @@ dependencies = [
 
 [[package]]
 name = "neo4j-vs-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "insta",
  "neo4j-vs-testkit",
@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "neo4j-vs-testkit"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "neo4j-vs-core",
  "proptest",
@@ -762,7 +762,7 @@ dependencies = [
 
 [[package]]
 name = "neo4j-vs-udf"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "exasol-udf-macros",

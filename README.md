@@ -6,7 +6,7 @@
 
 **Query your Neo4j graph with plain SQL, live, from Exasol, and join it with everything else you have.**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.1-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.100.1-orange?logo=rust)](rust-toolchain.toml)
 [![Exasol Rust SLC](https://img.shields.io/badge/Exasol%20Rust%20SLC-0.36.0-00a59a)](rust-udf-fingerprint.txt)

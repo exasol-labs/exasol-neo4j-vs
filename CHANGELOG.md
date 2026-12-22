@@ -5,6 +5,21 @@ All notable changes to the Neo4j virtual schema for Exasol. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+### Fixed
+
+- A pattern in `PATTERNS` with a block comment that starts `/*/` was refused as a write clause when the
+  comment's text held one (`(a) /*/ SET a.x = 1 */ RETURN a`): the `*` of `/*/` was taken as the start of
+  the closing `*/`. It belongs to the opening, and the comment now ends at the next `*/`.
+
+### Changed
+
+- CI: the fuzz jobs pass the compiler's host target to `cargo fuzz`, and the jobs that need a local Exasol
+  run only when the repository variable `EXASOL_RUNNER` is `true`.
+- Mutation testing (`cargo mutants`, nightly) now gates: every mutant of `neo4j-vs-core` and `neo4j-vs-bolt`
+  must be caught, apart from the reasoned exceptions in `.cargo/mutants.toml`.
+
 ## [0.1.0] - 2026-12-18
 
 First release. One Rust library, `libneo4j_vs.so`, for linux-x86_64 and linux-aarch64, holding the adapter

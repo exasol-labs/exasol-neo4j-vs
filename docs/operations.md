@@ -6,7 +6,7 @@ This guide covers installing, connecting, securing and upgrading the Neo4j virtu
 
 | Component | Supported |
 |---|---|
-| Exasol | with the Rust language container whose fingerprint equals `rust-udf-fingerprint.txt` (0.1.0: `0.36.0:rustc_1.100.1__20ddd0171_2026-11-25_`, the container `lc-rust-0.36.0` from [language-container-rs](https://github.com/exasol-labs/language-container-rs/releases)). Tested on Exasol 2026.2 (Exasol Personal), with that container installed next to the built-in 0.33.0 one (§6). |
+| Exasol | with the Rust language container whose fingerprint equals `rust-udf-fingerprint.txt` (0.1.1: `0.36.0:rustc_1.100.1__20ddd0171_2026-11-25_`, the container `lc-rust-0.36.0` from [language-container-rs](https://github.com/exasol-labs/language-container-rs/releases)). Tested on Exasol 2026.2 (Exasol Personal), with that container installed next to the built-in 0.33.0 one (§6). |
 | Architecture | linux-x86_64 and linux-aarch64: one `libneo4j_vs.so` per architecture |
 | Neo4j | 5.26 LTS and 2026.x, Community or Enterprise, plain or TLS, single instance or cluster (`neo4j://` routing) |
 | Neo4j 4.4 | Reads only, best effort. 4.4 honours neither the scan deadline nor cancellation (§4). |
