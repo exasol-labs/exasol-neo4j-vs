@@ -4,7 +4,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use neo4j_vs_bolt::{Cell, ColumnType, ConvertError, Value, convert, java_double, text};
+use neo4j_vs_bolt::{Cell, ColumnType, Value, convert, java_double, text};
 
 fn next8(bytes: &mut impl Iterator<Item = u8>) -> [u8; 8] {
     let mut b = [0u8; 8];
@@ -69,11 +69,12 @@ fuzz_target!(|data: &[u8]| {
         }
         Ok(_) => {}
         Err(e) => {
-            let msg = e.to_string();
+            // The message does not depend on the text: another string of as many characters gets the same
+            // one. (Checking that the message does not contain the text fails when the text is part of
+            // the fixed wording, such as "in a TIM".)
             if let Value::String(s) = &v {
-                if s.len() > 3 && !matches!(e, ConvertError::Length { .. }) {
-                    assert!(!msg.contains(s.as_str()), "{msg}");
-                }
+                let other = Value::String(s.chars().map(|_| '\u{1}').collect());
+                assert_eq!(convert(&other, column).map_err(|e| e.to_string()), Err(e.to_string()));
             }
         }
     }

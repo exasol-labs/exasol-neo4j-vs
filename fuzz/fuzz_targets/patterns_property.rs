@@ -1,4 +1,4 @@
-//! Oracle: a `PATTERNS` text is refused, or it builds a catalog whose every table and column note reads
+//! Oracle: a `PATTERNS` text is refused, or names a generated table, or it builds a catalog whose every table and column note reads
 //! back, and whose every table compiles as `SELECT *` without an `Invalid` error.
 #![no_main]
 
@@ -14,7 +14,15 @@ fuzz_target!(|text: &str| {
     let Ok(patterns) = parse_patterns(text) else {
         return;
     };
-    let catalog = build(&[], &[], &patterns, &BTreeMap::new()).expect("validated patterns build");
+    let catalog = match build(&[], &[], &patterns, &BTreeMap::new()) {
+        Ok(catalog) => catalog,
+        // With no labels or types the generated tables are N_ANY and R_ANY: a pattern of either name is
+        // refused when the catalog is built, since only then are the generated names known.
+        Err(e) => {
+            assert!(patterns.keys().any(|n| n == "N_ANY" || n == "R_ANY"), "{e:?}");
+            return;
+        }
+    };
     for t in &catalog.tables {
         table_notes(t).expect("table notes read back");
         for c in &t.columns {
