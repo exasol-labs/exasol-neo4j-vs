@@ -223,17 +223,19 @@ pub fn updating_clause(text: &str) -> Option<String> {
 pub fn length_offset(expr: &str, path: &str) -> Option<i64> {
     let e: String = expr.chars().filter(|c| !c.is_whitespace()).collect();
     let rest = e.strip_prefix(&format!("length({path})"))?;
-    if rest.is_empty() {
+    // The sign is a character, not a byte: `rest` may start with a multibyte one.
+    let mut chars = rest.chars();
+    let Some(sign) = chars.next() else {
         return Some(0);
-    }
-    let (sign, digits) = rest.split_at(1);
+    };
+    let digits = chars.as_str();
     let n: i64 = digits
         .parse()
         .ok()
         .filter(|_| digits.bytes().all(|b| b.is_ascii_digit()))?;
     match sign {
-        "+" => Some(n),
-        "-" => Some(-n),
+        '+' => Some(n),
+        '-' => Some(-n),
         _ => None,
     }
 }
@@ -790,6 +792,8 @@ mod tests {
             "length(p) - +1",
             "size(p)",
             "length(p)-",
+            "length(p)\u{555}1",
+            "length(p)\u{8888}",
         ] {
             assert_eq!(length_offset(no, "p"), None, "{no}");
         }

@@ -1,0 +1,4 @@
+{
+   "PS": {"match": "p = (a)-[:S]->(b)","nodes": [ "b"], "distinct": false,
+ "columns": {"HOPS": {"expr": "length(p)\u88888888888nn-[LL)-LLLL[e", "type": "VARCHAR(2000) UTF8"}}}
+}
